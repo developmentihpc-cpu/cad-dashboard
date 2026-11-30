@@ -487,9 +487,7 @@ function buildCountryDeck(opts){
   const foot = (sl, src, dark) => {
     const lc = dark ? '3A5068' : C.LINE, tc = dark ? '9FB2C5' : C.FAINT;
     sl.shape(p.ShapeType.line, { x:0.5, y:7.1, w:12.33, h:0, line:{ color:lc, width:0.5 } });
-    sl.text(T('Source: ', 'المصدر: ') + src, { x:0.5, y:7.15, w:9.6, h:0.24, fontFace:BODY, fontSize:8, color:tc, valign:'middle' });
-    sl.text([{ text:DK.pageLabel(PAGE, TOTAL, ar), options:{ color:tc } }],
-      { x:10.4, y:7.15, w:2.43, h:0.24, fontFace:BODY, fontSize:8, align:'right', valign:'middle' });
+    sl.text(T('Source: ', 'المصدر: ') + src, { x:0.5, y:7.15, w:12.33, h:0.24, fontFace:BODY, fontSize:8, color:tc, valign:'middle' });   // no page numbers (Nov 2026)
   };
   const head = (sl, eb, title, statement) => {
     eyebrow(sl, eb, 0.5, 0.36, 9);

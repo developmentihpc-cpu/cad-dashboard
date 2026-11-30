@@ -9,17 +9,17 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <link  href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
-<script src="i18n_ar.js?v=20261125i"></script>
-<script src="sub_ar.js?v=20261125i"></script>
-<script src="focus_areas.js?v=20261125i"></script>
-<script src="country_packs.js?v=20261125i"></script>
-<script src="severity.js?v=20261125i"></script>
-<script src="ind_defs.js?v=20261125i"></script>
-<script src="deck_kit.js?v=20261125i"></script>
-<script src="hs_labels.js?v=20261125i"></script>
-<script src="country_deck.js?v=20261125i"></script>
-<script src="pdf_deck.js?v=20261125i"></script>
-<script src="region_deck.js?v=20261125i"></script>
+<script src="i18n_ar.js?v=20261130c"></script>
+<script src="sub_ar.js?v=20261130c"></script>
+<script src="focus_areas.js?v=20261130c"></script>
+<script src="country_packs.js?v=20261130c"></script>
+<script src="severity.js?v=20261130c"></script>
+<script src="ind_defs.js?v=20261130c"></script>
+<script src="deck_kit.js?v=20261130c"></script>
+<script src="hs_labels.js?v=20261130c"></script>
+<script src="country_deck.js?v=20261130c"></script>
+<script src="pdf_deck.js?v=20261130c"></script>
+<script src="region_deck.js?v=20261130c"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1873,7 +1873,7 @@ body {
 <body>
 
 <header class="app-header">
-  <img src="logo.png?v=20261125i" alt="UAE Presidential Court · International Humanitarian and Philanthropic Council" style="height:52px;width:auto;display:block">
+  <img src="logo.png?v=20261130c" alt="UAE Presidential Court · International Humanitarian and Philanthropic Council" style="height:52px;width:auto;display:block">
   <div class="app-header-title" data-ar="لوحة احتياجات الدول">Country Needs Dashboard</div>
   <div class="hdr-search" role="search">
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -3303,7 +3303,7 @@ function repImgRatio(src) {
 }
 let REP_LOGO = null;
 async function repLogo() {
-  if (!REP_LOGO) REP_LOGO = repFetchDataUrl('logo.png?v=20261125i', 4000)
+  if (!REP_LOGO) REP_LOGO = repFetchDataUrl('logo.png?v=20261130c', 4000)
     .then(data => data.replace(/^data:[^;,]*/, 'data:image/png'))   // always embedded as PNG
     .then(async data => ({ data, ratio: await repImgRatio(data) })).catch(() => null);
   return REP_LOGO;
@@ -3352,7 +3352,7 @@ function drawFocusPlaces(g, country, px, py, W, H) {
     const R = 13, name = lang === 'ar' ? a.name[1] : a.name[0];
     g.beginPath(); g.arc(x, y, R, 0, Math.PI * 2); g.lineWidth = 6; g.strokeStyle = '#0F2A40'; g.stroke(); g.fillStyle = '#C9952A'; g.fill();
     g.font = `700 30px ${lang === 'ar' ? '"IBM Plex Sans Arabic"' : 'Inter'}, sans-serif`; g.textBaseline = 'middle';
-    const tw = g.measureText(name).width, right = x + R + 10 + tw < W - 6;
+    const tw = g.measureText(name).width, right = a.labelSide !== 'left' && x + R + 10 + tw < W - 6;   // labelSide keeps nearby places apart
     g.textAlign = right ? 'left' : 'right'; const tx = right ? x + R + 10 : x - R - 10;
     g.lineWidth = 7; g.strokeStyle = 'rgba(15,42,64,.6)'; g.strokeText(name, tx, y); g.fillStyle = '#FFFFFF'; g.fillText(name, tx, y);
     out.push(right ? { x0:x - R - 4, x1:tx + tw + 6, y0:y - R - 6, y1:y + R + 6 } : { x0:tx - tw - 6, x1:x + R + 4, y0:y - R - 6, y1:y + R + 6 });
@@ -3376,7 +3376,7 @@ async function repFocusAreas(country) {
     });
     const any = Object.values(raw || {}).find(s => s.regions && s.regions.some(x => x.geom));
     if (any) out.mapData = await repSubMapImage(any.regions.map(r => ({ ...r, name: subN(r.name), v: r.name === a.dhs ? 1 : 0 })),
-      v => v ? '1B6FA8' : 'DCE5EE', DK.MAP_SLOTS.focus || DK.MAP_SLOTS.sub, country);
+      v => v ? '1B6FA8' : 'DCE5EE', DK.MAP_SLOTS.focus || DK.MAP_SLOTS.sub, country, a.mark ? { ll: a.ll, name: lang === 'ar' ? a.name[1] : a.name[0] } : null);
     return out;
   }));
 }
@@ -3610,7 +3610,7 @@ function repSubnational(country) {
   return job;
 }
 // Draws survey regions shaded by value, neighbours in grey for context; same projection rules as repMapImage.
-async function repSubMapImage(regions, colOf, slot, country) {
+async function repSubMapImage(regions, colOf, slot, country, mark) {
   try {
     const polys = g => !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
     let x0 = 180, x1 = -180, y0 = 90, y1 = -90;
@@ -3628,6 +3628,12 @@ async function repSubMapImage(regions, colOf, slot, country) {
     if (world) world.features.forEach(f => { path(f.geometry); g.fillStyle = '#D5DDE6'; g.fill('evenodd'); g.strokeStyle = '#FFFFFF'; g.lineWidth = 1.6; g.stroke(); });
     regions.forEach(r => { const c = colOf(r.v); path(r.geom); g.fillStyle = c ? '#' + c : '#C9D1DA'; g.fill('evenodd'); g.strokeStyle = '#FFFFFF'; g.lineWidth = 1.4; g.lineJoin = 'round'; g.stroke(); });
     const cap = country ? drawCapital(g, country, px, py, W, H, false) : null;   // capital city; region names below give way to it
+    // a place within a region (e.g. Ad Disah in Aqaba governorate): gold point with its name, drawn last
+    const drawMark = () => { if (!mark) return; const x = px(mark.ll[1]), y = py(mark.ll[0]), R = 12;
+      g.beginPath(); g.arc(x, y, R, 0, Math.PI * 2); g.lineWidth = 5; g.strokeStyle = '#0F2A40'; g.stroke(); g.fillStyle = '#C9952A'; g.fill();
+      g.font = `700 30px ${lang === 'ar' ? '"IBM Plex Sans Arabic"' : 'Inter'}, sans-serif`; g.textBaseline = 'middle';
+      const tw = g.measureText(mark.name).width, right = x + R + 10 + tw < W - 6; g.textAlign = right ? 'left' : 'right';
+      const tx = right ? x + R + 10 : x - R - 10; g.lineWidth = 7; g.strokeStyle = 'rgba(15,42,64,.6)'; g.strokeText(mark.name, tx, y); g.fillStyle = '#FFFFFF'; g.fillText(mark.name, tx, y); };
     // region names on the map when there are few enough to read
     if (regions.length <= 16) {
       const ringArea = r => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
@@ -3643,6 +3649,7 @@ async function repSubMapImage(regions, colOf, slot, country) {
         g.lineWidth = 5; g.strokeStyle = 'rgba(255,255,255,.85)'; g.strokeText(r.name, x, y); g.fillStyle = '#0F2A40'; g.fillText(r.name, x, y);
       });
     }
+    drawMark();
     return cv.toDataURL('image/png');
   } catch (e) { console.warn('[CAD] sub-national map failed', e); return null; }
 }

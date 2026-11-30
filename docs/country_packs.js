@@ -212,6 +212,23 @@ const COUNTRY_PACKS = {
         [['Trade', 'التجارة'], 'strength', ['Jordan\'s only seaport: 1.0 million TEU in 2025 (+22%), transit to Syria up 168%, and the Aqaba railway to the mines.',
           'الميناء البحري الوحيد في الأردن: مليون حاوية نمطية في 2025 (بزيادة 22%)، وارتفاع الترانزيت إلى سوريا بنسبة 168%، وسكة حديد العقبة إلى المناجم.']],
       ],
+      // Ad Disah: survey figures are for Aqaba governorate (no village-level data)
+      disah: [
+        [['Water', 'المياه'], 'gap', ['The Disi aquifer supplies Amman (about 100 million m³ a year) but is fossil water that is not replenished, and the pipeline faces illegal tapping. Across Aqaba governorate 25.6% lacked enough drinking water (2023).',
+          'يزوّد حوض الديسة عمّان (نحو 100 مليون م³ سنوياً) لكنه مياه أحفورية غير متجددة، ويتعرض خط الجرّ لاعتداءات. وفي محافظة العقبة لم يحصل 25.6% على مياه شرب كافية (2023).']],
+        [['Health', 'الصحة'], 'gap', ['Remote desert villages; in Aqaba governorate child vaccination is 84.1% against 91.7% nationally (third-lowest governorate, 2023).',
+          'قرى صحراوية نائية؛ ونسبة تحصين الأطفال في محافظة العقبة 84.1% مقابل 91.7% وطنياً (ثالث أدنى محافظة، 2023).']],
+        [['Agriculture & food security', 'الزراعة والأمن الغذائي'], 'mixed', ['Large commercial farms grow fodder, vegetables and fruit, but on fossil water; child stunting in Aqaba governorate is 8.8% (national 8.3%).',
+          'مزارع تجارية كبيرة تنتج الأعلاف والخضار والفواكه لكن بالمياه الأحفورية؛ ونسبة تقزّم الأطفال في محافظة العقبة 8.8% (الوطني 8.3%).']],
+        [['Economic empowerment', 'التمكين الاقتصادي'], 'mixed', ['Jobs depend on tourism, which is volatile: Wadi Rum visitors fell 70% in early 2024, then rose to 199,125 in Jan–Nov 2025.',
+          'تعتمد فرص العمل على السياحة المتقلبة: تراجع زوار وادي رم 70% مطلع 2024 ثم ارتفعوا إلى 199,125 في يناير–نوفمبر 2025.']],
+        [['Education', 'التعليم'], 'mixed', ['Women\'s literacy in Aqaba governorate is 95.5% (national 96.7%); the local need is skills for tourism, guiding and hospitality.',
+          'معرفة النساء بالقراءة والكتابة في محافظة العقبة 95.5% (الوطني 96.7%)؛ والحاجة المحلية مهارات السياحة والإرشاد والضيافة.']],
+        [['Business enablement', 'تمكين بيئة الأعمال'], 'mixed', ['Community groups are active — the Disi Women\'s Association and a villages tourism cooperative — but small businesses need finance and training.',
+          'المجموعات المجتمعية نشطة، كجمعية سيدات الديسة وتعاونية سياحية للقرى، لكن المشروعات الصغيرة تحتاج إلى التمويل والتدريب.']],
+        [['Energy', 'الطاقة'], 'strength', ['Strong solar resource, as across southern Jordan; the National Water Carrier will be partly solar-powered (281 MW).',
+          'موارد شمسية وفيرة كما في سائر جنوب الأردن؛ وسيعمل ناقل المياه الوطني جزئياً بالطاقة الشمسية (281 ميغاواط).']],
+      ],
     },
     // ── extra national figures used by the sector slides (merged into the report data) ──
     data: {

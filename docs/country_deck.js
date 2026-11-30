@@ -1275,7 +1275,7 @@ function buildCountryDeck(opts){
       const sl = newSlide(C.WHITE);
       head(sl, EB, AN, tx(a.tagline));
       const M = DK.MAP_SLOTS.focus, mx = 0.5, my = 1.68;
-      mapTitle(sl, T(`${a.name[0]} governorate within ${NAME}`, `محافظة ${a.name[1]} ضمن ${NAME}`), '', mx, M.w);
+      mapTitle(sl, a.mapTitle ? tx(a.mapTitle) : T(`${a.name[0]} governorate within ${NAME}`, `محافظة ${a.name[1]} ضمن ${NAME}`), '', mx, M.w);
       if (a.mapData) sl.image({ data:a.mapData, x:mx, y:my, w:M.w, h:M.h });
       else { sl.shape(p.ShapeType.rect, { x:mx, y:my, w:M.w, h:M.h, fill:{ color:C.SKY_PALE }, line:{ type:'none' } });
         sl.text(T('Map unavailable', 'الخريطة غير متاحة'), { x:mx, y:my + M.h / 2 - 0.2, w:M.w, h:0.4, fontFace:BODY, fontSize:11, color:C.FAINT, align:'center' }); }
@@ -1297,7 +1297,7 @@ function buildCountryDeck(opts){
         const need = sz => a.news.reduce((t, [h, b]) => t + textH(tx(h) + ': ' + tx(b), RW - 0.54, sz) + 0.08, 0);
         const fsz = [8.2, 7.8, 7.4, 7].find(sz => need(sz) <= room) || 7;
         sl.shape(p.ShapeType.rect, { x:RX, y, w:RW, h:6.98 - y, fill:{ color:C.SKY_PALE }, line:{ type:'none' } });
-        eyebrow(sl, T('Announced in 2026', 'إعلانات عام 2026'), RX + 0.16, y + 0.1, RW - 0.32, C.SKY_DK);
+        eyebrow(sl, a.newsTitle ? tx(a.newsTitle) : T('Announced in 2026', 'إعلانات عام 2026'), RX + 0.16, y + 0.1, RW - 0.32, C.SKY_DK);
         headed(sl, a.news, RX + 0.16, y + 0.38, RW - 0.32, fsz);
       }
       foot(sl, SRC);

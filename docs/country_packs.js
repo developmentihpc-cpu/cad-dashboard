@@ -131,7 +131,7 @@ const COUNTRY_PACKS = {
       partners: [
         [['Abu Dhabi Fund for Development', 'صندوق أبوظبي للتنمية'], ['Solar, health, silos and dams.',
           'الطاقة الشمسية والصحة والصوامع والسدود.']],
-        [["L'imad Holding", 'لِعماد القابضة'], ['Abu Dhabi holding company that took over ADQ in 2026; shareholder in the railway and heir to the US$5.5 billion framework.',
+        [["L'imad Holding", 'لِعماد القابضة'], ['Abu Dhabi holding company that took over ADQ (which signed the US$5.5 billion framework) in 2026; shareholder in the railway.',
           'شركة قابضة في أبوظبي ضمّت في 2026 «القابضة» (ADQ) التي وقّعت إطار 5.5 مليار دولار؛ ومساهمة في سكة الحديد.']],
         [['AD Ports Group', 'مجموعة موانئ أبوظبي'], ['Runs the Aqaba port concession with the Aqaba Development Corporation.',
           'صاحبة امتياز ميناء العقبة مع شركة تطوير العقبة.']],

@@ -36,7 +36,7 @@ const FOCUS_AREAS = {
        ['Aqaba Digital Hub joins the EBRD Blue Ribbon programme (€12 million loan, €3 million EU guarantee); EU backing to extend the Medusa submarine cable to Jordan.',
         'انضمام مركز العقبة الرقمي إلى برنامج «الشريط الأزرق» للبنك الأوروبي لإعادة الإعمار والتنمية (قرض 12 مليون يورو وضمان أوروبي 3 ملايين يورو)؛ ودعم أوروبي لمدّ كابل «ميدوسا» البحري إلى الأردن.']],
       [['UAE–Jordan Aqaba railway, 5 Oct 2026', 'سكة حديد العقبة بين الإمارات والأردن، 5 أكتوبر 2026'],
-       ['Ground broken on an about US$2.5 billion, 403 km line from Aqaba port to the phosphate and potash mines (16 million tonnes a year).',
+       ['Ground broken on a 403 km line, costing about US$2.5 billion, from Aqaba port to the phosphate and potash mines (16 million tonnes a year).',
         'وضع حجر الأساس لخط بنحو 2.5 مليار دولار وبطول 403 كم يربط ميناء العقبة بمناجم الفوسفات والبوتاس، بطاقة 16 مليون طن سنوياً.']],
       [['AD Ports Group concession, 5 Feb 2026', 'امتياز مجموعة موانئ أبوظبي، 5 فبراير 2026'],
        ['30-year concession to run the Aqaba Multipurpose Port (70/30 joint venture with the Aqaba Development Corporation), operating from August 2026.',

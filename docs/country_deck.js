@@ -812,6 +812,7 @@ function buildCountryDeck(opts){
   };
   // development opportunities first — right after the country overview
   if (PK && PK.opportunities) S.push(() => oppSlide());
+  if (PK && PK.uae) S.push(() => projectsSlide(PK.uae, T(`${country} in context`, `${NAME} في سياقها`), NAME, T('UAE projects', 'المشاريع الإماراتية'), T('UAE projects across ' + country, 'المشاريع الإماراتية في ' + NAME), T('UAE partners', 'الجهات الإماراتية')));
   // ══ REFUGEE SITUATION (country pack `refugees`) — key figures, where refugees live (map), the situation and what it means for support ══
   if (PK && PK.refugees) S.push(() => {
     const sl = newSlide(C.WHITE), RF = PK.refugees, m = PK.built && PK.built[RF.map];
@@ -955,7 +956,7 @@ function buildCountryDeck(opts){
   const oppSlide = () => projectsSlide(PK.opportunities, T(`${country} in context`, `${NAME} في سياقها`), NAME, T('development opportunities', 'فرص التنمية'),   // pushed earlier, right after the country overview
     T('National projects', 'المشاريع الوطنية'));
   // banner, projects on the left, partners box on the right (also a focus area's `uae` slide)
-  function projectsSlide(O, eb, title, stmt, listHead) {
+  function projectsSlide(O, eb, title, stmt, listHead, boxHead) {   // O.size / O.gap: smaller text for a longer list
     const sl = newSlide(C.WHITE);
     head(sl, eb, title, stmt);
     sl.shape(p.ShapeType.rect, { x:0.5, y:1.35, w:12.33, h:0.92, fill:{ color:C.GOLD_PALE }, line:{ type:'none' } });
@@ -964,10 +965,10 @@ function buildCountryDeck(opts){
       { x:0.72, y:1.4, w:11.95, h:0.82, fontFace:BODY, fontSize:9.6, valign:'middle', wrap:true });
     const LW = 7.75, RX = 0.5 + LW + 0.35, RW = 13.333 - RX - 0.5;
     eyebrow(sl, listHead, 0.5, 2.5, LW, C.SKY_DK);
-    headedList(sl, O.projects, 0.5, 2.85, LW, 11, 0.16);
+    headedList(sl, O.projects, 0.5, 2.85, LW, O.size || 11, O.gap == null ? 0.16 : O.gap);
     sl.shape(p.ShapeType.rect, { x:RX, y:2.5, w:RW, h:4.4, fill:{ color:C.SKY_PALE }, line:{ type:'none' } });
-    eyebrow(sl, T('Partners', 'الشركاء'), RX + 0.2, 2.62, RW - 0.4, C.SKY_DK);
-    headedList(sl, O.partners, RX + 0.2, 2.98, RW - 0.4, 11, 0.22);
+    eyebrow(sl, boxHead || T('Partners', 'الشركاء'), RX + 0.2, 2.62, RW - 0.4, C.SKY_DK);
+    headedList(sl, O.partners, RX + 0.2, 2.98, RW - 0.4, O.size || 11, O.gap == null ? 0.22 : 0.16);
     foot(sl, tx(O.sources) + ' · ' + DATE);
   }
 

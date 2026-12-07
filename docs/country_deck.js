@@ -952,21 +952,24 @@ function buildCountryDeck(opts){
     });
     foot(sl, tx(D.sources) + ' · ' + DATE);
   });
-  const oppSlide = () => {   // pushed earlier, right after the country overview
-    const sl = newSlide(C.WHITE), O = PK.opportunities;
-    head(sl, T(`${country} in context`, `${NAME} في سياقها`), NAME, T('development opportunities', 'فرص التنمية'));
+  const oppSlide = () => projectsSlide(PK.opportunities, T(`${country} in context`, `${NAME} في سياقها`), NAME, T('development opportunities', 'فرص التنمية'),   // pushed earlier, right after the country overview
+    T('National projects', 'المشاريع الوطنية'));
+  // banner, projects on the left, partners box on the right (also a focus area's `uae` slide)
+  function projectsSlide(O, eb, title, stmt, listHead) {
+    const sl = newSlide(C.WHITE);
+    head(sl, eb, title, stmt);
     sl.shape(p.ShapeType.rect, { x:0.5, y:1.35, w:12.33, h:0.92, fill:{ color:C.GOLD_PALE }, line:{ type:'none' } });
     sl.shape(p.ShapeType.rect, { x:0.5, y:1.35, w:0.06, h:0.92, fill:{ color:C.GOLD }, line:{ type:'none' } });
     sl.text([{ text:tx(O.vision[0]) + '  ', options:{ bold:true, color:C.INK, fontFace:HEAD, fontSize:12 } }, { text:tx(O.vision[1]), options:{ color:C.INK } }],
       { x:0.72, y:1.4, w:11.95, h:0.82, fontFace:BODY, fontSize:9.6, valign:'middle', wrap:true });
     const LW = 7.75, RX = 0.5 + LW + 0.35, RW = 13.333 - RX - 0.5;
-    eyebrow(sl, T('National projects', 'المشاريع الوطنية'), 0.5, 2.5, LW, C.SKY_DK);
+    eyebrow(sl, listHead, 0.5, 2.5, LW, C.SKY_DK);
     headedList(sl, O.projects, 0.5, 2.85, LW, 11, 0.16);
     sl.shape(p.ShapeType.rect, { x:RX, y:2.5, w:RW, h:4.4, fill:{ color:C.SKY_PALE }, line:{ type:'none' } });
     eyebrow(sl, T('Partners', 'الشركاء'), RX + 0.2, 2.62, RW - 0.4, C.SKY_DK);
     headedList(sl, O.partners, RX + 0.2, 2.98, RW - 0.4, 11, 0.22);
     foot(sl, tx(O.sources) + ' · ' + DATE);
-  };
+  }
 
   // ══ "Where the need is" — sub-national map after a sector slide. Only when an official DHS survey measured the
   //    indicator region by region AND it is one of the sector's most critical issues (s.mapId), so the map
@@ -1300,6 +1303,8 @@ function buildCountryDeck(opts){
       }
       foot(sl, SRC);
     });
+    // 1a · existing UAE projects in and around the area
+    if (a.uae) S.push(() => projectsSlide(a.uae, EB, AN, T('existing UAE projects', 'المشاريع الإماراتية القائمة'), T('UAE projects in and around ' + a.name[0], 'المشاريع الإماراتية في ' + a.name[1] + ' ومحيطها')));
     // 1b · sector by sector (country pack): how the area performs in each of the eight sectors
     const ORDER = { gap:0, mixed:1, strength:2 };   // greatest need first
     const FS = PK && PK.focusSectors && PK.focusSectors[a.key] && PK.focusSectors[a.key].slice().sort((x, y) => ORDER[x[1]] - ORDER[y[1]]);

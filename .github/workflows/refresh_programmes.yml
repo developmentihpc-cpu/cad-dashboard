@@ -1,0 +1,49 @@
+name: CAD — Refresh Active Programmes
+
+on:
+  schedule:
+    - cron: '0 5 2 * *'      # 05:00 UTC on the 2nd of each month
+  workflow_dispatch:          # allow manual trigger from GitHub UI
+  push:                       # rebuild when the collector changes
+    branches: [main]
+    paths: ['build_programmes.py']
+
+concurrency:
+  group: refresh-programmes
+  cancel-in-progress: false
+
+permissions:
+  contents: write             # needed to commit the refreshed JSON back
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Collect active programmes (IATI and World Bank)
+        run: python build_programmes.py
+
+      - name: Commit refreshed programmes if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/programmes
+          if git diff --cached --quiet; then
+            echo "No change in active programmes."
+          else
+            git commit -m "chore: refresh active programmes"
+            git pull --rebase origin main
+            git push
+          fi

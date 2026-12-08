@@ -1,0 +1,2370 @@
+{
+ "en":{
+  "agree":[
+   [
+    "Water is the tightest limit.",
+    "The World Bank links scarcity to a loss of up to 6.6% of GDP by 2050; northern networks are under pressure about nine hours a week."
+   ],
+   [
+    "Growth is not creating enough jobs.",
+    "Growth of about 3% is too slow for new jobseekers, and only about 15% of women are in the labour force."
+   ],
+   [
+    "Debt limits new borrowing.",
+    "Government debt was 83.6% of GDP at end-2025, so grants and very low-cost loans fit better than ordinary loans."
+   ],
+   [
+    "Public utilities lose money.",
+    "The IMF puts 2025 losses at 0.8% of GDP in electricity and 0.4% in water."
+   ],
+   [
+    "Access is wide, quality lags.",
+    "99% of births are in a health facility, yet 32% of young children have anaemia; 26% of 15-year-olds reach the basic reading level."
+   ],
+   [
+    "Refugees are poorer as aid falls.",
+    "Two thirds live in poverty, and food aid outside the camps stopped in April 2026."
+   ]
+  ],
+  "asOf":"8 December 2026",
+  "common":[
+   [
+    "Payment for verified results.",
+    "The electricity, cash transfer and education programmes release money only when agreed results are checked."
+   ],
+   [
+    "One established institution delivers.",
+    "The National Aid Fund, the power company and the As-Samra operator each run the service themselves."
+   ],
+   [
+    "Long horizons.",
+    "As-Samra has run under one contract since 2008, and cash transfers have been expanded through successive loans since 2020."
+   ],
+   [
+    "Systems are the shared weak point.",
+    "Registries, monitoring, verification and procurement run late on most pages, which is where a modest grant adds most."
+   ]
+  ],
+  "considered":[
+   {
+    "name":"AD Ports Group in Aqaba (multipurpose port US$38.4M; cruise terminal; Marsa Zayed)",
+    "why":"A 30-year port concession was signed in February 2026 with operations due to pass to AD Ports in August 2026. No confirmation of the handover, results since then or progress figures for Marsa Zayed were found."
+   },
+   {
+    "name":"Jordan Green Ammonia, Aqaba (about US$1.1bn)",
+    "why":"A private venture involving Poland's Hynfra, with land leased and engineering design under way. The investment decision is not expected until 2027 and start-up not until 2030, so there is nothing yet to assess."
+   },
+   {
+    "name":"Baynouna solar plant (200 MW, about US$260M)",
+    "why":"Masdar reports commercial operation since 2020 and 563 GWh a year. It is a completed private plant with no open financing need, so it is a precedent and not a programme to join."
+   },
+   {
+    "name":"EU renewable energy and energy efficiency programme, REEE II (EUR 90M)",
+    "why":"It began in 2016 and its technical assistance part has ended. No recent results report or confirmation that payments are still being made was found."
+   },
+   {
+    "name":"US-funded water activities (US$152M network works agreement and related contracts)",
+    "why":"A July 2025 study found that most US projects in health, education, growth and governance had ended, while water projects were frozen and then restarted. No published results for 2026 were found, and the study doubted that ending projects would be replaced."
+   },
+   {
+    "name":"Support for Industry Development Fund (US$85M loan)",
+    "why":"Strong results, including 6,352 new jobs for Jordanians reported in November 2026, but the project closes on 31 December 2026. An additional US$80M loan was listed for a World Bank Board date of 23 December 2026 and was not yet approved at the time of writing."
+   },
+   {
+    "name":"Enhancing Women's Economic Opportunities (US$226M)",
+    "why":"A close call. It is running to June 2028 with 70% of the loan disbursed, 222 new nurseries and 2,026 women-owned businesses registered by mid-2026. It was left out because most results so far are registrations and policy steps, with little published on women's jobs."
+   },
+   {
+    "name":"Private Sector Employment and Skills (US$112M)",
+    "why":"It supports the National Employment Program, which has reached over 61,000 jobseekers, and runs to July 2028. In its May 2026 report the share still employed six months after the subsidy ended fell from 56% to 49%, against a 75% target, and the measure is being redefined."
+   },
+   {
+    "name":"People-Centric Digital Government (US$350M)",
+    "why":"Running to June 2028, with US$152M disbursed by August 2026 and over one million patients using the MyHakim health platform. It is mainly a civil service and digital reform loan, and overlaps with the Youth, Technology and Jobs page."
+   },
+   {
+    "name":"Innovative Startups and SMEs Fund 2.0 (US$50M)",
+    "why":"Too new. It took effect in October 2025 and by August 2026 had financed 4 of a planned 100 firms and mobilised US$16.2M of a US$150M private capital target. Its predecessor closed in June 2025 and mobilised US$108.9M of private capital against a US$71.5M target."
+   },
+   {
+    "name":"Integrated Landscape Management Initiative, JILMI (US$60.5M)",
+    "why":"Green Climate Fund and UNEP project. Approved in July 2024 but effective only from December 2025, with 5% of the fund's money paid out by February 2026 and no published results."
+   }
+  ],
+  "names":{
+   "CA-3-P010658001":"Sovereign loan to Jordan for the education sector",
+   "FR-3-CJO106401":"Wastewater services in north-east Balqa governorate",
+   "FR-3-CJO114001":"Madaba wastewater collection, treatment and reuse extension",
+   "FR-3-CJO114501":"Budget support for public sector modernisation",
+   "XM-DAC-41140-JO03.01.011.URT1":"Unconditional food and cash transfers to refugees"
+  },
+  "programmes":[
+   {
+    "chart":{
+     "bars":[
+      [
+       "US DFC loan",
+       1000,
+       0
+      ],
+      [
+       "Government of Jordan",
+       722,
+       0
+      ],
+      [
+       "EBRD loan",
+       475,
+       0
+      ],
+      [
+       "EIB project loan",
+       400,
+       1
+      ],
+      [
+       "IFC loan",
+       375,
+       0
+      ],
+      [
+       "Green Climate Fund",
+       295,
+       0
+      ],
+      [
+       "AIIB loan",
+       250,
+       0
+      ]
+     ],
+     "caption":"Announced or approved amounts, not payments; the DFC loan is a ceiling and the EIB loan was still being finalised on 19 November 2026. Chart by this digest from the institutions' figures.",
+     "title":"Largest announced contributions",
+     "unit":"US$M"
+    },
+    "evidenceNote":"IFC, EU, GCF, EBRD partner, minister's statement",
+    "funders":"Meridiam and SUEZ · US DFC · EBRD · EIB and EU · IFC and Green Climate Fund · Government of Jordan",
+    "glance":[
+     [
+      "Project company",
+      "National Carrier Project Company"
+     ],
+     [
+      "Owners",
+      "Meridiam, SUEZ, Social Security Investment Fund"
+     ],
+     [
+      "Contract",
+      "30-year build, operate, transfer concession"
+     ],
+     [
+      "State contribution",
+      "US$722M from the budget"
+     ],
+     [
+      "Water price",
+      "JOD 2.20 per m³, weighted, 26 years"
+     ],
+     [
+      "Disbursed",
+      "Not published"
+     ]
+    ],
+    "id":"water-carrier",
+    "links":[
+     "https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf",
+     "https://jordantimes.com/news/local/national-water-carrier-reaches-financial-close-implementation-to-start-early-2027-minister",
+     "https://north-africa-middle-east-gulf.ec.europa.eu/news/jordan-eu-and-eib-back-flagship-water-system-providing-water-11-million-people-one-worlds-largest-2026-11-19_en"
+    ],
+    "meta":"Aqaba to Amman · launched November 2026, first water due end-2030 · about US$6.6bn",
+    "name":"National Water Carrier",
+    "plugin":"The main contract is financed, so the better entry is the receiving networks, put at about JOD 860M by the Water Authority. The EIB plans up to EUR 200M and the EU EUR 50M in grants, not yet approved. A grant or concessional loan could finance one governorate's pipelines and reservoirs in parallel.",
+    "results":[
+     "No water yet. The foundation stone was laid on 18 November 2026 and the agreement with Meridiam was signed the next day.",
+     "On 3 December 2026 the water minister told parliament that financial close had been reached, with about 40 days allowed for loan funds to move.",
+     "IFC said on 26 November 2026 that more than US$6bn had been secured, with over 20 development lenders, banks and impact funds taking part.",
+     "The ministry says it has acquired the land for the whole route, about 410 km (December 2026)."
+    ],
+    "running":"Yes, first water due end-2030",
+    "scale":"US$6.6bn; 300M m³ of water a year",
+    "sector":"wash",
+    "tiles":[
+     [
+      "300M m³",
+      "of drinking water a year when complete (design figure)"
+     ],
+     [
+      "about 40%",
+      "of Jordan's drinking water needs expected to be covered"
+     ],
+     [
+      "US$6.66bn",
+      "total financing reported by the Green Climate Fund, November 2026"
+     ],
+     [
+      "End-2030",
+      "government date for first water; excavation due early 2027"
+     ]
+    ],
+    "title":"Aqaba-Amman Water Desalination and Conveyance Project (National Water Carrier)",
+    "tone":"early",
+    "verdict":"Financed, works starting; too early to judge",
+    "weak":[
+     "Costs have risen: the government gave about US$5.8bn in April 2026 and US$6.6bn in November. No public breakdown explaining the difference was found.",
+     "The water will cost JOD 2.20 per m³. The Water Authority sells water at about JOD 1.00 to 1.08. The IMF expects significant pressure on its finances.",
+     "Financial close slipped from July to about the start of December 2026. On 19 November the EIB was still finalising its US$400M loan.",
+     "Lenders class it as high risk for the environment, citing corals, brine discharge, land acquisition and a route close to the Wadi Rum heritage site."
+    ],
+    "what":"A seawater desalination plant at Aqaba, a pipeline of more than 400 km to Amman and a solar plant of about 280 MW. A private company led by Meridiam and SUEZ builds and runs it under a 30-year concession, then hands it to the state. The government buys the water. It is the largest investment Jordan has undertaken.",
+    "why":[
+     "Jordan has about 61 m³ of water per person a year, against a scarcity line of 500 m³. Officials expect the project to raise this to 110 m³.",
+     "The lender group is unusually broad: the United States, European institutions, the World Bank Group, the Asian Infrastructure Investment Bank and Jordanian banks.",
+     "The networks that must receive the water still need money, so there is room for new funders alongside the main contract."
+    ],
+    "whyHead":"Why it is worth watching"
+   },
+   {
+    "evidenceNote":"World Bank status reports; IMF review",
+    "funders":"World Bank · Global Concessional Financing Facility · AFD · Ministry of Water and Irrigation",
+    "glance":[
+     [
+      "Financing",
+      "World Bank US$200M; GCFF and AFD US$50M each"
+     ],
+     [
+      "Implementer",
+      "Water Authority, Jordan Valley Authority, water companies"
+     ],
+     [
+      "Running",
+      "June 2023 to 31 December 2028"
+     ],
+     [
+      "Disbursed",
+      "US$11.3M in all, March 2026"
+     ],
+     [
+      "Progress rating",
+      "Moderately Unsatisfactory, June 2026"
+     ],
+     [
+      "Objective rating",
+      "Moderately Satisfactory, June 2026"
+     ]
+    ],
+    "id":"water-efficiency",
+    "links":[
+     "https://documents.worldbank.org/curated/en/099061526090548083/pdf/P176619-2cda0e88-8bd7-4413-a808-565d15f126db.pdf",
+     "https://documents.worldbank.org/curated/en/099032726042556066/pdf/P176619-571b6c70-055a-418f-a03b-dc64477e960f.pdf",
+     "https://www.imf.org/-/media/files/publications/cr/2026/english/1jorea2026001.pdf"
+    ],
+    "meta":"Several governorates · June 2023–December 2028 · US$300M",
+    "name":"Water loss reduction",
+    "plugin":"Adding money to this project now would not speed it up, because the limit is design and procurement capacity. A new funder could pay for an embedded procurement and engineering team, or finance ready-designed network packages in parallel. Payment per verified cubic metre saved would protect the funder. Wait for the first works contracts before a larger commitment.",
+    "results":[
+     "National losses fell by 6.7 percentage points over three years to 42% at end-2025. The IMF does not credit this project, whose pipe works have not started.",
+     "As of April 2026 the project had replaced none of its planned 1,500 km of pipes and set up none of its 90 metered zones.",
+     "By March 2026 US$13M of contracts had been signed, mostly for design and supervision. Designs for US$93M of works were under way.",
+     "The first 20 women were recorded under the plumber certification activity by June 2026, against a target of 550."
+    ],
+    "running":"Yes, to December 2028",
+    "scale":"US$300M; 1.6M people targeted",
+    "sector":"wash",
+    "tiles":[
+     [
+      "42%",
+      "of supplied water lost or unbilled nationally, end-2025"
+     ],
+     [
+      "6.7 points",
+      "national fall in losses over three years (IMF, 2026)"
+     ],
+     [
+      "3.8%",
+      "of World Bank-managed US$250M paid out, June 2026"
+     ],
+     [
+      "0 of 1.6M",
+      "people with better water service, April 2026"
+     ]
+    ],
+    "title":"Jordan Water Sector Efficiency Project and the national drive to cut water losses",
+    "tone":"poor",
+    "verdict":"National losses falling; this project far behind",
+    "weak":[
+     "Three years after approval almost nothing had been built. The World Bank lowered the progress rating in July 2025, citing the slow pace.",
+     "The target for water saved was cut in March 2026 from 10M to 7M m³ a year to match the works actually selected.",
+     "Utility finances are weak: the water companies missed their targets on unpaid bills at end-2025 and end-March 2026.",
+     "An earlier German-financed sewer project in the north was rated moderately unsuccessful in 2025 because few homes connected and upkeep was poor."
+    ],
+    "what":"The project replaces leaking pipes, divides networks into metered zones, cuts electricity used for pumping and builds a drought warning system. It supports a national plan to reduce water that is lost or not paid for. The Water Authority, the Jordan Valley Authority and three water companies carry it out. Part of the money is released only when agreed reforms are verified.",
+    "why":[
+     "The need is clear. Water saved now is usable before the National Water Carrier starts, and the Carrier's costly water will pass through the same pipes.",
+     "The World Bank saw moderate improvement in the pace of work in spring 2026 and still believes the objectives can be met by 2028.",
+     "Related reform is moving: in February 2026 a private operator won a four-year performance contract to run northern water services."
+    ],
+    "whyHead":"Why it is worth watching"
+   },
+   {
+    "evidenceNote":"MCC report and evaluation; MIGA; ministry",
+    "funders":"US Government · Samra Plant Company (Veolia and Morganti) · Arab Bank-led lenders · MIGA · Government of Jordan",
+    "glance":[
+     [
+      "Operator",
+      "Samra Plant Company (Veolia and Morganti)"
+     ],
+     [
+      "Contract",
+      "Build, operate, transfer, to 2037"
+     ],
+     [
+      "New funding",
+      "US$28M, backed by the US Government"
+     ],
+     [
+      "New works",
+      "Veolia with Consolidated Contractors Company"
+     ],
+     [
+      "Completion",
+      "2028"
+     ],
+     [
+      "Disbursed",
+      "Not published for the new works"
+     ]
+    ],
+    "id":"as-samra",
+    "links":[
+     "https://petra.gov.jo/en/news/jordan-signs-28m-deal-to-expand-as-samra-wastewater-treatment-plant",
+     "https://www.mcc.gov/resources/story/section-jor-ccr-as-samra-project/",
+     "https://www.miga.org/project/samra-wastewater-treatment-expansion-project"
+    ],
+    "meta":"Zarqa, serving Amman and Zarqa · 2008–2037 concession · US$28M current expansion",
+    "name":"As-Samra wastewater plant",
+    "plugin":"The current expansion is funded. The next need is the planned Wadi Zarqa plant, with 150,000 m³ a day in its first phase and a design-build period expected from 2028 to 2031. A new funder could repeat the As-Samra model: a capital grant of part of the cost, paid by milestone, beside private and bank finance.",
+    "results":[
+     "By the end of the US-funded expansion programme the plant released 109M m³ of treated water a year, above the 99M m³ target.",
+     "The US funder recorded no days on which treated water failed the quality standard at the end of that programme.",
+     "About 2M people in Zarqa and Amman were counted as benefiting, because farms took treated water and more fresh water went to homes (2018 report).",
+     "The new expansion was signed on 29 July 2026 and its construction phase launched on 19 November 2026, with completion due in 2028."
+    ],
+    "running":"Yes, concession to 2037; works to 2028",
+    "scale":"365,000 m³ a day; US$28M expansion",
+    "sector":"wash",
+    "tiles":[
+     [
+      "60 to 70%",
+      "of Jordan's wastewater treated here, per 2026 ministry statements"
+     ],
+     [
+      "365,000 m³",
+      "treated a day at full capacity since 2015"
+     ],
+     [
+      "+45,000 m³",
+      "a day to be added by 2028"
+     ],
+     [
+      "80%",
+      "of its own energy generated on site (MCC, 2018)"
+     ]
+    ],
+    "title":"As-Samra Wastewater Treatment Plant: operating concession and new expansion",
+    "tone":"good",
+    "verdict":"Working; expansion now under way",
+    "weak":[
+     "The last expansion was sized for needs up to 2025, and flows from Amman and Zarqa keep rising. The new works add only about 12%.",
+     "Most published results date from 2018 or earlier. Yearly volumes and quality data for 2025 were not found.",
+     "The independent evaluation found that farmers reported poorer irrigation water quality, although farm income did not fall.",
+     "A second EBRD-financed pipeline to the plant, awarded in August 2020 for 24 months, could not be confirmed as finished."
+    ],
+    "what":"Jordan's largest wastewater plant treats sewage from Amman and Zarqa and sends clean water to farms in the Jordan Valley. A private company financed, built and runs it, and must return it to the state in 2037. A US-backed expansion worth US$28M was signed in July 2026 and launched in November to raise capacity by 2028.",
+    "why":[
+     "It has run since 2008 under one long contract, and the private operator carries the duty to maintain it.",
+     "An independent evaluation confirmed that more treated water reached farmers, freeing 4M to 6M m³ of fresh water a year for towns.",
+     "US support continued after the 2025 aid cuts, and grants were mixed with private money: the last expansion cost about US$205M, including US$98M of US grants."
+    ],
+    "whyHead":"Why it counts as working"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "December 2023",
+       43.2,
+       0
+      ],
+      [
+       "December 2024",
+       80.8,
+       0
+      ],
+      [
+       "December 2025",
+       160,
+       0
+      ],
+      [
+       "June 2026",
+       188.4,
+       0
+      ]
+     ],
+     "caption":"Totals as reported at each date; the December 2025 figure is approximate. Chart by this digest from World Bank figures.",
+     "title":"NEPCO savings and extra revenue, as reported",
+     "unit":"JOD M"
+    },
+    "evidenceNote":"World Bank November 2026 status report; IMF",
+    "funders":"World Bank · National Electric Power Company (NEPCO) · Ministry of Energy and Mineral Resources",
+    "glance":[
+     [
+      "Funder",
+      "World Bank (IBRD), two US$250M loans"
+     ],
+     [
+      "Implementer",
+      "NEPCO, energy ministry and regulator"
+     ],
+     [
+      "Running",
+      "31 March 2023 to 29 February 2028"
+     ],
+     [
+      "Disbursed",
+      "US$361.1M, or 72%"
+     ],
+     [
+      "Overall risk",
+      "Substantial"
+     ],
+     [
+      "Payment method",
+      "On verified results"
+     ]
+    ],
+    "id":"electricity-efficiency",
+    "links":[
+     "https://documents.worldbank.org/curated/en/099111126064016627/pdf/P171296-1b99bb7d-467d-47b1-b7b0-a9a64bbe317e.pdf",
+     "https://documents.worldbank.org/curated/en/099063026062028820/pdf/P171296-6ca7f6dc-8b31-467c-91c9-8bfdb5d912c8.pdf",
+     "https://www.imf.org/-/media/files/publications/cr/2026/english/1jorea2026001.pdf"
+    ],
+    "meta":"All Jordan · March 2023–February 2028 · US$500M in loans",
+    "name":"Electricity efficiency and reliability",
+    "plugin":"The loans go to the treasury, so a new funder would work alongside them. The clearest gap is retrofitting the audited public buildings, through a grant or a revolving fund. Grid batteries are another: the EBRD and NEPCO signed an understanding on storage and grid renewal in April 2026, which could take co-lending or concessional finance.",
+    "results":[
+     "Reported savings and extra revenue at NEPCO rose from JOD 43.2M at end-2023 to JOD 188.4M in June 2026. The results table shows JOD 95M as the end target.",
+     "NEPCO received 2,334 GWh from wind and solar plants in January to June 2026, up from 2,072 GWh a year earlier.",
+     "The power cut index for 2025 was 0.41 interruptions per customer, within the limit of 0.5.",
+     "Five energy audits of public buildings were accepted by December 2025, towards a target of 20 by end-2027."
+    ],
+    "running":"Yes, to February 2028",
+    "scale":"US$500M; national power system",
+    "sector":"energy",
+    "tiles":[
+     [
+      "JOD 188.4M",
+      "savings and extra revenue reported at NEPCO, June 2026"
+     ],
+     [
+      "27%",
+      "of electricity from renewables, September 2026; floor is 26%"
+     ],
+     [
+      "US$361M",
+      "paid out of US$500M, November 2026 report"
+     ],
+     [
+      "Satisfactory",
+      "World Bank rating for objectives and progress, November 2026"
+     ]
+    ],
+    "title":"Electricity Sector Efficiency and Supply Reliability Program",
+    "tone":"good",
+    "verdict":"Working; two financial reforms off track",
+    "weak":[
+     "NEPCO still loses money: JOD 351M in 2025. The IMF projects losses of 1.2% of GDP in 2026 because of the regional war, then 0.8% in 2027.",
+     "Two results are marked off track: turning government advances into NEPCO equity, and prompt payment of electricity bills by public bodies.",
+     "NEPCO's 2025 accounts carry a warning about its ability to continue, because accumulated losses are several times its capital.",
+     "The November 2026 report gives two interruption figures, 0.23 and 0.41, without explaining the gap. A review of the electricity market slipped to December 2026."
+    ],
+    "what":"Two World Bank loans that pay out only when independent checks confirm results. They reward the state power company NEPCO and the government for cutting costs, raising revenue, keeping wind and solar power flowing, limiting power cuts and improving management. A second US$250M loan in April 2025 added energy savings in public buildings and cyber security for the grid.",
+    "why":[
+     "Independent agents verify results before money is released. The first US$250M loan is fully paid out and the second is 44% paid out.",
+     "The IMF separately reports that NEPCO's finances improved in 2025, with smart meters covering 95% of users.",
+     "The World Bank kept both ratings at Satisfactory in June and November 2026 despite regional conflict."
+    ],
+    "whyHead":"Why it counts as working"
+   },
+   {
+    "evidenceNote":"Petra, WAM, Railway Gazette; no independent results",
+    "funders":"L'IMAD Holding (Abu Dhabi) · Jordan Phosphate Mines · Arab Potash · Social Security Investment Fund · Government Investments Management Company",
+    "glance":[
+     [
+      "Owners",
+      "50% L'IMAD; 50% four Jordanian bodies"
+     ],
+     [
+      "Builder and operator",
+      "Etihad Rail as executing arm"
+     ],
+     [
+      "Cargo",
+      "13M tonnes phosphate, about 3M tonnes potash"
+     ],
+     [
+      "Structures",
+      "About 55 bridges and six tunnels"
+     ],
+     [
+      "Financial close",
+      "Expected early 2027"
+     ],
+     [
+      "Disbursed",
+      "Not published"
+     ]
+    ],
+    "id":"uae-jordan-railway",
+    "links":[
+     "https://petra.gov.jo/en/news/25-billion-aqaba-railway-project-to-transport-16-million-tons-of-minerals-annually-create-5000-jobs",
+     "https://www.railwaygazette.com/jordan/2026/10/20/jordan-breaks-ground-on-uae-backed-2-5bn-freight-railway/",
+     "https://sharjah24.ae/en/Articles/2026/10/05/AL017"
+    ],
+    "meta":"Aqaba, Ma'an and Ghor Al Safi · launched October 2026, about five years' main works · about US$2.5bn",
+    "name":"UAE-Jordan railway",
+    "plugin":"This is a commercial investment led by Abu Dhabi, so grant money should not go into the railway itself. A development funder could support what surrounds it: technical training so people in Ma'an, Aqaba and Karak can take the jobs, small supplier finance, and public works for the Ma'an dry port. Agree these with the company before main works begin.",
+    "results":[
+     "The company was set up in April 2026. The ground-breaking took place in Aqaba on 5 October 2026 before King Abdullah II and the Crown Prince of Abu Dhabi.",
+     "The first contract, worth about US$10M, covers access roads to the railway, tunnel and bridge sites. It was reported as awarded on 19 October 2026.",
+     "Main construction is due to start in early 2027 and take about five years. No track has been reported as laid."
+    ],
+    "running":"Yes, main works due early 2027",
+    "scale":"US$2.5bn; 403 km of railway",
+    "sector":"trade",
+    "tiles":[
+     [
+      "403 km",
+      "of track, including a 43 km link to Ma'an"
+     ],
+     [
+      "US$2.5bn",
+      "stated investment, shared equally by the two sides"
+     ],
+     [
+      "16M tonnes",
+      "of phosphate and potash a year at design capacity"
+     ],
+     [
+      "5,000",
+      "jobs expected by the company in southern Jordan"
+     ]
+    ],
+    "title":"Aqaba-Al Shidiyeh-Ma'an Railway: freight line from the mines to the port",
+    "tone":"early",
+    "verdict":"Too early to judge; financing not closed",
+    "weak":[
+     "Financing is not complete. Officials expected financial close in early 2027, and the launch announcements name no lenders or main contractor.",
+     "The scheme grew from 360 km and US$2.3bn in April 2026 to 403 km and US$2.5bn in October.",
+     "Operations were first planned for 2030. Five years of works from early 2027 point to about 2032; no official opening date has been given.",
+     "The expected saving for the mines is small against the cost, about 1.6% a year by this digest's calculation. Returns therefore depend on volumes and tariffs, and tariffs were not found."
+    ],
+    "what":"A 403 km freight railway from the phosphate mines at Shidiya and the potash works at Ghor Al Safi to the port of Aqaba, with a link to the logistics zone at Ma'an. A company owned half by Abu Dhabi's L'IMAD and half by Jordanian bodies is developing it. Etihad Rail is to carry out the work. Ownership passes to Jordan after 30 years.",
+    "why":[
+     "Its main customers, the phosphate and potash companies, are also shareholders, which gives the line a clear source of traffic.",
+     "Developers expect transport costs to fall by about US$40M a year and lorry traffic on southern roads to ease.",
+     "Both leaderships back it, and the IMF counts it among the projects expected to support growth in 2027."
+    ],
+    "whyHead":"Why it is worth watching"
+   },
+   {
+    "evidenceNote":"World Bank status reports; IMF review June 2026",
+    "funders":"World Bank · Government of Jordan · UK (FCDO)",
+    "glance":[
+     [
+      "Funder",
+      "World Bank loans; UK technical assistance grant"
+     ],
+     [
+      "Implementer",
+      "National Aid Fund; Ministry of Social Development"
+     ],
+     [
+      "Running",
+      "Emergency project to December 2026; successor to March 2029"
+     ],
+     [
+      "Disbursed",
+      "US$960M of US$990M; US$151M of US$400M"
+     ],
+     [
+      "World Bank rating",
+      "Highly satisfactory; successor satisfactory"
+     ],
+     [
+      "Main risk",
+      "Keeping budget for the larger caseload"
+     ]
+    ],
+    "id":"naf-cash-transfers",
+    "links":[
+     "https://documents.worldbank.org/curated/en/099031026161024906/pdf/P173974-fb5a2bd7-ea0f-4411-9523-1dd59718ba19.pdf",
+     "https://documents.worldbank.org/curated/en/099090326113535695/pdf/P508708-4c7ed59a-6c5e-4e77-a66a-350be3246796.pdf",
+     "https://www.imf.org/-/media/files/publications/cr/2026/english/1jorea2026001.pdf"
+    ],
+    "meta":"All Jordan · emergency project 2020 to December 2026; successor May 2025 to March 2029 · US$990M and US$400M in World Bank loans",
+    "name":"National Aid Fund cash transfers",
+    "plugin":"The clearest entry is grant funding for systems: the World Bank-run trust fund already used by the UK, Netherlands, Canada, Germany and Norway, or parallel grants for the social registry and disability support. Co-lending would suit a larger budget. Payment should be tied to verified caseload results.",
+    "results":[
+     "The emergency project had supported 455,863 households by December 2025, above its target of 400,000.",
+     "The core unified cash programme held 210,837 households in the June 2026 data, above the 200,000 floor the successor loan pays for.",
+     "By June 2026, 59,007 people on cash support had received at least one extra service, mainly health insurance or scholarships.",
+     "By July 2026, 3,340 beneficiaries, including 1,836 women, had been linked to work or training programmes, towards a target of 10,000.",
+     "A new cash programme for people with disabilities and older people was approved and gazetted in April 2026."
+    ],
+    "running":"Yes, successor to March 2029",
+    "scale":"About 250,000 households; US$1.39bn in loans",
+    "sector":"social",
+    "tiles":[
+     [
+      "250,000",
+      "households on National Aid Fund cash, end-2025 (IMF)"
+     ],
+     [
+      "65%",
+      "of the poor covered, end-2025 (IMF)"
+     ],
+     [
+      "100%",
+      "of beneficiary households paid digitally, December 2025"
+     ],
+     [
+      "37.8%",
+      "of the US$400M successor loan disbursed, July 2026"
+     ]
+    ],
+    "title":"National Aid Fund cash transfers: the emergency project and its successor",
+    "tone":"good",
+    "verdict":"Working; registry and shock reforms late",
+    "weak":[
+     "The single social registry is late: due December 2025, now expected by December 2026. No social service used it as sole entry point by February 2026.",
+     "The early warning system and emergency cash procedures were not finished by June 2026, although shock response is one of three programme aims.",
+     "The new disability and older persons' grant had no recorded recipients by June 2026, against a target of 20,000.",
+     "The US$1.36M UK-funded support grant had recorded no spending by July 2026 and closes in April 2027."
+    ],
+    "what":"The National Aid Fund pays monthly cash to poor Jordanian families, chosen with a data-based welfare formula and paid digitally. World Bank loans financed its expansion from 2020. That emergency project closes on 31 December 2026. A results-based successor now pays for keeping the larger caseload and adding health insurance, job referrals, disability support and shock response.",
+    "why":[
+     "World Bank status reports rate progress highly satisfactory on the emergency project (March 2026) and satisfactory on the successor (September 2026).",
+     "The IMF separately reports about 250,000 households, or 1.2 million people, receiving cash at end-2025.",
+     "Payments are fully digital and 97.1% of grievances were handled on time by December 2025."
+    ],
+    "whyHead":"Why it counts as working"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "Competency-based hiring",
+       90,
+       0
+      ],
+      [
+       "Quality kindergartens",
+       89,
+       0
+      ],
+      [
+       "Vocational graduates",
+       26,
+       0
+      ],
+      [
+       "Refugees in vocational",
+       11,
+       1
+      ],
+      [
+       "Extra kindergarten places",
+       1,
+       1
+      ],
+      [
+       "Early reading programmes",
+       0,
+       1
+      ]
+     ],
+     "caption":"Share of the 2029 target reached; several values await verification. Chart by this digest from the report's figures.",
+     "title":"Progress towards end targets, August 2026",
+     "unit":"%"
+    },
+    "evidenceNote":"World Bank status report; UNICEF and WFP updates",
+    "funders":"World Bank · Global Concessional Financing Facility · Forced displacement trust fund · Early Learning Partnership · Ministry of Education",
+    "glance":[
+     [
+      "Funder",
+      "World Bank loan US$393M; grants US$12M"
+     ],
+     [
+      "Implementer",
+      "Ministry of Education"
+     ],
+     [
+      "Running",
+      "September 2024 to June 2029"
+     ],
+     [
+      "Disbursed",
+      "US$181M of US$405M, September 2026"
+     ],
+     [
+      "World Bank rating",
+      "Satisfactory; overall risk moderate"
+     ],
+     [
+      "Partners alongside",
+      "EU and UNICEF; WFP on school meals"
+     ]
+    ],
+    "id":"masar-education",
+    "links":[
+     "https://documents.worldbank.org/curated/en/099090126121017216/pdf/P503369-8b8c11bb-af66-4711-ba24-66154a65761b.pdf",
+     "https://documents.worldbank.org/curated/en/099061925085596554/pdf/P503369-49d86b99-2037-4596-900f-e98817229ad7.pdf",
+     "https://www.unicef.org/jordan/press-releases/ministry-education-and-unicef-launch-20-million-learning-recovery-programme-300"
+    ],
+    "meta":"All Jordan · September 2024 to June 2029 · US$405M",
+    "name":"MASAR education reform",
+    "plugin":"The World Bank is preparing US$123.5M more for digital learning, including US$23.5M of trust-funded grants. A new funder could contribute to that grant share, or finance early reading in parallel, where results lag most. School meals are another option: the grant part closes on 31 December 2026.",
+    "results":[
+     "More than 80,000 children were in kindergartens meeting the quality standard by August 2026, up from 52,581 at end-2025.",
+     "Over 12,700 students had graduated from BTEC vocational programmes by August 2026, towards a target of 50,000 graduates from accredited programmes. The figure is preliminary.",
+     "The law creating the merged education ministry went to Parliament, and the Cabinet approved the bylaw on its structure.",
+     "1,306 teachers had completed an in-service diploma by August 2026, against a target of 400.",
+     "School meals under the grant reached 66,742 pupils, including 26,533 refugees, at the last count in December 2025."
+    ],
+    "running":"Yes, to June 2029",
+    "scale":"US$405M; over 80,000 kindergarten children",
+    "sector":"education",
+    "tiles":[
+     [
+      "Over 80,000",
+      "children in kindergartens meeting quality standards, August 2026 (target 90,000)"
+     ],
+     [
+      "63%",
+      "of new teachers and leaders hired on competency (unverified)"
+     ],
+     [
+      "54%",
+      "of 10-year-olds cannot read age-appropriate text (August 2025)"
+     ],
+     [
+      "45%",
+      "of funds disbursed, September 2026"
+     ]
+    ],
+    "title":"MASAR: kindergartens, early reading, vocational schools and ministry reform",
+    "tone":"mixed",
+    "verdict":"Working; early reading results not started",
+    "weak":[
+     "No pupils in grades 1 to 3 were yet counted in targeted reading programmes by August 2026, against a target of 150,000.",
+     "Only 259 additional kindergarten places were recorded, against a target of 25,000, so gains so far are in quality, not access.",
+     "Several figures await verification. The same report gives over 3,000 and 4,897 for kindergarten classrooms meeting the standard.",
+     "Only 529 refugee students had entered upper-secondary vocational education, against a target of 5,000."
+    ],
+    "what":"A results-based programme that pays the Ministry of Education when agreed steps are verified: better kindergarten classrooms, early-grade reading, vocational (BTEC) routes to work, competency-based teacher hiring and the merger of education bodies into one ministry. A small grant part supports school meals and teacher diplomas, with a focus on areas hosting refugees.",
+    "why":[
+     "The World Bank rated both outcome progress and implementation satisfactory in September 2026.",
+     "Reforms are moving as well as outputs: hiring rules, ministry structure and the literacy plan are adopted or in force.",
+     "Other partners are adding to the same agenda: the EU and UNICEF launched a EUR 20M learning recovery programme in 300 schools in November 2026."
+    ],
+    "whyHead":"Why it counts as working"
+   },
+   {
+    "evidenceNote":"World Bank appraisal and first status report",
+    "funders":"World Bank · Global Concessional Financing Facility · Abu Dhabi Fund for Development (parallel) · Ministry of Health",
+    "glance":[
+     [
+      "Funder",
+      "World Bank; Global Concessional Financing Facility"
+     ],
+     [
+      "Implementer",
+      "Ministry of Health"
+     ],
+     [
+      "Running",
+      "July 2026 to June 2031"
+     ],
+     [
+      "Disbursed",
+      "US$101M of US$400M, September 2026"
+     ],
+     [
+      "World Bank rating",
+      "Satisfactory; first report only"
+     ],
+     [
+      "Parallel funding",
+      "Abu Dhabi grant, AED 370M, in progress"
+     ]
+    ],
+    "id":"health-sector-reform",
+    "links":[
+     "https://documents.worldbank.org/curated/en/099092226105516160/pdf/P508781-6ead7461-8a5f-429d-b807-2ee25dc7cd70.pdf",
+     "https://documents.worldbank.org/curated/en/099052626172516783/pdf/BOSIB-3c5a0ce2-b621-4419-aaf2-cd2e4ca6168a.pdf",
+     "https://jordantimes.com/news/local/health-digital-economy-ministries-expand-digital-health-centre-services"
+    ],
+    "meta":"All Jordan · July 2026 to June 2031 · US$400M, plus a parallel AED 370M Abu Dhabi grant",
+    "name":"Health Sector Reform Program",
+    "plugin":"Avoid a separate project. Realistic routes are parallel grants for screening equipment, health worker training or digital links between hospitals, agreed with the Ministry of Health and the Abu Dhabi Fund. A contribution through the Global Concessional Financing Facility would lower borrowing costs. Wait for verified results before committing to scale.",
+    "results":[
+     "The programme took effect on 8 July 2026. In the first status report, outcome indicators were still at their starting values in September 2026.",
+     "Preparation moved ahead: a national breast cancer screening initiative was launched and core support consultants were mobilised.",
+     "The parallel Digital Health Centre, open since July 2025, had issued over 29,000 remote radiology reports by February 2026.",
+     "The same centre had monitored over 19,000 dialysis sessions and followed more than 900 intensive care patients remotely."
+    ],
+    "running":"Yes, to June 2031",
+    "scale":"US$400M over five years",
+    "sector":"health",
+    "tiles":[
+     [
+      "US$400M",
+      "World Bank package: US$349M loan and US$51M concessional grant"
+     ],
+     [
+      "25%",
+      "disbursed by September 2026, before results were recorded"
+     ],
+     [
+      "2.2%",
+      "of eligible women screened for breast cancer, 2024 (target 7%)"
+     ],
+     [
+      "12 hospitals",
+      "linked to the Abu Dhabi-funded Digital Health Centre, February 2026"
+     ]
+    ],
+    "title":"Jordan Health Sector Reform Program, with the Abu Dhabi-funded digital health project alongside",
+    "tone":"early",
+    "verdict":"Too early to judge",
+    "weak":[
+     "There are no results to judge yet, and the September 2026 rating reflects preparation only.",
+     "The operations manual was still in draft in September 2026.",
+     "Much depends on hospital billing and referral systems that were not yet in use.",
+     "The published output figures for the Digital Health Centre come from the ministries running it, without independent checks."
+    ],
+    "what":"A five-year programme that pays the Ministry of Health for verified results. It aims to stop new hospital debts, cut avoidable referrals, target health subsidies better, and expand screening for diabetes, high blood pressure, lung disease and breast cancer in health centres. It also pays for remote specialist care, where an Abu Dhabi-funded project is already operating.",
+    "why":[
+     "It targets a clear fiscal problem: JOD 113 million of new health arrears in 2024, with a target of zero by June 2031.",
+     "Less than 1.6% of government health spending went to prevention in 2021, so low-cost screening could bring large gains.",
+     "The remote care part builds on a service already running in 12 public hospitals and three health centres."
+    ],
+    "whyHead":"Why it is worth watching"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "People trained",
+       117,
+       0
+      ],
+      [
+       "Private investment",
+       100,
+       0
+      ],
+      [
+       "New income opportunities",
+       73,
+       0
+      ],
+      [
+       "Technology hub users",
+       68,
+       0
+      ],
+      [
+       "Start-ups matched",
+       41,
+       1
+      ],
+      [
+       "Syrians with new income",
+       11,
+       1
+      ],
+      [
+       "Syrians trained",
+       4,
+       1
+      ]
+     ],
+     "caption":"Training passed its target while refugee results stayed low. Chart by this digest from the report's figures.",
+     "title":"Share of end target reached, September 2026",
+     "unit":"%"
+    },
+    "evidenceNote":"World Bank status, mission and restructuring reports",
+    "funders":"World Bank · Global Concessional Financing Facility · Ministry of Digital Economy",
+    "glance":[
+     [
+      "Funder",
+      "World Bank US$163.1M; concessional grant US$36.9M"
+     ],
+     [
+      "Implementer",
+      "Ministry of Digital Economy and Entrepreneurship"
+     ],
+     [
+      "Running",
+      "April 2020 to August 2028"
+     ],
+     [
+      "Disbursed",
+      "US$108M of US$200M, November 2026"
+     ],
+     [
+      "World Bank rating",
+      "Moderately satisfactory, raised November 2026"
+     ],
+     [
+      "Original closing date",
+      "March 2025"
+     ]
+    ],
+    "id":"youth-technology-jobs",
+    "links":[
+     "https://documents.worldbank.org/curated/en/099112926124040003/pdf/P170669-0b2912a7-e4a4-4c4e-8439-e9a8eecb0c8e.pdf",
+     "https://documents.worldbank.org/curated/en/099100226130531275/pdf/P170669-9d1a2de9-7266-43c1-8828-f63999846029.pdf",
+     "https://documents.worldbank.org/curated/en/099112926124015796/pdf/P170669-c93b333b-106b-43ef-af47-70f52333d91c.pdf"
+    ],
+    "meta":"All Jordan · April 2020 to August 2028 · US$200M",
+    "name":"Youth, Technology and Jobs",
+    "plugin":"A follow-on operation, YTJ 2.0, is being designed, so this is a good time to shape it. A funder could co-finance wage subsidies or training tied to verified jobs, support the regional hubs, or fund a refugee employment window. Agree job verification rules and work permit changes first.",
+    "results":[
+     "Of the 7,345 people reporting new income by September 2026, 3,441 were Jordanian women, above the target of 3,000.",
+     "Training reached 10,157 Jordanian women, more than double the target of 4,800.",
+     "SANAD recorded about 52.9 million service transactions, more than ten times the target, and 178 services were digitised.",
+     "Private investment mobilised in digital services reached US$20.1M by September 2026, just above the US$20M target.",
+     "Hubs in Aqaba and Irbid opened in June 2026. Total hub users rose from 3,391 in June to 8,204 in September."
+    ],
+    "running":"Yes, to August 2028",
+    "scale":"US$200M; 17,602 people trained",
+    "sector":"econ",
+    "tiles":[
+     [
+      "7,345",
+      "people with new income opportunities, September 2026 (target 10,000)"
+     ],
+     [
+      "17,602",
+      "people trained by project providers (target 15,000)"
+     ],
+     [
+      "163",
+      "Syrians with new income opportunities (target 1,500)"
+     ],
+     [
+      "54%",
+      "of US$200M disbursed after six and a half years"
+     ]
+    ],
+    "title":"Youth, Technology and Jobs: digital skills, digital services and income opportunities",
+    "tone":"mixed",
+    "verdict":"Working, with delays; weak for refugees",
+    "weak":[
+     "Income opportunities include short freelance tasks and part-time work, so they are not the same as full-time jobs.",
+     "Syrian participation is far below plan. Work permit rules, employer reluctance and social security checks are the stated causes.",
+     "Budget limits slowed spending, and almost half of the money was still undisbursed in November 2026.",
+     "Grants to start-ups were dropped in the September 2026 restructuring, with no such grant ever paid."
+    ],
+    "what":"The project trains young people in digital skills, helps technology and outsourcing firms hire and expand, runs three technology hubs, and puts government services and payments online through the SANAD platform. It began in 2020 and has been extended to August 2028, because income results and spending fell behind plan.",
+    "why":[
+     "The World Bank raised both ratings from moderately unsatisfactory in March 2026 to moderately satisfactory in November 2026.",
+     "The income measure rose from 4,938 in February to 7,345 in September 2026, so the pace is improving.",
+     "Digital service and school curriculum targets were passed well before closing; 760,554 pupils had received the digital skills curriculum."
+    ],
+    "whyHead":"Why it counts as working"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "Farmers reached",
+       57,
+       0
+      ],
+      [
+       "Seedlings handed out",
+       47,
+       0
+      ],
+      [
+       "Climate-smart training",
+       41,
+       0
+      ],
+      [
+       "People better protected",
+       36,
+       0
+      ],
+      [
+       "Rainwater storage",
+       14,
+       1
+      ],
+      [
+       "Skills and job matching",
+       11,
+       1
+      ],
+      [
+       "Water-saving loans verified",
+       0,
+       1
+      ]
+     ],
+     "caption":"Farmer reach is ahead of water storage and skills. Chart by this digest from the report's figures.",
+     "title":"Share of 2030 target reached, June 2026",
+     "unit":"%"
+    },
+    "evidenceNote":"World Bank status and mission reports; ILO study",
+    "funders":"World Bank · Global Concessional Financing Facility · PROSPECTS trust fund · Ministry of Agriculture",
+    "glance":[
+     [
+      "Funder",
+      "World Bank US$185.6M; trust fund grants US$55.4M"
+     ],
+     [
+      "Implementer",
+      "Ministry of Agriculture; Agricultural Credit Corporation"
+     ],
+     [
+      "Running",
+      "November 2022 to September 2030"
+     ],
+     [
+      "Disbursed",
+      "US$117M of US$241M, October 2026"
+     ],
+     [
+      "World Bank rating",
+      "Satisfactory outcome; moderately satisfactory delivery"
+     ],
+     [
+      "Overall risk",
+      "Substantial"
+     ]
+    ],
+    "id":"ardi-agriculture",
+    "links":[
+     "https://documents.worldbank.org/curated/en/099101326132038186/pdf/P167946-67c12899-7770-4a10-a3ff-d1999d9b6710.pdf",
+     "https://documents.worldbank.org/curated/en/099101326131540532/pdf/P167946-396b2d42-28b7-4082-94fc-c949b140011a.pdf",
+     "https://members.ifad.org/lapse-of-time/docs/en/EB-2026-LOT-P-1.pdf"
+    ],
+    "meta":"All Jordan · November 2022 to September 2030 · US$241M in World Bank and trust fund financing",
+    "name":"ARDI agriculture programme",
+    "plugin":"Grants for independent verification and a monitoring system would be small and would speed up everything else. For a stand-alone entry, IFAD's related US$34M livestock project (SIGHT-II), with the same ministry, showed a US$10.44M financing gap in its March 2026 board paper; check its status first.",
+    "results":[
+     "Farmers reached rose from 46,404 in January to 63,812 in June 2026, including 11,075 women.",
+     "About 111,500 people had better protection against climate risks by June 2026, including 54,412 women.",
+     "In the Badia drylands, 10,650 herding households had better water for their animals, up from 3,000 in January 2026.",
+     "Supported nurseries had handed out 852,000 drought-tolerant seedlings by June 2026.",
+     "2,181 people completed skills training and job matching by June 2026, including 1,054 women."
+    ],
+    "running":"Yes, to September 2030",
+    "scale":"US$241M; 63,812 farmers reached",
+    "sector":"food",
+    "tiles":[
+     [
+      "63,812",
+      "farmers reached with assets or services, June 2026 (target 112,303)"
+     ],
+     [
+      "2.2M m³",
+      "rainwater storage capacity recorded (target 16.2M m³)"
+     ],
+     [
+      "US$16.5M",
+      "of results waiting for audit checks, June 2026"
+     ],
+     [
+      "49%",
+      "of US$241M disbursed, October 2026"
+     ]
+    ],
+    "title":"ARDI: climate-resilient farming, water harvesting and agricultural value chains",
+    "tone":"mixed",
+    "verdict":"Working, with delays and weak monitoring",
+    "weak":[
+     "Monitoring was downgraded to moderately unsatisfactory in June 2026: no manual, no digital system and a vacant specialist post after three years.",
+     "Slow checks by the Audit Bureau hold up payments, and US$54.1M of the money paid by June 2026 was advances for results still to come.",
+     "Export value chain work lags: no exports were yet covered by crop tracing, and 580 water-saving loans were still unverified.",
+     "Farmer satisfaction surveys had not been carried out, and grievance procedures were late."
+    ],
+    "what":"A results-based programme for the farm sector. It pays for rainwater harvesting, drought-tolerant seedlings, better advice and animal health services, loans for water-saving equipment, food safety laboratories, crop tracing for export and skills training that includes refugees. Additional financing of US$116M was approved in December 2025, and the closing date is now September 2030.",
+    "why":[
+     "The World Bank rated outcome progress satisfactory and implementation moderately satisfactory in October 2026.",
+     "Ten of the fourteen results due in 2026 were judged likely to be met on time in the June 2026 review.",
+     "Evidence from a separate ILO project supports the approach: about 80% of farmers with new rainwater units reported higher yields (March 2026)."
+    ],
+    "whyHead":"Why it counts as working"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "2022",
+       260,
+       0
+      ],
+      [
+       "2023",
+       272,
+       0
+      ],
+      [
+       "2024",
+       241,
+       0
+      ],
+      [
+       "2025",
+       238,
+       0
+      ],
+      [
+       "2026",
+       218,
+       1
+      ]
+     ],
+     "caption":"Income has fallen each year since 2023. Chart by this digest from the UNHCR survey's figures.",
+     "title":"Average refugee household income per month",
+     "unit":" JOD"
+    },
+    "evidenceNote":"UNHCR updates and survey; WFP briefs",
+    "funders":"WFP · UNHCR · multiple government and private donors",
+    "glance":[
+     [
+      "Funder",
+      "WFP and UNHCR donors"
+     ],
+     [
+      "Implementer",
+      "WFP; UNHCR"
+     ],
+     [
+      "Running",
+      "WFP plan to 2027; UNHCR yearly"
+     ],
+     [
+      "UNHCR gap",
+      "Nearly US$200M, 30 September 2026"
+     ],
+     [
+      "WFP need",
+      "US$28.6M, August 2026 to January 2027"
+     ],
+     [
+      "Payment rate",
+      "JOD 15 per person monthly, camps"
+     ]
+    ],
+    "id":"refugee-cash-food",
+    "links":[
+     "https://data.unhcr.org/en/documents/details/124571",
+     "https://data.unhcr.org/en/documents/details/124999",
+     "https://docs.wfp.org/api/documents/WFP-0000173671/download/"
+    ],
+    "meta":"Camps and host communities · WFP plan 2023–2027; UNHCR annual appeal · UNHCR 2026 appeal US$280M",
+    "name":"Refugee cash and food support",
+    "plugin":"This is the quickest route to direct relief: a grant to WFP or UNHCR, earmarked for Jordan. The amounts are modest, with WFP needing US$28.6M for six months. Restoring food aid for the poorest families outside camps is the clearest gap. Pair it with support for work permits, since need will outlast short grants.",
+    "results":[
+     "UNHCR paid basic needs cash to about 13,000 families in host communities between July and September 2026.",
+     "Since its launch, UNHCR return cash has helped more than 17,000 people from camps. In September 2026 it was opened to those outside camps, reaching 3,000 that month.",
+     "WFP supported about 81,000 people in camps in July 2026, at a reduced JOD 15 (about US$21) per person a month.",
+     "About 230,500 refugees returned to Syria from Jordan between 8 December 2024 and 30 September 2026, which lowers the caseload."
+    ],
+    "running":"Yes, on short-term funding",
+    "scale":"81,000 on food aid; 13,000 families cash",
+    "sector":"social",
+    "tiles":[
+     [
+      "135,000",
+      "refugees in host communities lost WFP food aid, April 2026"
+     ],
+     [
+      "81,000",
+      "refugees in camps still received food aid, July 2026"
+     ],
+     [
+      "29%",
+      "of UNHCR's US$280M appeal funded, 30 September 2026"
+     ],
+     [
+      "330,877",
+      "refugees registered with UNHCR, 30 November 2026"
+     ]
+    ],
+    "title":"Refugee cash and food support: WFP and UNHCR in Jordan",
+    "tone":"mixed",
+    "verdict":"Delivers, but shrinking and badly underfunded",
+    "weak":[
+     "Needs are not being met: 70% of refugee households could not cover half of their basic needs in 2026.",
+     "Average household income fell from JOD 238 a month in 2025 to JOD 218 in 2026, while spending averaged JOD 316.",
+     "Donor loss is visible: the United States was on WFP Jordan's donor list in October 2025 but not in May 2026.",
+     "The caseload is moving with returns to Syria, so any multi-year budget needs regular review."
+    ],
+    "what":"WFP gives monthly food assistance to refugees, and UNHCR pays cash to the poorest refugee families for basic needs and to those choosing to return to Syria. The delivery systems are established and partly digital. Funding fell sharply in 2026, and food assistance outside the camps stopped in April.",
+    "why":[
+     "Money reaches people: 89% of recipients were satisfied in UNHCR's follow-up checks, as reported in July 2026.",
+     "In camps, WFP and UNHCR cash makes up about half of household income, based on UNHCR's August 2026 survey data.",
+     "UNHCR publishes funding, population and household survey data regularly, so results can be followed."
+    ],
+    "whyHead":"Why it counts as working"
+   }
+  ],
+  "reports":[
+   {
+    "data":[
+     [
+      "Size of economy",
+      "US$61.7bn (2025)"
+     ],
+     [
+      "Income per person",
+      "US$5,355 (2025)"
+     ],
+     [
+      "Population",
+      "11.5 million (2025)"
+     ],
+     [
+      "Inflation",
+      "2.1% average, January to July 2026"
+     ],
+     [
+      "Unemployment, Jordanians",
+      "21% (Q2 2026)"
+     ],
+     [
+      "Fiscal deficit",
+      "5.0% of GDP (2025)"
+     ],
+     [
+      "Current account deficit",
+      "7.3% of GDP (2026 estimate)"
+     ],
+     [
+      "Debt forecast",
+      "80.6% of GDP (2028)"
+     ],
+     [
+      "Foreign direct investment",
+      "3.0% of GDP, net (2025)"
+     ]
+    ],
+    "dataTitle":"Key data",
+    "findings":[
+     "The economy grew 2.9% in the first quarter of 2026, led by agriculture (6.8%), manufacturing (5.3%) and mining (4.7%).",
+     "Growth is forecast at 2.9% in 2027 and 3.0% in 2028, which the Bank considers too slow to absorb new jobseekers.",
+     "Tourism receipts fell 5.3% in the first half of 2026, with spending by American and European visitors down and spending by Arab visitors up.",
+     "The central government deficit reached 2.8% of GDP by end-June 2026, up from 2.5% a year earlier; spending grew faster than revenue.",
+     "Foreign reserves rose to US$26.1bn at end-June 2026, enough to pay for about 8.6 months of goods imports.",
+     "Jordan has published no new poverty figures since 2018, when 15.7% of Jordanians were counted as poor.",
+     "About 228,000 registered refugees had returned to Syria by September 2026; an estimated 343,000 registered Syrian refugees remain, half of them children."
+    ],
+    "funder":"Grants and very low-cost finance fit better than new sovereign debt. The clearest gaps are private job creation for women and young people, and lower utility losses. Support for publishing up-to-date household survey results would be inexpensive and would improve targeting for every donor.",
+    "id":"wb-economic-outlook",
+    "limits":"The forecasts depend on how the regional conflict develops, and the Bank sees risks as mainly negative. The national poverty rate covers Jordanians only and rests on a 2017–18 survey. These are short updates, not full studies.",
+    "links":[
+     "https://thedocs.worldbank.org/en/doc/65cf93926fdb3ea23b72f277fc249a72-0500042021/related/mpo-jor.pdf",
+     "https://documents.worldbank.org/curated/en/099643504212539299/pdf/IDU-270e63fb-b04f-4cad-a8d8-ae26d020f93a.pdf"
+    ],
+    "org":"World Bank",
+    "recommends":[
+     "Keep reducing the deficit gradually while protecting priority social and investment spending.",
+     "Improve tax administration and spending efficiency, and contain losses at the public utilities.",
+     "Speed up reforms that let private firms invest, expand and hire, especially women and young people."
+    ],
+    "reliability":"Medium-high",
+    "tiles":[
+     [
+      "2.7%",
+      "economic growth estimated for 2026"
+     ],
+     [
+      "83.6%",
+      "of GDP: government debt at end-2025"
+     ],
+     [
+      "14.7%",
+      "of women in the labour force, Q2 2026"
+     ],
+     [
+      "67%",
+      "of refugees living in poverty, 2025"
+     ]
+    ],
+    "title":"Macro Poverty Outlook and Poverty & Equity Brief: Jordan",
+    "type":"Economic update · October 2026 · All Jordan",
+    "what":"The World Bank's two current country updates, read together. One covers growth, public finances and forecasts to 2028; the other covers poverty, refugees and jobs. Both draw on official statistics and World Bank modelling. They are used here because the latest Jordan Economic Monitor found, issued in October 2024, is now out of date.",
+    "year":"October 2026"
+   },
+   {
+    "data":[
+     [
+      "Growth forecast",
+      "2.7% (2026), 3.1% (2027)"
+     ],
+     [
+      "Public debt",
+      "83.6% of GDP (end-2025)"
+     ],
+     [
+      "Debt goal",
+      "Below 80% of GDP by 2028"
+     ],
+     [
+      "Electricity company losses",
+      "0.8% of GDP (2025)"
+     ],
+     [
+      "Water sector losses",
+      "0.4% of GDP (2025)"
+     ],
+     [
+      "Unidentified official financing",
+      "US$512M (2027), US$653M (2028)"
+     ],
+     [
+      "World Bank budget loans",
+      "US$1.2bn expected (2026)"
+     ],
+     [
+      "EU budget loans",
+      "US$348M expected (2026)"
+     ],
+     [
+      "Sixth review",
+      "US$294M, awaiting Board (November 2026)"
+     ]
+    ],
+    "dataTitle":"Key data",
+    "findings":[
+     "Jordan met all the binding targets and all three reform benchmarks set for this review, despite the war in the region.",
+     "It missed indicative targets on public debt and on unpaid bills at water distribution companies, both at end-2025 and at end-March 2026.",
+     "The IMF agreed to slightly looser 2026 deficit targets; extra grants of US$200M from regional partners offset most of the cost.",
+     "The state electricity company's losses are projected to rise to 1.2% of GDP in 2026, after gas supplies were interrupted in March.",
+     "Without reform, social security benefit payments would exceed contributions by 2029 and the reserves would run out by 2048.",
+     "National Aid Fund cash transfers reached about 250,000 households at end-2025, covering around 65% of the poor.",
+     "If the war's disruptions lasted through 2026, growth would fall to 1.8% and the debt target would slip by two years to 2030."
+    ],
+    "funder":"The review identifies no lender yet for US$512M of official financing in 2027 and US$653M in 2028. Openings include budget support tied to agreed reforms, and water storage and distribution works needed before Aqaba-Amman water arrives. Another is extending Estidama, which subsidised social security contributions and registered close to 50,000 people.",
+    "id":"imf-fifth-review",
+    "limits":"Data stop in spring 2026, and the baseline assumed that disruption would ease by mid-2026. The IMF is also a lender to Jordan, so it is not a fully detached observer. The status of the sixth review comes from press reports; no Board decision was found by 8 December 2026.",
+    "links":[
+     "https://www.imf.org/-/media/files/publications/cr/2026/english/1jorea2026001.pdf",
+     "https://www.arabnews.pk/business/jordan-imf-reach-staff-level-agreement-on-reviews-paving-way-for-294m-3006063"
+    ],
+    "org":"IMF",
+    "recommends":[
+     "Pass the pension reform, which would raise retirement ages by five years, phased in from 2030.",
+     "Return to automatic fuel pricing and keep support targeted and temporary.",
+     "Cut utility losses and prepare the water network for supply from the Aqaba-Amman project.",
+     "Lower the cost of formal employment and make labour rules more flexible."
+    ],
+    "reliability":"High",
+    "tiles":[
+     [
+      "US$188M",
+      "released after Board approval in June 2026"
+     ],
+     [
+      "US$1.3bn",
+      "total size of the main IMF loan"
+     ],
+     [
+      "8.3%",
+      "of GDP spent on pensions in 2025"
+     ],
+     [
+      "US$3.3bn",
+      "external budget financing needed in 2026"
+     ]
+    ],
+    "title":"Jordan: Fifth Review under the Extended Fund Facility and Second Review under the Resilience and Sustainability Facility",
+    "type":"Programme review · June 2026 · All Jordan",
+    "what":"The IMF's check on whether Jordan is meeting the terms of its loan programme, which runs for four years from January 2024. Staff met ministers, the central bank, businesses and donors in April 2026. The Board approved the review on 17 June 2026. It is the latest completed review found; the sixth has staff-level agreement only.",
+    "year":"June 2026"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "Mafraq",
+       45,
+       1
+      ],
+      [
+       "Jarash",
+       44,
+       1
+      ],
+      [
+       "Irbid",
+       43,
+       1
+      ],
+      [
+       "Poorest fifth",
+       39,
+       1
+      ],
+      [
+       "Jordan average",
+       32,
+       0
+      ],
+      [
+       "Richest fifth",
+       18,
+       0
+      ],
+      [
+       "Ma'an",
+       18,
+       0
+      ]
+     ],
+     "caption":"Share of children aged 6–59 months with any anaemia. Chart by this digest from the report's figures.",
+     "title":"Children with anaemia, by place and household wealth, 2023",
+     "unit":"%"
+    },
+    "data":[
+     [
+      "Children per woman",
+      "2.6 (2023)"
+     ],
+     [
+      "Deaths before age five",
+      "15 per 1,000 births (2023)"
+     ],
+     [
+      "Low birth weight",
+      "15% of recent births"
+     ],
+     [
+      "Overweight children under five",
+      "9%"
+     ],
+     [
+      "Women with anaemia",
+      "32% of women aged 15–49"
+     ],
+     [
+      "Family planning use",
+      "60% of married women"
+     ],
+     [
+      "Men who smoke tobacco",
+      "48%"
+     ],
+     [
+      "Violent discipline",
+      "Three in four children aged 1–14"
+     ],
+     [
+      "Women with no health insurance",
+      "31%"
+     ]
+    ],
+    "dataTitle":"Key data",
+    "findings":[
+     "Deaths before age five fell from 19 per 1,000 live births in 2017–18 to 15 in 2023; most occur in the first year.",
+     "Almost all births (99%) take place in a health facility, and 97% of mothers saw a skilled provider during pregnancy.",
+     "Anaemia affects 39% of children in the poorest fifth of households, against 18% in the richest fifth.",
+     "Anaemia among women reaches 51% in Jarash, and 48% among Syrian women living in camps, compared with 32% nationally.",
+     "Only 24% of babies under six months are exclusively breastfed, and 27% of children aged 6–23 months receive an acceptable diet.",
+     "At 12–23 months, 78% of children have every vaccine in the national schedule; at 24–35 months only 57% do, and 33% in the South.",
+     "Stunting is low nationally but reaches 15% in Mafraq and 13% in Ma'an."
+    ],
+    "funder":"Access to care is largely solved; diet and prevention are not. A focused package could combine anaemia testing and treatment, breastfeeding support and vaccination follow-up in the northern governorates, camps and the South. This survey gives a ready baseline by governorate, and paying for the next round would allow results to be measured.",
+    "id":"jpfhs-2023",
+    "limits":"Data are from 2023. The report warns that its anaemia figures use older WHO rules and may be revised. Most questions for women were asked only of those who are or have been married. USAID was one of several funders of this round, so the next round's funding is an open question.",
+    "links":[
+     "https://dhsprogram.com/pubs/pdf/FR388/FR388.pdf"
+    ],
+    "org":"Department of Statistics and ICF (DHS Program)",
+    "recommends":[
+     "The survey reports facts and makes no formal recommendations; the points below are this digest's reading.",
+     "Put nutrition quality, anaemia and obesity ahead of basic access to maternity care, which is nearly universal.",
+     "Focus on Mafraq, Jarash and Irbid for child anaemia, and on the South for completing vaccination."
+    ],
+    "reliability":"High",
+    "tiles":[
+     [
+      "32%",
+      "of children aged 6–59 months have anaemia"
+     ],
+     [
+      "64%",
+      "of women aged 20–49 are overweight or obese"
+     ],
+     [
+      "8%",
+      "of children under five are stunted"
+     ],
+     [
+      "41%",
+      "of men aged 15–49 have no health insurance"
+     ]
+    ],
+    "title":"Jordan Population and Family Health Survey 2023",
+    "type":"National household survey · July 2024 · All 12 governorates",
+    "what":"Jordan's main survey of family health, carried out from January to June 2023. Teams interviewed 19,475 households, 12,595 women who are or have been married, and 5,873 men. They also weighed and measured people and tested blood for anaemia. Results cover each governorate, Jordanians, other nationalities, and Syrians inside and outside camps. No newer round was found.",
+    "year":"July 2024"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "Reading: Jordan",
+       26,
+       1
+      ],
+      [
+       "Reading: OECD",
+       69,
+       0
+      ],
+      [
+       "Mathematics: Jordan",
+       31,
+       1
+      ],
+      [
+       "Mathematics: OECD",
+       65,
+       0
+      ],
+      [
+       "Science: Jordan",
+       48,
+       1
+      ],
+      [
+       "Science: OECD",
+       74,
+       0
+      ]
+     ],
+     "caption":"Share of 15-year-old students at Level 2 or above. Chart by this digest from the report's figures.",
+     "title":"Students reaching the basic level (Level 2), 2025",
+     "unit":"%"
+    },
+    "data":[
+     [
+      "OECD average, reading",
+      "69% at basic level"
+     ],
+     [
+      "OECD average, mathematics",
+      "65% at basic level"
+     ],
+     [
+      "OECD average, science",
+      "74% at basic level"
+     ],
+     [
+      "Top performers in Jordan",
+      "Almost none in any subject"
+     ],
+     [
+      "Lack of teaching materials",
+      "36% of students affected (2025)"
+     ],
+     [
+      "Students bullied regularly",
+      "23% (OECD average 20%)"
+     ],
+     [
+      "Arriving late for school",
+      "62% (OECD average 50%)"
+     ],
+     [
+      "15-year-olds represented",
+      "83% of the age group"
+     ]
+    ],
+    "dataTitle":"Key data",
+    "findings":[
+     "Average scores rose in all three subjects between 2022 and 2025, though mathematics remained below its 2018 level.",
+     "The share of students below the basic level fell by 14 percentage points in mathematics, 6 in reading and 17 in science.",
+     "About three in four students still cannot read at the basic level, compared with about three in ten across the OECD.",
+     "Better-off students lead poorer students by 42 points in science, half the OECD gap of 85, so low learning is widespread.",
+     "Teacher shortages were reported as a problem in schools serving 39% of students, down from 57% in 2022.",
+     "Poor buildings or other infrastructure hinder teaching for 39% of students, down from 55% in 2022.",
+     "Attendance remains a concern: 29% of students skipped at least one class in the two weeks before the test, up from 24%."
+    ],
+    "funder":"Progress since 2022 shows that Jordan's schools can improve, which makes this a reasonable time to invest. Reading in Arabic in the early grades is the logical entry point, because reading is the weakest subject. Support should be system-wide and not limited to poorer schools, since low results cut across income groups.",
+    "id":"pisa-2025",
+    "limits":"The OECD states that Jordan's data met its quality standards. The test covers only 15-year-olds in school, about 83% of the age group. Reading and science can be compared only with 2022. The note does not explain what caused the gains, and answers on school life are self-reported.",
+    "links":[
+     "https://www.oecd.org/en/publications/2026/09/pisa-2025-results-volume-i-country-notes_88d1164e/jordan_29757ad1.html"
+    ],
+    "org":"OECD",
+    "recommends":[
+     "The note presents results and makes no formal recommendations; the points below are this digest's reading.",
+     "Give reading first priority, as it has the fewest students at the basic level and improved least.",
+     "Keep reducing teacher and building shortages, and tackle skipped classes and disorder in lessons."
+    ],
+    "reliability":"High",
+    "tiles":[
+     [
+      "26%",
+      "reach the basic level in reading"
+     ],
+     [
+      "31%",
+      "reach the basic level in mathematics"
+     ],
+     [
+      "48%",
+      "reach the basic level in science"
+     ],
+     [
+      "17 points",
+      "fall in low performers in science since 2022"
+     ]
+    ],
+    "title":"PISA 2025 Results: Jordan country note",
+    "type":"International learning assessment · September 2026 · All Jordan",
+    "what":"An international test of what 15-year-olds can do in science, mathematics and reading, run in 91 countries and economies. In Jordan 8,290 students in 276 schools took part in 2025, representing about 153,800 students. Students and principals also answered questions on school life. The note replaces the PISA 2022 results.",
+    "year":"September 2026"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "Women aged 20–24",
+       69,
+       1
+      ],
+      [
+       "All women",
+       36.5,
+       1
+      ],
+      [
+       "Men aged 20–24",
+       36,
+       1
+      ],
+      [
+       "Everyone aged 15–64",
+       20.6,
+       0
+      ],
+      [
+       "All men",
+       16.6,
+       0
+      ]
+     ],
+     "caption":"Share of the labour force without work; the two age groups cover Jordanians only. Chart by this digest from the report's figures.",
+     "title":"Unemployment by group, 2025",
+     "unit":"%"
+    },
+    "data":[
+     [
+      "Overall participation",
+      "38% of ages 15–64 (2025)"
+     ],
+     [
+      "Men's unemployment",
+      "16.6% (2025)"
+     ],
+     [
+      "Women's unemployment",
+      "36.5% (2025)"
+     ],
+     [
+      "Jordanian men aged 20–24",
+      "36% unemployed (2025)"
+     ],
+     [
+      "Single Jordanian women",
+      "20% employed (2025)"
+     ],
+     [
+      "Working over 48 hours weekly",
+      "35% of Jordanian workers (2025)"
+     ],
+     [
+      "Children under four",
+      "1–4% attend nursery or similar care"
+     ],
+     [
+      "World ranking",
+      "Second-lowest female participation"
+     ]
+    ],
+    "dataTitle":"Key data",
+    "findings":[
+     "Working-age people rose from 3.5 million in 2010 to 5.8 million in 2025, but the number working or seeking work did not keep pace.",
+     "Among Jordanian women with a university education, participation fell from 63% in 2010 to 39% in 2025 as public hiring slowed.",
+     "Private wage jobs for Jordanians grew more than twice as fast as total employment, mainly in firms with 5 to 49 workers.",
+     "Employment grew fastest in information and communications; hotels and restaurants also did well, while construction jobs for Jordanians declined.",
+     "Social security now covers more private workers, including in very small firms, but insecure work outside fixed workplaces is also growing.",
+     "Childcare sessions average 5 hours a day against a working day of 8.9 hours, so nurseries alone have not raised mothers' employment.",
+     "An earlier job-matching trial in Jordan made over 1,000 matches but led to only nine jobs lasting more than a month."
+    ],
+    "funder":"The evidence favours support that creates demand for workers over stand-alone training or job matching. Options are growth finance for firms with 5 to 49 workers, paid apprenticeships in technology and tourism, and childcare that matches working hours. Payments could be tied to women still being employed after a year.",
+    "id":"jobs-panel-survey-2025",
+    "limits":"About 27% of the 2016 households that should have been traced were lost, and results are weighted to correct for this. Overall rates for Jordanians match official data, but figures by sex and for non-Jordanians can differ. The briefs give the authors' views, not those of the funders.",
+    "links":[
+     "https://www.theigc.org/sites/default/files/2026-05/Assaad-Krafft-Abushehab-Policy-Brief-March-2026.pdf",
+     "https://erf.org.eg/app/uploads/2026/04/1777121932_258_1418631_pb159.pdf"
+    ],
+    "org":"Economic Research Forum and International Growth Centre",
+    "recommends":[
+     "Set the minimum wage and social security contributions by the hour, so that part-time work becomes practical.",
+     "Promote a competitive private sector, and open routes to remote work for foreign employers and to migration.",
+     "Expand internships and apprenticeships that combine classroom and workplace training."
+    ],
+    "reliability":"Medium-high",
+    "tiles":[
+     [
+      "15%",
+      "of women aged 15–64 in the labour force"
+     ],
+     [
+      "20.6%",
+      "unemployment rate in 2025, up from 15.1% in 2016"
+     ],
+     [
+      "69%",
+      "unemployment among Jordanian women aged 20–24"
+     ],
+     [
+      "4.4% a year",
+      "growth in Jordanians' private wage jobs, 2016–25"
+     ]
+    ],
+    "title":"Jordan Labor Market Panel Survey 2025: policy briefs on jobs, job quality and women's work",
+    "type":"Labour survey and policy briefs · March-April 2026 · All Jordan",
+    "what":"The survey interviewed 9,884 households and 42,012 people between January and July 2025, tracing families first visited in 2010 and 2016. The EU, ILO, World Bank, UNICEF, UN Women and the International Growth Centre supported it. Short briefs by university researchers explain what has changed in employment, job quality and women's work.",
+    "year":"March-April 2026"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "Energy efficiency, green buildings",
+       2716,
+       0
+      ],
+      [
+       "Less farm fresh water",
+       1860,
+       1
+      ],
+      [
+       "Green transport and planning",
+       1588,
+       0
+      ],
+      [
+       "Water scarcity, sector finances",
+       1363,
+       1
+      ],
+      [
+       "Green infrastructure and waste",
+       990,
+       0
+      ],
+      [
+       "Drought resilience",
+       685,
+       1
+      ],
+      [
+       "Agri-food and water energy",
+       303,
+       0
+      ]
+     ],
+     "caption":"US$M per package, excluding projects already approved in 2022. Chart by this digest from the report's figures.",
+     "title":"Priority investment to 2030 by package",
+     "unit":"US$M"
+    },
+    "data":[
+     [
+      "Priority package to 2030",
+      "US$9.5bn, excluding the Aqaba-Amman carrier"
+     ],
+     [
+      "Private share",
+      "63%"
+     ],
+     [
+      "Public share, including grants",
+      "37%"
+     ],
+     [
+      "In national climate plans",
+      "About US$7bn, nearly 75%"
+     ],
+     [
+      "Energy imported",
+      "Over 90%"
+     ],
+     [
+      "Food import bill, 2019",
+      "About US$4.5bn"
+     ],
+     [
+      "Transport inefficiency cost",
+      "At least 6% of GDP"
+     ],
+     [
+      "Water loss target",
+      "53% to 25% by 2040"
+     ]
+    ],
+    "dataTitle":"Key data",
+    "findings":[
+     "Water scarcity is the main economic risk: modelled GDP is up to 6.6% lower by 2050, against 0.2% from heat and floods.",
+     "Water available per person could fall by a further 30% by 2040, from a level already far below the 500 m³ absolute scarcity line.",
+     "New supply alone will not close the gap. Desalination must be combined with cutting losses, which the report put above 50% of water in the system.",
+     "The water sector ran a deficit of JOD 310M in 2019 and owed JOD 2,524M, about 7% of GDP.",
+     "Farming uses 51% of the water consumed, so replacing fresh water with treated wastewater is a central recommendation.",
+     "The US$9.5bn package would lift growth, but public borrowing for it could push the debt ratio over 11 percentage points higher by 2040.",
+     "Climate strategies are in place but delivery is slow, because budgets are tight and line agencies need more capacity."
+    ],
+    "funder":"Grants and very soft loans matter most here, because ordinary public borrowing adds to debt and can crowd out private investors. The clearest openings are water loss reduction, wastewater reuse in farming (within a US$1.86bn package) and drought resilience (US$685M), all outside the separately financed desalination carrier.",
+    "id":"ccdr",
+    "limits":"The figures date from 2019 to 2022 and costs are in 2020 dollars. Economic results depend on model assumptions, and the growth estimate leaves out the climate benefits of the investments. Water losses have since fallen according to the ministry.",
+    "links":[
+     "https://www.worldbank.org/en/country/jordan/publication/jordan-country-climate-and-development-report",
+     "https://openknowledge.worldbank.org/server/api/core/bitstreams/7c81ff9b-6f43-5648-be15-b2e2b25d1d33/content"
+    ],
+    "org":"World Bank",
+    "recommends":[
+     "Carry out the water sector financial roadmap: cut losses, save energy and reform tariffs before desalinated water arrives.",
+     "Expand treated wastewater for farming and repair the King Abdullah Canal to free fresh water.",
+     "Use concessional money and grants for public goods that private investors will not finance.",
+     "Build a clear pipeline of climate projects, with public-private partnership support and a national green taxonomy."
+    ],
+    "reliability":"High",
+    "tiles":[
+     [
+      "US$9.5bn",
+      "extra priority investment needed by 2030"
+     ],
+     [
+      "6.6%",
+      "largest modelled GDP loss from water scarcity by 2050"
+     ],
+     [
+      "97 m³",
+      "water available per person each year"
+     ],
+     [
+      "63%",
+      "of the package expected from private investors"
+     ]
+    ],
+    "title":"Jordan Country Climate and Development Report",
+    "type":"Climate and economy report · November 2022 · All Jordan",
+    "what":"The World Bank Group's main study of how climate change affects Jordan's growth, jobs and public finances. It combines sector reviews of water, energy, farming, transport and cities with four economic scenarios to 2050, then costs a list of priority investments to 2030. No newer edition was found as of December 2026.",
+    "year":"November 2022"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "Yarmouk: supplied",
+       96,
+       0
+      ],
+      [
+       "Yarmouk: home use",
+       42.2,
+       1
+      ],
+      [
+       "Miyahuna: supplied",
+       132,
+       0
+      ],
+      [
+       "Miyahuna: home use",
+       56.3,
+       1
+      ],
+      [
+       "Aqaba: supplied",
+       347,
+       0
+      ],
+      [
+       "Aqaba: home use",
+       74.6,
+       0
+      ]
+     ],
+     "caption":"Litres per person per day; Aqaba's supply includes large industrial and commercial users. Chart by this digest from the report's figures.",
+     "title":"Water supplied and billed household use, 2024",
+     "unit":"litres"
+    },
+    "data":[
+     [
+      "People served, Miyahuna",
+      "7.28 million"
+     ],
+     [
+      "People served, Yarmouk",
+      "3.36 million"
+     ],
+     [
+      "Cost cover without grants, Miyahuna",
+      "105%"
+     ],
+     [
+      "Cost cover without grants, Aqaba",
+      "109%"
+     ],
+     [
+      "Yarmouk cost per m³",
+      "JOD 1.34"
+     ],
+     [
+      "Yarmouk revenue per m³",
+      "JOD 0.69"
+     ],
+     [
+      "Meters replaced, Miyahuna",
+      "38.2% of subscriber meters"
+     ],
+     [
+      "Meters replaced, Yarmouk",
+      "29.5% of subscriber meters"
+     ],
+     [
+      "National loss target",
+      "25% by 2040"
+     ]
+    ],
+    "dataTitle":"Key data, 2024",
+    "findings":[
+     "Drinking water is safe: at least 99.8% of microbiological tests met standards at all three companies in 2024.",
+     "Supply is rationed. Northern networks are under pressure about nine hours a week and Miyahuna's about 37, while Aqaba has continuous supply.",
+     "Household use fell at all three companies in 2024 although more water was supplied, because less was billed to homes.",
+     "Yarmouk is the weakest company: its revenue without grants covers 60% of running costs, and customers owe about 24 months of billing.",
+     "Only 76% of Yarmouk wastewater tests met the standard in 2024, down from 85% in 2023 and below the 95% minimum.",
+     "Losses per subscriber rose in 2024 at Aqaba and Miyahuna and barely changed at Yarmouk, although large meter replacement programmes began at Miyahuna and Yarmouk.",
+     "Electricity takes 38% of running costs at Miyahuna and 41% at Yarmouk, while renewables supply only about 6% of their power."
+    ],
+    "funder":"The north is where extra money would change most. Yarmouk combines the shortest supply hours, the lowest cost recovery and failing wastewater results. Network renewal, efficient pumps and treatment plant upgrades there would help both Jordanians and refugees. Payments tied to audited loss and collection figures would guard against weak data.",
+    "id":"water-utilities-2024",
+    "limits":"Companies report their own data, and the ministry itself rejects Miyahuna's 2024 collection figures as not credible. The 2024 loss rates sit in an annex that could not be read for this digest. The 41% national rate comes from a ministry announcement, not this report, and may use a different method.",
+    "links":[
+     "https://mwi.gov.jo/EBV4.0/Root_Storage/AR/EB_Info_Page/Report_2024.pdf",
+     "https://www.petra.gov.jo/en/news/water-loss-cut-to-41-exceeding-target"
+    ],
+    "org":"Ministry of Water and Irrigation, with GIZ support",
+    "recommends":[
+     "Raise revenue and cut costs, starting with better billing and collection.",
+     "Save energy and rely less on grid electricity for pumping.",
+     "Set up skilled maintenance teams and keep remote monitoring systems working.",
+     "Miyahuna should submit accurate financial data; repair teams in Amman and Zarqa need strengthening."
+    ],
+    "reliability":"Medium-high",
+    "tiles":[
+     [
+      "42 litres",
+      "billed household use per person daily, north, 2024"
+     ],
+     [
+      "5.4%",
+      "of the time northern pipes are under pressure"
+     ],
+     [
+      "60%",
+      "of Yarmouk running costs covered without grants, 2024"
+     ],
+     [
+      "41%",
+      "national water losses announced in August 2026"
+     ]
+    ],
+    "title":"Jordan Water Utilities Monitoring Report 2024",
+    "type":"Utility performance report · 2026 (2024 data) · Three water companies",
+    "what":"The sixth yearly scorecard of Jordan's three public water companies: Miyahuna (Amman, Zarqa, Madaba, most of Balqa), Yarmouk (the north) and Aqaba. The ministry's monitoring team, supported by Germany's GIZ, compares 43 indicators over 2020 to 2024 and grades how far each figure can be trusted.",
+    "year":"2026 (2024 data)"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "Syrians, towns: 2023",
+       46,
+       0
+      ],
+      [
+       "Syrians, towns: 2025",
+       66,
+       1
+      ],
+      [
+       "Others, towns: 2023",
+       50,
+       0
+      ],
+      [
+       "Others, towns: 2025",
+       65,
+       1
+      ],
+      [
+       "Camps: 2023",
+       25,
+       0
+      ],
+      [
+       "Camps: 2025",
+       43,
+       1
+      ]
+     ],
+     "caption":"Share moderately or severely food insecure, 2023 and 2025. Chart by this digest from the report's figures.",
+     "title":"Refugee households that are food insecure",
+     "unit":"%"
+    },
+    "data":[
+     [
+      "Registered refugees, December 2025",
+      "About 444,000"
+     ],
+     [
+      "Registered refugees, April 2026",
+      "411,760"
+     ],
+     [
+      "Living outside camps",
+      "81%"
+     ],
+     [
+      "Returned to Syria",
+      "About 230,000 by September 2026"
+     ],
+     [
+      "Poverty, Syrians in host communities",
+      "69%"
+     ],
+     [
+      "Poverty, camps",
+      "62%"
+     ],
+     [
+      "Poverty, other nationalities",
+      "57%"
+     ],
+     [
+      "Renters threatened with eviction, 2026",
+      "29%, host communities"
+     ],
+     [
+      "Households with enough water",
+      "70%"
+     ]
+    ],
+    "dataTitle":"Key data",
+    "findings":[
+     "Poverty is stuck at 66%, the same as 2023 in broad terms and up from 57% in 2021. The line is JOD 89 per person monthly.",
+     "Food insecurity rose sharply. It reached 66% of Syrian households in host communities in 2025, up from 46% in 2023.",
+     "Aid holds poverty down in camps: without cash and in-kind support, poverty there would be 92% instead of 62%.",
+     "Average debt reached JOD 1,557 per indebted household, about six times monthly income, and families delay rent to buy food.",
+     "Only 34% of working-age refugees had jobs in 2025. Permit fees for Syrians rose from about JOD 10 to JOD 425 a year.",
+     "School enrolment was 82% in 2024/25, and children who leave school stop at age 13 on average.",
+     "By August 2026 average monthly income had fallen to JOD 218, against JOD 238 a year earlier, mainly because WFP cash ended in host communities."
+    ],
+    "funder":"Cash and work need to go together. A funder could help fill the gap left in host communities, where Syrians are poorest, through UNHCR's cash programme, and pair this with paid work permits, skills and school transport. Plans should be reviewed yearly because returns to Syria are changing the numbers.",
+    "id":"unhcr-vaf-2026",
+    "limits":"It covers only refugees with active UNHCR registration, and access limits in Azraq camp reduce precision there. Answers are self-reported. The August 2026 update uses different samples and weights, so its figures should not be compared directly with the main survey.",
+    "links":[
+     "https://data.unhcr.org/en/documents/details/122531",
+     "https://data.unhcr.org/en/documents/details/124999"
+    ],
+    "org":"UNHCR, with the World Bank and WFP",
+    "recommends":[
+     "The survey reports findings and makes no formal recommendations; it is meant to guide aid planning and policy.",
+     "Its evidence points to keeping cash support in camps, where work is scarce and aid prevents most extra poverty.",
+     "It also shows that permit costs and legal limits hold back formal work."
+    ],
+    "reliability":"High",
+    "tiles":[
+     [
+      "66%",
+      "of refugees live below the refugee poverty line, 2025"
+     ],
+     [
+      "93%",
+      "of refugee households are in debt, 2025"
+     ],
+     [
+      "5%",
+      "of working-age Syrians hold a work permit, 2025"
+     ],
+     [
+      "JOD 98",
+      "average monthly household shortfall, August 2026"
+     ]
+    ],
+    "title":"Socio-Economic Survey on Refugees in Jordan 2026 (Vulnerability Assessment Framework)",
+    "type":"Household survey · May 2026 · Host communities and camps",
+    "what":"The main survey of registered refugees' living conditions, repeated every two years. Teams interviewed 3,920 households in towns and 985 in Azraq and Zaatari camps, face to face, between July and October 2025. The World Bank calculated poverty. A shorter UNHCR update, using August 2026 interviews, shows what changed after food aid stopped.",
+    "year":"May 2026"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "Towns: before cuts",
+       13,
+       0
+      ],
+      [
+       "Towns: 2025",
+       27,
+       1
+      ],
+      [
+       "Camps: before cuts",
+       5,
+       0
+      ],
+      [
+       "Camps: 2025",
+       20,
+       1
+      ]
+     ],
+     "caption":"WFP-assisted refugee households before the July 2023 cuts and in 2025. Chart by this digest from the report's figures.",
+     "title":"Households with borderline food consumption",
+     "unit":"%"
+    },
+    "data":[
+     [
+      "Camps: cannot afford basic food",
+      "22% of households, 2025"
+     ],
+     [
+      "Food gap, host communities",
+      "JOD 22.6 per household monthly"
+     ],
+     [
+      "Food gap, camps",
+      "JOD 5 per household monthly"
+     ],
+     [
+      "Average debt, host communities",
+      "JOD 969, September 2025"
+     ],
+     [
+      "Average debt, camps",
+      "JOD 811, September 2025"
+     ],
+     [
+      "Food price inflation, May 2026",
+      "About 1%, yearly"
+     ],
+     [
+      "Wheat and barley reserves",
+      "About 7 to 10 months' use"
+     ],
+     [
+      "Syrian refugees, June 2026",
+      "More than 390,000 registered"
+     ]
+    ],
+    "dataTitle":"Key data",
+    "findings":[
+     "Help shrank in steps: from 465,000 people to 410,000 by September 2023, then 100,000 more lost support in July 2024.",
+     "By September 2025 WFP was helping 123,684 people in host communities and 89,425 in camps.",
+     "Diets got worse. Households with borderline food consumption rose from 13% to 27% in host communities and from 5% to 20% in camps.",
+     "Earnings of working refugee families in the programme were more than 20% lower than before the cuts.",
+     "In host communities 81% of assisted households used crisis or emergency coping measures, and the share taking children out of school doubled.",
+     "WFP projected that ending aid would push poor or borderline diets to 54% in host communities and take children from school in about 2,500 more households.",
+     "Nationally, 2026 was a good farm year: FAO forecast about 150,000 tonnes of cereals, yet imports of about 3 million tonnes are still needed."
+    ],
+    "funder":"The main food problem measured here is refugees' lack of money, not national supply. Restarting cash for the poorest host community families is the most direct use of new funds. At JOD 15 a month, supporting 50,000 people for a year would transfer about JOD 9M, before delivery costs (digest calculation).",
+    "id":"wfp-cost-of-inaction",
+    "limits":"WFP is assessing the effect of its own funding cuts, so it has an interest in the result. The no-aid figures are model projections, and before-and-after comparisons do not prove that cuts alone caused the change. It covers refugees only. WFP's 2025 annual report and 2026 briefs could not be opened.",
+    "links":[
+     "https://jordan.un.org/sites/default/files/2025-11/WFP-0000170446_COI_Final.pdf",
+     "https://www.fao.org/giews/countrybrief/country.jsp?code=JOR&lang=en"
+    ],
+    "org":"World Food Programme",
+    "recommends":[
+     "The brief makes no formal recommendations; its message is that aid to refugees should be kept up.",
+     "Its evidence suggests rations below JOD 15 leave families worse off: those on JOD 10 coped less well."
+    ],
+    "reliability":"Medium-high",
+    "tiles":[
+     [
+      "320,000",
+      "refugees estimated food insecure, September 2025"
+     ],
+     [
+      "69%",
+      "of assisted town households cannot afford basic food"
+     ],
+     [
+      "JOD 15",
+      "monthly food aid per person, cut from 23"
+     ],
+     [
+      "April 2026",
+      "when food aid in host communities was suspended"
+     ]
+    ],
+    "title":"Cost of Inaction: The Impact of WFP Assistance Cuts on Refugees in Jordan",
+    "type":"Food security monitoring · November 2025 · Refugees in towns and camps",
+    "what":"A special edition of WFP's quarterly food security survey. It compares refugee households before the July 2023 ration cuts with August to September 2025, and models what would happen if aid stopped. FAO's July 2026 country brief adds the national picture and confirms that food aid in host communities was suspended in April 2026.",
+    "year":"November 2025"
+   },
+   {
+    "chart":{
+     "bars":[
+      [
+       "Both paths: 2025",
+       30,
+       0
+      ],
+      [
+       "Reference: 2030",
+       33,
+       0
+      ],
+      [
+       "Ambitious: 2030",
+       35,
+       0
+      ],
+      [
+       "Reference: 2033",
+       36,
+       0
+      ],
+      [
+       "Ambitious: 2033",
+       50,
+       0
+      ],
+      [
+       "Reference: 2035",
+       40,
+       0
+      ],
+      [
+       "Ambitious: 2035",
+       55,
+       0
+      ]
+     ],
+     "caption":"Modelled shares of generation; the cabinet approved the 40% goal for 2035. Chart by this digest from the report's figures.",
+     "title":"Renewable share of electricity, two paths",
+     "unit":"%"
+    },
+    "data":[
+     [
+      "Peak demand, 2023",
+      "4,240 MW"
+     ],
+     [
+      "Renewable capacity, 2025",
+      "About 3 GW"
+     ],
+     [
+      "Renewable capacity, 2035",
+      "5.6 GW (ambitious: 13.9 GW)"
+     ],
+     [
+      "Risha gas goal, 2035",
+      "812 million cubic feet daily"
+     ],
+     [
+      "Gas import contracts",
+      "Take-or-pay terms until 2035"
+     ],
+     [
+      "Grid loss goal, 2035",
+      "8%"
+     ],
+     [
+      "Solar for desalination carrier",
+      "240 MW"
+     ],
+     [
+      "Water sector power use",
+      "About 9% of national electricity"
+     ]
+    ],
+    "dataTitle":"Key data",
+    "findings":[
+     "The approved goal is slower than before: an earlier plan had an indicative target of 50% renewable electricity by 2030, now 40% by 2035.",
+     "Reaching 50% by 2033 is possible in the model but needs almost three times the yearly investment and much more storage.",
+     "Weak grids already force some solar and wind output to be wasted, so storage, stronger lines and links with neighbours come first.",
+     "Two storage projects matter most: a first battery plant in 2028 and the 450 MW Mujib pumped hydro plant in 2030.",
+     "Import dependence falls from 76% in 2025 to 11% in 2035, but only if Risha gas output rises about tenfold from 80 million cubic feet daily.",
+     "The state power company NEPCO carries heavy debt from subsidised tariffs and long gas contracts, which limits new public investment.",
+     "The ambitious path could cut the unit cost of electricity by up to 11%; the reference path keeps it roughly level."
+    ],
+    "funder":"Private investors are expected to pay for most generation, so public money adds more value in storage, transmission and risk cover. Possible entry points are concessional co-financing for the Mujib plant, grid reinforcement loans and guarantees backing NEPCO's payments. Any loan should be linked to progress on the electricity sector financial reform plan, set for 2025 to 2033.",
+    "id":"energy-strategy-2035",
+    "limits":"This is a government strategy study, not an independent review. All paths use the higher of two Risha gas forecasts, and another section quotes much lower output. Grid stability still needs further study. NEPCO's debt is not quantified. No newer IEA, IRENA or World Bank sector report was found; IRENA's last dates from 2021.",
+    "links":[
+     "https://www.memr.gov.jo/EBV4.0/Root_Storage/EN/EB_Info_Page/JESS_2025-2035_Final.pdf",
+     "https://petra.gov.jo/index.php/en/news/jordan-approves-10-year-energy-strategy-to-boost-domestic-gas-and-renewables-1"
+    ],
+    "org":"EU technical assistance (DAI) for the Ministry of Energy",
+    "recommends":[
+     "Build pumped hydro and battery storage alongside new solar and wind plants.",
+     "Strengthen the grid and links with neighbouring countries.",
+     "Develop Risha gas and its pipeline to replace imported gas step by step.",
+     "Apply time-of-use tariffs in all sectors and continue energy saving measures."
+    ],
+    "reliability":"Medium",
+    "tiles":[
+     [
+      "27%",
+      "of electricity came from renewables in 2023"
+     ],
+     [
+      "40%",
+      "renewable electricity goal for 2035, approved May 2026"
+     ],
+     [
+      "US$501M",
+      "yearly power investment needed, reference path"
+     ],
+     [
+      "US$1.49bn",
+      "yearly power investment needed, ambitious path"
+     ]
+    ],
+    "title":"Jordan Energy Sector Strategy 2025–2035: Final Report",
+    "type":"Strategy and modelling report · March 2026 · All Jordan",
+    "what":"The study behind Jordan's energy strategy, written by EU-funded consultants for the energy ministry and revised in March 2026. It models the energy system to 2035 under a reference path and a more ambitious path. The cabinet approved the strategy in May 2026, with a goal of 40% renewable electricity by 2035.",
+    "year":"March 2026"
+   }
+  ]
+ }
+}

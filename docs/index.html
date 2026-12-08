@@ -9,17 +9,18 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <link  href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
-<script src="i18n_ar.js?v=20261207e"></script>
-<script src="sub_ar.js?v=20261207e"></script>
-<script src="focus_areas.js?v=20261207e"></script>
-<script src="country_packs.js?v=20261207e"></script>
-<script src="severity.js?v=20261207e"></script>
-<script src="ind_defs.js?v=20261207e"></script>
-<script src="deck_kit.js?v=20261207e"></script>
-<script src="hs_labels.js?v=20261207e"></script>
-<script src="country_deck.js?v=20261207e"></script>
-<script src="pdf_deck.js?v=20261207e"></script>
-<script src="region_deck.js?v=20261207e"></script>
+<script src="i18n_ar.js?v=20261208a"></script>
+<script src="sub_ar.js?v=20261208a"></script>
+<script src="focus_areas.js?v=20261208a"></script>
+<script src="country_packs.js?v=20261208a"></script>
+<script src="severity.js?v=20261208a"></script>
+<script src="ind_defs.js?v=20261208a"></script>
+<script src="deck_kit.js?v=20261208a"></script>
+<script src="hs_labels.js?v=20261208a"></script>
+<script src="country_deck.js?v=20261208a"></script>
+<script src="pdf_deck.js?v=20261208a"></script>
+<script src="region_deck.js?v=20261208a"></script>
+<script src="programme_report.js?v=20261208a"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1873,7 +1874,7 @@ body {
 <body>
 
 <header class="app-header">
-  <img src="logo.png?v=20261207e" alt="UAE Presidential Court · International Humanitarian and Philanthropic Council" style="height:52px;width:auto;display:block">
+  <img src="logo.png?v=20261208a" alt="UAE Presidential Court · International Humanitarian and Philanthropic Council" style="height:52px;width:auto;display:block">
   <div class="app-header-title" data-ar="لوحة احتياجات الدول">Country Needs Dashboard</div>
   <div class="hdr-search" role="search">
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -1951,6 +1952,10 @@ body {
             <button class="cd-export-btn" onclick="repRunSingle(cdCountry)">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-ar="تقرير فوري">Instant report</span>
+            </button>
+            <button class="cd-export-btn" id="cd-prog-btn" hidden onclick="repRunProgrammes(cdCountry)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-ar="تقرير البرامج والاستثمارات">Programmes and investment</span>
             </button>
 
             <div class="drawer-tabs" id="cd-main-tabs">
@@ -2552,6 +2557,7 @@ function openCountryDrawer(country) {
   if (country) ca_loadCountryData(country);
 
   cdRenderOverview();
+  cdProgButton();
   document.getElementById('drawer').classList.add('open');
 }
 
@@ -3033,6 +3039,7 @@ function recTitle(r) {
   const c = (r.countries || [])[0] || '';
   const region = r.region || String(r.title || '').split(' — ')[0];
   if (r.kind === 'single') return tr(c + ' — Country Assessment', cN(c) + ' — التقييم القُطري');
+  if (r.kind === 'prog') return tr(c + ' — Active programmes and investment', cN(c) + ' — البرامج والاستثمارات القائمة');
   if (r.kind === 'region') return tr(region + ' — Regional Assessment', rN(region) + ' — التقييم الإقليمي');
   if ((r.countries || []).length === 1) return tr(c + ' — In-depth report (23 slides)', cN(c) + ' — التقرير المعمّق (23 شريحة)');
   return tr(r.title, rN(region) + ' — تقرير إقليمي مجمّع (ذكاء اصطناعي)');
@@ -3303,7 +3310,7 @@ function repImgRatio(src) {
 }
 let REP_LOGO = null;
 async function repLogo() {
-  if (!REP_LOGO) REP_LOGO = repFetchDataUrl('logo.png?v=20261207e', 4000)
+  if (!REP_LOGO) REP_LOGO = repFetchDataUrl('logo.png?v=20261208a', 4000)
     .then(data => data.replace(/^data:[^;,]*/, 'data:image/png'))   // always embedded as PNG
     .then(async data => ({ data, ratio: await repImgRatio(data) })).catch(() => null);
   return REP_LOGO;
@@ -3687,9 +3694,10 @@ const repLangSuffix = () => lang === 'ar' ? '_AR' : '';
 
 // Ask which file format to export. Resolves 'pptx' | 'pdf', or null if cancelled.
 // The last choice is pre-selected (kept in this browser only).
-function repAskFormat(what) {
+function repAskFormat(what, word) {
   return new Promise(resolve => {
-    let last = 'pptx'; try { last = localStorage.getItem('oda_rep_format') || 'pptx'; } catch (e) {}
+    const main = word ? 'docx' : 'pptx', key = word ? 'oda_doc_format' : 'oda_rep_format';
+    let last = main; try { last = localStorage.getItem(key) || main; } catch (e) {}
     const ov = document.createElement('div'); ov.className = 'fmt-overlay';
     const opt = (k, icon, title, sub) => `<button type="button" class="fmt-opt${k === last ? ' on' : ''}" data-k="${k}">
         <span class="fmt-ic">${icon}</span><span class="fmt-tx"><b>${title}</b><span>${sub}</span></span></button>`;
@@ -3697,10 +3705,10 @@ function repAskFormat(what) {
       <div class="fmt-eyebrow">${tr('Export', 'تصدير')}</div>
       <div class="fmt-title">${tr('Choose a file format', 'اختر صيغة الملف')}</div>
       <div class="fmt-what">${exEsc(what || '')}</div>
-      ${opt('pptx', 'PPT', tr('PowerPoint (.pptx)', 'باوربوينت (.pptx)'), tr('Editable slides: change text, reuse slides in other decks.', 'شرائح قابلة للتعديل: تغيير النصوص وإعادة استخدام الشرائح.'))}
+      ${word ? opt('docx', 'DOC', tr('Word (.docx)', 'وورد (.docx)'), tr('Editable document: change text, reuse pages in other papers.', 'مستند قابل للتعديل: تغيير النصوص وإعادة استخدام الصفحات.')) : opt('pptx', 'PPT', tr('PowerPoint (.pptx)', 'باوربوينت (.pptx)'), tr('Editable slides: change text, reuse slides in other decks.', 'شرائح قابلة للتعديل: تغيير النصوص وإعادة استخدام الشرائح.'))}
       ${opt('pdf', 'PDF', tr('PDF (.pdf)', 'PDF (.pdf)'), tr('Fixed layout: easy to read, print and email; looks the same everywhere.', 'تنسيق ثابت: سهل القراءة والطباعة والإرسال، ويظهر بالشكل نفسه على كل الأجهزة.'))}
       <div class="fmt-foot"><button type="button" class="ex-btn" data-k="">${tr('Cancel', 'إلغاء')}</button></div></div>`;
-    const done = k => { ov.remove(); document.removeEventListener('keydown', esc); if (k) { try { localStorage.setItem('oda_rep_format', k); } catch (e) {} } resolve(k || null); };
+    const done = k => { ov.remove(); document.removeEventListener('keydown', esc); if (k) { try { localStorage.setItem(key, k); } catch (e) {} } resolve(k || null); };
     const esc = e => { if (e.key === 'Escape') done(null); };
     ov.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) done(b.dataset.k); else if (e.target === ov) done(null); });
     document.addEventListener('keydown', esc);
@@ -3708,7 +3716,7 @@ function repAskFormat(what) {
     const first = ov.querySelector('.fmt-opt.on'); if (first) first.focus();
   });
 }
-const repExt = fmt => fmt === 'pdf' ? '.pdf' : '.pptx';
+const repExt = fmt => '.' + (['pdf', 'docx'].includes(fmt) ? fmt : 'pptx');
 function repDeckCtor(fmt) {
   if (fmt === 'pdf') { if (typeof PdfDeck === 'undefined') throw new Error(tr('The PDF tool did not load. Please refresh the page.', 'لم يتم تحميل أداة PDF. يُرجى تحديث الصفحة.')); return PdfDeck; }
   return PptxGenJS;
@@ -3796,6 +3804,45 @@ async function repRunSingle(country) {
     const fileName = repFileSafe(country) + '_Country_Assessment' + repLangSuffix() + '_' + repStamp() + repExt(fmt);
     const saved = await repSave({ id: repId(), kind: 'single', title: country + ' — Country Assessment', countries: [country],
       createdAt: new Date().toISOString(), fileName, size: blob.size, data, blob, lang, fmt });
+    repDownloadBlob(blob, fileName);
+    ov.remove();
+    repToast(saved ? tr('✓ ' + country + ' report downloaded and saved to your reports', '✓ تم تنزيل تقرير ' + cN(country) + ' وحفظه في تقاريرك')
+                   : tr('✓ ' + country + ' report downloaded (this browser could not save a copy)', '✓ تم تنزيل تقرير ' + cN(country) + ' (تعذّر حفظ نسخة في هذا المتصفح)'));
+    onReportsChanged();
+  } catch (e) { ov.remove(); alert(tr('The report could not be built: ', 'تعذّر إعداد التقرير: ') + (e.message || e)); }
+}
+
+// ── Active programmes and investment report (Word or PDF, programme_report.js) ──
+// Offered only for countries with a researched digest: data/digests/index.json lists them. English only for now.
+let PROG_DIGESTS = {};
+async function loadDigestIndex() {
+  try {
+    const r = await Promise.race([fetch('data/digests/index.json?v=' + Date.now()), new Promise(x => setTimeout(() => x(null), 8000))]);
+    if (r && r.ok) PROG_DIGESTS = await r.json();
+  } catch (e) {}
+  const v = (document.querySelector('.view.active') || {}).id; if (v === 'view-reports') renderReports();
+  cdProgButton();
+}
+const progHas = c => !!PROG_DIGESTS[COUNTRY_ISO[c]];
+const progCountries = () => Object.keys(COUNTRY_ISO).filter(progHas).sort(byName);
+function cdProgButton() { const b = document.getElementById('cd-prog-btn'); if (b) b.hidden = !(cdCountry && progHas(cdCountry)); }
+async function progJson(url) {
+  const r = await Promise.race([fetch(url + '?v=' + Date.now()), new Promise(x => setTimeout(() => x(null), 20000))]);
+  if (!r || !r.ok) throw new Error(tr('The report data could not be loaded. Please try again.', 'تعذّر تحميل بيانات التقرير. يُرجى المحاولة مجدداً.'));
+  return r.json();
+}
+async function repRunProgrammes(country) {
+  if (!country || !progHas(country)) return;
+  if (!(await repEnsureLatest())) return;
+  const fmt = await repAskFormat(tr(country + ' — active programmes and investment', cN(country) + ' — البرامج والاستثمارات القائمة (بالإنجليزية)'), true); if (!fmt) return;
+  const ov = cd_progressOverlay(tr('Active programmes and investment · ' + country, 'البرامج والاستثمارات القائمة · ' + cN(country)), tr('Building the report…', 'جارٍ إعداد التقرير…'));
+  try {
+    const iso = COUNTRY_ISO[country];
+    const [dg, register] = await Promise.all([progJson('data/digests/' + iso + '.json'), progJson('data/programmes/' + iso + '.json').catch(() => null)]);   // without the register the report has no Part C
+    const blob = await buildProgrammeReport({ country, digest: dg.en, register, fmt });
+    const fileName = repFileSafe(country) + '_Active_Programmes_and_Investment_' + repStamp() + repExt(fmt);
+    const saved = await repSave({ id: repId(), kind: 'prog', title: country + ' — Active programmes and investment', countries: [country],
+      createdAt: new Date().toISOString(), fileName, size: blob.size, data: 'research', blob, lang: 'en', fmt });
     repDownloadBlob(blob, fileName);
     ov.remove();
     repToast(saved ? tr('✓ ' + country + ' report downloaded and saved to your reports', '✓ تم تنزيل تقرير ' + cN(country) + ' وحفظه في تقاريرك')
@@ -3919,7 +3966,8 @@ async function repRunRegionAI(region) {
 // ══════════════════════════════════════════════════════════════════════════
 // EXECUTIVE VIEW (leadership landing page) — live country data + reports
 // ══════════════════════════════════════════════════════════════════════════
-const repKindLabel = k => ({ single: tr('Country', 'دولة'), region: tr('Region', 'إقليم'), ai: tr('In-depth', 'معمّق') }[k] || tr('Report', 'تقرير'));
+const repFileTag = r => /\.pdf$/i.test(r.fileName || '') ? 'PDF' : /\.docx$/i.test(r.fileName || '') ? 'Word' : 'PPT';
+const repKindLabel = k => ({ prog: tr('Programmes', 'البرامج'), single: tr('Country', 'دولة'), region: tr('Region', 'إقليم'), ai: tr('In-depth', 'معمّق') }[k] || tr('Report', 'تقرير'));
 const repLangTag = r => `<span class="ex-lang-tag" title="${r.lang === 'ar' ? tr('Arabic report', 'تقرير بالعربية') : tr('English report', 'تقرير بالإنجليزية')}">${r.lang === 'ar' ? 'ع' : 'EN'}</span>`;
 function exOpenCountry(country) {
   goView('countries');
@@ -4330,6 +4378,13 @@ function renderReports() {
           </div>
         </div>
       </div>
+      ${progCountries().length ? `<div class="ex-card" style="margin-bottom:20px">
+        <div class="ex-card-hd"><div class="ex-card-title">${tr('Active programmes and investment', 'البرامج والاستثمارات القائمة')}</div></div>
+        <div class="rep-help">${tr('A Word or PDF report with one page for each key international report and each major programme or investment: what it does, results so far, weaknesses, how a new funder could plug in, and links to the sources. It ends with a register of active programmes published by funders. In English; more countries and Arabic will follow.',
+          'تقرير بصيغة وورد أو PDF يخصّص صفحة لكل تقرير دولي رئيسي ولكل برنامج أو استثمار كبير: ما يقدّمه، ونتائجه حتى الآن، ونقاط ضعفه، وكيف يمكن لممول جديد المشاركة، مع روابط المصادر. ويُختتم بسجل للبرامج القائمة التي تنشرها الجهات الممولة. متاح بالإنجليزية حالياً، وستُضاف دول أخرى والنسخة العربية لاحقاً.')}</div>
+        <select id="rep-prog" class="rep-input" style="max-width:420px" aria-label="${tr('Country', 'الدولة')}">${progCountries().map(c => `<option value="${exEsc(c)}">${exEsc(cN(c))}</option>`).join('')}</select>
+        <div class="rep-actions"><button class="ex-btn primary" onclick="repRunProgrammes(document.getElementById('rep-prog').value)">${tr('Download report', 'تنزيل التقرير')}</button></div>
+      </div>` : ''}
       <div class="ex-card" style="margin-bottom:20px">
         <div class="ex-card-hd"><div class="ex-card-title">${tr('Several countries — separate reports', 'عدة دول — تقارير منفصلة')}</div><div class="ex-card-note" id="rep-count"></div></div>
         <div class="rep-help">${tr('Tick the countries you need. Each one gets its own country report file.', 'اختر الدول المطلوبة، وسيُعدّ لكل منها ملف تقرير مستقل.')}</div>
@@ -4348,7 +4403,7 @@ function renderReports() {
       </div>
       <div class="ex-card">
         <div class="ex-card-hd"><div class="ex-card-title">${tr('Saved reports', 'التقارير المحفوظة')}</div>
-          <div class="rep-chips">${['all', 'single', 'region'].map(k => `<button class="rep-qs${repState.libKind === k ? ' on' : ''}" onclick="repState.libKind='${k}';repRenderLibrary()">${k === 'all' ? tr('All', 'الكل') : repKindLabel(k)}</button>`).join('')}</div>
+          <div class="rep-chips">${['all', 'single', 'region', 'prog'].map(k => `<button class="rep-qs${repState.libKind === k ? ' on' : ''}" onclick="repState.libKind='${k}';repRenderLibrary()">${k === 'all' ? tr('All', 'الكل') : repKindLabel(k)}</button>`).join('')}</div>
         </div>
         <div class="rep-help">${tr("Reports are saved in this browser only, so colleagues won't see them and clearing your browser data removes them. Download anything you need to keep or share.",
           'تُحفظ التقارير في هذا المتصفح فقط، فلن يراها زملاؤك وستُحذف عند مسح بيانات المتصفح. نزّل أي تقرير تحتاج إلى الاحتفاظ به أو مشاركته.')}</div>
@@ -4380,15 +4435,15 @@ function repRenderCount() {
 }
 function repRenderLibrary() {
   const el = document.getElementById('rep-library'); if (!el) return;
-  document.querySelectorAll('.rep-chips .rep-qs').forEach((b, i) => b.classList.toggle('on', ['all', 'single', 'region', 'ai'][i] === repState.libKind));
+  document.querySelectorAll('.rep-chips .rep-qs').forEach((b, i) => b.classList.toggle('on', ['all', 'single', 'region', 'prog'][i] === repState.libKind));
   const list = REP_LIBRARY.filter(r => repState.libKind === 'all' || r.kind === repState.libKind);
   el.innerHTML = list.length ? `<div style="overflow-x:auto"><table class="ex-table">
       <thead><tr><th>${tr('Report', 'التقرير')}</th><th>${tr('Type', 'النوع')}</th><th>${tr('Created', 'تاريخ الإعداد')}</th><th>${tr('Data', 'البيانات')}</th><th class="num">${tr('Size', 'الحجم')}</th><th></th></tr></thead>
       <tbody>${list.map(r => `<tr style="cursor:default">
-        <td><div style="font-weight:600">${exEsc(recTitle(r))} ${repLangTag(r)}<span class="ex-lang-tag">${/\.pdf$/i.test(r.fileName || '') ? 'PDF' : 'PPT'}</span></div>${r.kind === 'region' || r.countries.length > 1 ? `<div style="font-size:11.5px;color:var(--ex-mute)">${tr(r.countries.length + ' countries', r.countries.length + ' دولة')}</div>` : ''}</td>
+        <td><div style="font-weight:600">${exEsc(recTitle(r))} ${repLangTag(r)}<span class="ex-lang-tag">${repFileTag(r)}</span></div>${r.kind === 'region' || r.countries.length > 1 ? `<div style="font-size:11.5px;color:var(--ex-mute)">${tr(r.countries.length + ' countries', r.countries.length + ' دولة')}</div>` : ''}</td>
         <td><span class="ex-tag ${r.kind === 'region' ? 'lead' : 'stake'}">${repKindLabel(r.kind)}</span></td>
         <td style="white-space:nowrap;font-size:12.5px">${repFmtDate(r.createdAt)}</td>
-        <td style="font-size:12.5px">${{ live: tr('Live', 'مباشرة'), snapshot: tr('Snapshot', 'محفوظة'), ai: tr('AI research', 'بحث بالذكاء الاصطناعي') }[r.data] || '—'}</td>
+        <td style="font-size:12.5px">${{ live: tr('Live', 'مباشرة'), snapshot: tr('Snapshot', 'محفوظة'), research: tr('Researched', 'بحث موثّق'), ai: tr('AI research', 'بحث بالذكاء الاصطناعي') }[r.data] || '—'}</td>
         <td class="num" style="font-size:12.5px">${repFmtSize(r.size)}</td>
         <td class="num" style="white-space:nowrap">${r.blob ? `<button class="ex-mini" onclick="repLibDownload(${qa(r.id)})">${tr('Download', 'تنزيل')}</button>` : `<span style="font-size:11.5px;color:var(--ex-mute)">${tr('In Downloads', 'في مجلد التنزيلات')}</span>`}
           <button class="ex-mini danger" onclick="repLibDelete(${qa(r.id)})" title="${tr('Remove from saved reports', 'حذف من التقارير المحفوظة')}">✕</button></td>
@@ -4603,6 +4658,7 @@ const COUNTRY_ISO2 = {
 // ── Init ──────────────────────────────────────────────────────────────────
 applyStaticLang();          // English / Arabic (remembered per browser) — sets dir="rtl" for Arabic
 loadPrebakedIndicators();   // World Bank indicator snapshot: need index, regions, instant first paint
+loadDigestIndex();          // countries with an "active programmes and investment" report (docs/data/digests/index.json)
 loadReportsManifest();      // published full AI reports (docs/reports/manifest.json) + saved-reports library
 restoreView();              // Executive View, or the view the user was last on
 // Map init — 250 ms after load gives the flex layout time to paint

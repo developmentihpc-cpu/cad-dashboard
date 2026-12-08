@@ -31,8 +31,8 @@ def registry(name):
     """COUNTRY_ISO / COUNTRY_ISO2 straight out of index.html, so the country list lives in one place."""
     src = HTML.read_text(encoding="utf-8")
     body = re.search(r"const %s\s*=\s*\{(.*?)\n\};" % name, src, re.S).group(1)
-    pairs = re.findall(r"""'((?:[^'\]|\.)+)'\s*:\s*'(\w+)'|"([^"]+)"\s*:\s*'(\w+)'""", body)
-    return {(a or c).replace("\'", "'"): (b or d) for a, b, c, d in pairs}
+    pairs = re.findall(r"""'((?:[^'\\]|\\.)+)'\s*:\s*'(\w+)'|"([^"]+)"\s*:\s*'(\w+)'""", body)
+    return {(a or c).replace("\\'", "'"): (b or d) for a, b, c, d in pairs}
 
 
 def get(url, params, tries=3):

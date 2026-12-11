@@ -27,6 +27,1427 @@
    ]
   ],
   "asOf":"8 December 2026",
+  "brief":{
+   "common":[
+    [
+     "check",
+     "Paid on proof",
+     "Money is released only when results are checked."
+    ],
+    [
+     "building",
+     "One strong owner",
+     "One established body runs the service itself."
+    ],
+    [
+     "clock",
+     "Long horizons",
+     "As-Samra has run under one contract since 2008."
+    ],
+    [
+     "alert",
+     "Weak systems",
+     "Registries, monitoring and buying run late almost everywhere."
+    ]
+   ],
+   "considered":[
+    [
+     "AD Ports in Aqaba",
+     "Unconfirmed",
+     "Port handover and results not confirmed"
+    ],
+    [
+     "Jordan Green Ammonia",
+     "Too new",
+     "Investment decision not expected before 2027"
+    ],
+    [
+     "Baynouna solar plant",
+     "Complete",
+     "Running since 2020, no open financing need"
+    ],
+    [
+     "EU energy programme REEE II",
+     "Unconfirmed",
+     "No recent results found"
+    ],
+    [
+     "US-funded water activities",
+     "Unconfirmed",
+     "Frozen, then restarted; no 2026 results found"
+    ],
+    [
+     "Support for Industry Fund",
+     "Ending",
+     "Strong results, but closes on 31 December 2026"
+    ],
+    [
+     "Women's Economic Opportunities",
+     "Close call",
+     "Results so far are mostly registrations and policy steps"
+    ],
+    [
+     "Private Sector Employment and Skills",
+     "Close call",
+     "Fewer people stay employed after the subsidy ends"
+    ],
+    [
+     "People-Centric Digital Government",
+     "Overlap",
+     "Overlaps with Youth, Technology and Jobs"
+    ],
+    [
+     "Innovative Startups Fund 2.0",
+     "Too new",
+     "4 of 100 planned firms financed"
+    ],
+    [
+     "Landscape management, JILMI",
+     "Too new",
+     "5% of the main fund's money paid, no results yet"
+    ]
+   ],
+   "headline":"US$12.6bn of programmes is under way, but 72% of it sits in two projects that are not yet built. The quickest gains are in smaller grants that unblock delivery.",
+   "headlineNote":"Ten programmes added together by this digest, without the yearly refugee appeals.",
+   "leave":"Already financed or commercial, so leave these to others: the main National Water Carrier contract, the current As-Samra expansion and the railway line itself.",
+   "openings":[
+    {
+     "big":"JOD 860M",
+     "how":"Grant or soft loan for one governorate",
+     "icon":"droplet",
+     "id":"water-carrier",
+     "text":"Needed for local networks and reservoirs. The Carrier's main contract is financed; this part is not yet.",
+     "title":"Pipes to receive the new water"
+    },
+    {
+     "big":"135,000 people",
+     "how":"Grant to WFP or UNHCR, for Jordan only",
+     "icon":"users",
+     "id":"refugee-cash-food",
+     "text":"Lost WFP food aid in April 2026. This is the quickest route to direct relief.",
+     "title":"Food aid outside the refugee camps"
+    },
+    {
+     "big":"0 of 150,000",
+     "how":"Grant alongside the MASAR programme",
+     "icon":"graduation",
+     "id":"masar-education",
+     "text":"Pupils in grades 1 to 3 counted in targeted reading programmes so far.",
+     "title":"Early reading"
+    },
+    {
+     "big":"0 of 1,500 km",
+     "how":"Grant for an embedded team",
+     "icon":"wrench",
+     "id":"water-efficiency",
+     "text":"Of pipes replaced. Design and buying capacity is the limit, not money.",
+     "title":"Engineers to unblock water works"
+    },
+    {
+     "big":"US$16.5M",
+     "how":"Small grant for checks and monitoring",
+     "icon":"check",
+     "id":"ardi-agriculture",
+     "text":"Of farm programme results are waiting for audit checks.",
+     "title":"Faster checks for farm support"
+    },
+    {
+     "big":"0 of 20,000",
+     "how":"Grant through the World Bank-run trust fund",
+     "icon":"heart",
+     "id":"naf-cash-transfers",
+     "text":"Recipients of the new cash grant for people with disabilities and older people by June 2026.",
+     "title":"Support for people with disabilities"
+    }
+   ],
+   "programmes":{
+    "ardi-agriculture":{
+     "by":"World Bank, with two trust funds",
+     "end":"2030-09",
+     "good":[
+      "10 of 14 results due in 2026 were judged likely to be on time",
+      "Herding homes with better water rose from 3,000 to 10,650"
+     ],
+     "icon":"sprout",
+     "join":[
+      "Small grants for independent checks and a monitoring system would speed up the rest"
+     ],
+     "kpis":[
+      [
+       "US$241M",
+       "total financing"
+      ],
+      [
+       "63,812",
+       "farmers reached, target 112,303"
+      ],
+      [
+       "US$16.5M",
+       "of results waiting for audit checks"
+      ]
+     ],
+     "msg":"More than half the target farmers are reached. Slow audits hold up payments.",
+     "paid":49,
+     "ring":[
+      49,
+      "49%",
+      "of the money paid out"
+     ],
+     "start":"2022-11",
+     "usd":241,
+     "visual":{
+      "items":[
+       [
+        "Farmers reached",
+        57,
+        0
+       ],
+       [
+        "Seedlings handed out",
+        47,
+        0
+       ],
+       [
+        "People better protected",
+        36,
+        0
+       ],
+       [
+        "Rainwater storage",
+        14,
+        1
+       ],
+       [
+        "Water-saving loans verified",
+        0,
+        1
+       ]
+      ],
+      "progress":true,
+      "title":"Share of 2030 target, June 2026",
+      "type":"bars",
+      "unit":"%"
+     },
+     "watch":[
+      "No monitoring manual or digital system after three years",
+      "US$54.1M of the money paid was advances"
+     ]
+    },
+    "as-samra":{
+     "by":"US Government, Veolia and Morganti, Arab Bank-led lenders",
+     "end":"2037-12",
+     "good":[
+      "Treated water reached farms and freed fresh water for towns",
+      "No quality failures recorded at the end of the last expansion"
+     ],
+     "icon":"recycle",
+     "join":[
+      "The current expansion is funded",
+      "Repeat the model at Wadi Zarqa: a milestone grant beside private and bank finance"
+     ],
+     "kpis":[
+      [
+       "365,000 m³",
+       "treated a day at full capacity"
+      ],
+      [
+       "109M m³",
+       "of treated water a year, above the 99M target"
+      ],
+      [
+       "US$28M",
+       "current expansion, due in 2028"
+      ]
+     ],
+     "msg":"One long private contract keeps most of Jordan's wastewater treated.",
+     "ring":[
+      65,
+      "60–70%",
+      "of Jordan's wastewater treated here"
+     ],
+     "start":"2008-01",
+     "usd":28,
+     "visual":{
+      "items":[
+       [
+        "As-Samra today",
+        365,
+        0
+       ],
+       [
+        "With the 2028 expansion",
+        410,
+        1
+       ],
+       [
+        "Planned Wadi Zarqa plant",
+        150,
+        0
+       ]
+      ],
+      "title":"Daily capacity, thousand m³",
+      "type":"bars",
+      "unit":""
+     },
+     "watch":[
+      "The expansion adds only about 12% while flows keep rising",
+      "Yearly volume and quality data for 2025 were not found"
+     ]
+    },
+    "electricity-efficiency":{
+     "by":"World Bank, with the power company NEPCO",
+     "end":"2028-02",
+     "good":[
+      "Money is released only after independent checks",
+      "Power cuts are within the agreed limit"
+     ],
+     "icon":"zap",
+     "join":[
+      "Fund energy works in the public buildings already audited",
+      "Or co-lend for grid batteries with the EBRD"
+     ],
+     "kpis":[
+      [
+       "US$500M",
+       "in two World Bank loans"
+      ],
+      [
+       "27%",
+       "of electricity from renewables, September 2026"
+      ],
+      [
+       "95%",
+       "of users on smart meters"
+      ]
+     ],
+     "msg":"Savings at the power company have more than quadrupled since 2023.",
+     "paid":72,
+     "ring":[
+      72,
+      "72%",
+      "of the loans paid out"
+     ],
+     "start":"2023-03",
+     "usd":500,
+     "visual":{
+      "items":[
+       [
+        "Dec 2023",
+        43.2,
+        0
+       ],
+       [
+        "Dec 2024",
+        80.8,
+        0
+       ],
+       [
+        "Dec 2025",
+        160,
+        0
+       ],
+       [
+        "Jun 2026",
+        188.4,
+        1
+       ]
+      ],
+      "title":"NEPCO savings and extra revenue, as reported",
+      "type":"cols",
+      "unit":"JOD M"
+     },
+     "watch":[
+      "NEPCO still lost JOD 351M in 2025",
+      "Prompt payment of bills by public bodies is off track"
+     ]
+    },
+    "health-sector-reform":{
+     "by":"World Bank, with a parallel Abu Dhabi Fund grant",
+     "end":"2031-06",
+     "good":[
+      "29,000 X-ray and scan reports issued remotely",
+      "National breast cancer screening launched"
+     ],
+     "icon":"heartPulse",
+     "join":[
+      "Parallel grants for screening equipment, training or digital links",
+      "Agree them with the Ministry and the Abu Dhabi Fund"
+     ],
+     "kpis":[
+      [
+       "US$400M",
+       "World Bank package"
+      ],
+      [
+       "AED 370M",
+       "parallel Abu Dhabi grant"
+      ],
+      [
+       "12 hospitals",
+       "linked to the Digital Health Centre"
+      ]
+     ],
+     "msg":"The programme has just started, so results cannot be judged yet.",
+     "paid":25,
+     "ring":[
+      25,
+      "25%",
+      "paid out, before results were recorded"
+     ],
+     "start":"2026-07",
+     "usd":400,
+     "visual":{
+      "items":[
+       [
+        "July 2025",
+        "Digital Health Centre opens",
+        1
+       ],
+       [
+        "July 2026",
+        "Reform programme takes effect",
+        1
+       ],
+       [
+        "September 2026",
+        "First report: still at starting values",
+        1
+       ],
+       [
+        "June 2031",
+        "Target: no new health arrears",
+        0
+       ]
+      ],
+      "title":"Where it stands",
+      "type":"steps"
+     },
+     "watch":[
+      "Hospital billing and referral systems were not yet in use",
+      "Digital centre figures have no independent check"
+     ]
+    },
+    "masar-education":{
+     "by":"World Bank, with grants from three trust funds",
+     "end":"2029-06",
+     "good":[
+      "1,306 teachers completed a diploma, against a target of 400",
+      "Over 12,700 vocational graduates so far (preliminary)"
+     ],
+     "icon":"graduation",
+     "join":[
+      "Finance early reading, where results lag most",
+      "Or school meals once the grant ends"
+     ],
+     "kpis":[
+      [
+       "US$405M",
+       "in loans and grants"
+      ],
+      [
+       "80,000+",
+       "children in quality kindergartens"
+      ],
+      [
+       "54%",
+       "of 10-year-olds cannot read a text for their age"
+      ]
+     ],
+     "msg":"Kindergartens are improving, but early reading support has not reached pupils yet.",
+     "paid":45,
+     "ring":[
+      45,
+      "45%",
+      "of the money paid out"
+     ],
+     "start":"2024-09",
+     "usd":405,
+     "visual":{
+      "items":[
+       [
+        "Quality kindergartens",
+        89,
+        0
+       ],
+       [
+        "Vocational graduates",
+        26,
+        0
+       ],
+       [
+        "Refugees in vocational education",
+        11,
+        1
+       ],
+       [
+        "Extra kindergarten places",
+        1,
+        1
+       ],
+       [
+        "Early reading programmes",
+        0,
+        1
+       ]
+      ],
+      "progress":true,
+      "title":"Progress towards final targets, August 2026",
+      "type":"bars",
+      "unit":"%"
+     },
+     "watch":[
+      "Several figures still await verification",
+      "The school meals grant ends on 31 December 2026"
+     ]
+    },
+    "naf-cash-transfers":{
+     "by":"World Bank, Government of Jordan and the UK",
+     "end":"2029-03",
+     "good":[
+      "World Bank rates the emergency project highly satisfactory",
+      "Core programme is above its agreed floor of 200,000 households"
+     ],
+     "icon":"coins",
+     "join":[
+      "Grants for the social registry and disability support",
+      "Use the World Bank-run trust fund"
+     ],
+     "kpis":[
+      [
+       "1.2M people",
+       "receiving cash, end-2025"
+      ],
+      [
+       "65%",
+       "of the poor covered"
+      ],
+      [
+       "97%",
+       "of complaints handled on time"
+      ]
+     ],
+     "msg":"Cash reaches about 250,000 poor households, all paid digitally.",
+     "paid":80,
+     "ring":[
+      80,
+      "80%",
+      "of US$1.39bn in loans paid out"
+     ],
+     "start":"2020-06",
+     "usd":1390,
+     "visual":{
+      "items":[
+       [
+        "Households, emergency project",
+        114,
+        0,
+        "114%"
+       ],
+       [
+        "Linked to work or training",
+        33,
+        1,
+        "33%"
+       ],
+       [
+        "Disability and older age grant",
+        0,
+        1,
+        "0%"
+       ]
+      ],
+      "progress":true,
+      "title":"Progress towards target",
+      "type":"bars",
+      "unit":"%"
+     },
+     "watch":[
+      "The single social registry is a year late",
+      "Emergency cash procedures were unfinished in June 2026"
+     ]
+    },
+    "refugee-cash-food":{
+     "by":"WFP and UNHCR, with many donors",
+     "end":"2027-12",
+     "good":[
+      "89% of recipients were satisfied in follow-up checks",
+      "UNHCR cash reached about 13,000 families in towns, July to September 2026"
+     ],
+     "icon":"users",
+     "join":[
+      "The quickest route to direct relief",
+      "Grant to WFP or UNHCR, for Jordan only"
+     ],
+     "kpis":[
+      [
+       "135,000",
+       "refugees in towns lost food aid, April 2026"
+      ],
+      [
+       "81,000",
+       "in camps still received it, July 2026"
+      ],
+      [
+       "330,877",
+       "refugees registered, November 2026"
+      ]
+     ],
+     "msg":"Needs are rising while the money shrinks.",
+     "paid":29,
+     "paidNote":"funded",
+     "ring":[
+      29,
+      "29%",
+      "of UNHCR's US$280M appeal funded"
+     ],
+     "start":"2023-01",
+     "usd":280,
+     "usdNote":"a year",
+     "visual":{
+      "items":[
+       [
+        "2022",
+        260,
+        0
+       ],
+       [
+        "2023",
+        272,
+        0
+       ],
+       [
+        "2024",
+        241,
+        0
+       ],
+       [
+        "2025",
+        238,
+        0
+       ],
+       [
+        "2026",
+        218,
+        1
+       ]
+      ],
+      "title":"Average refugee household income a month",
+      "type":"cols",
+      "unit":"JOD"
+     },
+     "watch":[
+      "70% of households cannot cover half of their basic needs",
+      "About 230,500 people have returned to Syria, so review yearly"
+     ]
+    },
+    "uae-jordan-railway":{
+     "by":"L'IMAD (Abu Dhabi) with four Jordanian bodies",
+     "end":"2032-03",
+     "good":[
+      "Its main customers, the phosphate and potash firms, are also owners",
+      "5,000 jobs expected in the south"
+     ],
+     "icon":"train",
+     "join":[
+      "Leave the line itself to investors",
+      "Fund job training in Ma'an, Aqaba and Karak, and small suppliers"
+     ],
+     "kpis":[
+      [
+       "US$2.5bn",
+       "stated investment"
+      ],
+      [
+       "403 km",
+       "of track to Aqaba"
+      ],
+      [
+       "16M tonnes",
+       "of phosphate and potash a year at full capacity"
+      ]
+     ],
+     "msg":"Ground is broken. Financing is expected to close in early 2027.",
+     "ring":[
+      50,
+      "50%",
+      "owned by L'IMAD of Abu Dhabi"
+     ],
+     "start":"2026-10",
+     "usd":2500,
+     "visual":{
+      "items":[
+       [
+        "April 2026",
+        "Company set up",
+        1
+       ],
+       [
+        "October 2026",
+        "Ground-breaking and first contract",
+        1
+       ],
+       [
+        "Early 2027",
+        "Financing closes, main works start",
+        0
+       ],
+       [
+        "About 2032",
+        "Main works finish (digest estimate)",
+        0
+       ]
+      ],
+      "title":"Where it stands",
+      "type":"steps"
+     },
+     "watch":[
+      "No lenders or main contractor named yet",
+      "Cost and length have grown since April 2026"
+     ]
+    },
+    "water-carrier":{
+     "by":"Meridiam and SUEZ, with US, European and World Bank Group lenders",
+     "end":"2030-12",
+     "good":[
+      "More than 20 lenders, banks and funds are in",
+      "Land acquired for the whole 410 km route"
+     ],
+     "icon":"droplet",
+     "join":[
+      "The main contract is financed",
+      "Fund the pipes and reservoirs that will receive the water, about JOD 860M"
+     ],
+     "kpis":[
+      [
+       "US$6.6bn",
+       "total cost, November 2026"
+      ],
+      [
+       "300M m³",
+       "of drinking water a year when complete"
+      ],
+      [
+       "60 to 110 m³",
+       "water per person a year, before and after"
+      ]
+     ],
+     "msg":"Jordan's largest project is financed. First water is due at the end of 2030.",
+     "ring":[
+      40,
+      "40%",
+      "of drinking water needs, when complete"
+     ],
+     "start":"2026-11",
+     "usd":6600,
+     "visual":{
+      "items":[
+       [
+        "US DFC loan",
+        1000,
+        0
+       ],
+       [
+        "Government of Jordan",
+        722,
+        0
+       ],
+       [
+        "EBRD loan",
+        475,
+        0
+       ],
+       [
+        "EIB loan, being finalised",
+        400,
+        1
+       ],
+       [
+        "IFC loan",
+        375,
+        0
+       ],
+       [
+        "Green Climate Fund",
+        295,
+        0
+       ]
+      ],
+      "title":"Largest announced contributions",
+      "type":"bars",
+      "unit":"US$M"
+     },
+     "watch":[
+      "Water will cost JOD 2.20 per m³, about twice the current selling price",
+      "High environmental risk: corals, brine and land"
+     ]
+    },
+    "water-efficiency":{
+     "by":"World Bank, Global Concessional Financing Facility and AFD",
+     "end":"2028-12",
+     "good":[
+      "Designs for US$93M of works are under way",
+      "The need is clear: water saved now is usable before the Carrier opens"
+     ],
+     "icon":"wrench",
+     "join":[
+      "Pay for an embedded engineering and buying team",
+      "Or pay per verified cubic metre saved"
+     ],
+     "kpis":[
+      [
+       "US$300M",
+       "total financing"
+      ],
+      [
+       "42%",
+       "of water lost or unbilled nationally, end-2025"
+      ],
+      [
+       "0 of 1.6M",
+       "people with better service, April 2026"
+      ]
+     ],
+     "msg":"Three years in, no pipes have been replaced.",
+     "paid":3.8,
+     "ring":[
+      3.8,
+      "3.8%",
+      "of World Bank-managed money paid out"
+     ],
+     "start":"2023-06",
+     "usd":300,
+     "visual":{
+      "items":[
+       [
+        "Pipes replaced",
+        0,
+        1,
+        "0 of 1,500 km"
+       ],
+       [
+        "Metered zones set up",
+        0,
+        1,
+        "0 of 90"
+       ],
+       [
+        "Women certified as plumbers",
+        3.6,
+        1,
+        "20 of 550"
+       ]
+      ],
+      "progress":true,
+      "title":"Progress towards the final target",
+      "type":"bars",
+      "unit":"%"
+     },
+     "watch":[
+      "Design and buying capacity is the limit, not money",
+      "Water-saving target cut from 10M to 7M m³ a year"
+     ]
+    },
+    "youth-technology-jobs":{
+     "by":"World Bank and the Global Concessional Financing Facility",
+     "end":"2028-08",
+     "good":[
+      "World Bank raised both ratings in November 2026",
+      "10,157 Jordanian women trained, double the target"
+     ],
+     "icon":"laptop",
+     "join":[
+      "A follow-on is being designed, so shape it now",
+      "Tie payment to verified jobs, or fund a refugee window"
+     ],
+     "kpis":[
+      [
+       "US$200M",
+       "total financing"
+      ],
+      [
+       "7,345",
+       "people with new income, target 10,000"
+      ],
+      [
+       "760,554",
+       "pupils taught digital skills"
+      ]
+     ],
+     "msg":"Training passed its target, but jobs for Syrians are far behind.",
+     "paid":54,
+     "ring":[
+      54,
+      "54%",
+      "paid out after six and a half years"
+     ],
+     "start":"2020-04",
+     "usd":200,
+     "visual":{
+      "items":[
+       [
+        "People trained",
+        117,
+        0
+       ],
+       [
+        "Private investment",
+        100,
+        0
+       ],
+       [
+        "New income opportunities",
+        73,
+        0
+       ],
+       [
+        "Start-ups matched",
+        41,
+        0
+       ],
+       [
+        "Syrians with new income",
+        11,
+        1
+       ]
+      ],
+      "progress":true,
+      "title":"Share of final target, September 2026",
+      "type":"bars",
+      "unit":"%"
+     },
+     "watch":[
+      "New income includes short freelance tasks",
+      "Work permit rules hold back Syrians"
+     ]
+    }
+   },
+   "reads":[
+    [
+     "72%",
+     "of the money is in two projects that are not yet built: the National Water Carrier and the railway"
+    ],
+    [
+     "3 of 11",
+     "are working well: cash transfers, electricity and the As-Samra wastewater plant"
+    ],
+    [
+     "3.8%",
+     "paid out on the water loss project after three years: the slowest among those that publish spending"
+    ]
+   ],
+   "reports":{
+    "ccdr":{
+     "hero":[
+      "6.6%",
+      "of GDP: the largest modelled loss from water scarcity by 2050"
+     ],
+     "icon":"thermometer",
+     "msg":"Water scarcity is the largest climate cost to the economy",
+     "so":"Use grants for water loss, wastewater reuse in farming and drought resilience.",
+     "stats":[
+      [
+       "US$9.5bn",
+       "extra priority investment needed by 2030"
+      ],
+      [
+       "63%",
+       "of it expected from private investors"
+      ]
+     ],
+     "visual":{
+      "items":[
+       [
+        "Efficiency and green buildings",
+        2716,
+        0
+       ],
+       [
+        "Less fresh water in farming",
+        1860,
+        1
+       ],
+       [
+        "Green transport",
+        1588,
+        0
+       ],
+       [
+        "Water supply and finances",
+        1363,
+        1
+       ],
+       [
+        "Green spaces and waste",
+        990,
+        0
+       ],
+       [
+        "Drought resilience",
+        685,
+        1
+       ]
+      ],
+      "title":"Priority investment to 2030",
+      "type":"bars",
+      "unit":"US$M"
+     }
+    },
+    "energy-strategy-2035":{
+     "hero":[
+      "40%",
+      "renewable electricity by 2035: the goal approved in May 2026"
+     ],
+     "icon":"zap",
+     "msg":"More solar and wind needs storage and stronger grids first",
+     "so":"Public money adds most in storage, transmission lines and payment guarantees.",
+     "stats":[
+      [
+       "US$501M",
+       "yearly power investment needed on the approved path"
+      ],
+      [
+       "US$1.49bn",
+       "yearly on the ambitious path"
+      ]
+     ],
+     "visual":{
+      "series":[
+       [
+        "Ambitious path",
+        [
+         30,
+         35,
+         50,
+         55
+        ],
+        0
+       ],
+       [
+        "Approved path",
+        [
+         30,
+         33,
+         36,
+         40
+        ],
+        1
+       ]
+      ],
+      "title":"Renewable share of electricity",
+      "type":"lines",
+      "unit":"%",
+      "x":[
+       2025,
+       2030,
+       2033,
+       2035
+      ]
+     }
+    },
+    "imf-fifth-review":{
+     "hero":[
+      "US$1.17bn",
+      "of official financing with no lender identified yet, 2027 and 2028"
+     ],
+     "icon":"landmark",
+     "msg":"Reforms are on track, but a financing gap opens in 2027",
+     "so":"Openings are budget support tied to reforms, and water storage and networks.",
+     "stats":[
+      [
+       "All met",
+       "binding targets in the June 2026 review"
+      ],
+      [
+       "2048",
+       "when pension reserves would run out without reform"
+      ]
+     ],
+     "visual":{
+      "items":[
+       [
+        "2027",
+        512,
+        1
+       ],
+       [
+        "2028",
+        653,
+        1
+       ]
+      ],
+      "title":"Official financing with no lender yet",
+      "type":"cols",
+      "unit":"US$M"
+     }
+    },
+    "jobs-panel-survey-2025":{
+     "hero":[
+      "15%",
+      "of women aged 15 to 64 are in the labour force"
+     ],
+     "icon":"briefcase",
+     "msg":"Few women work, and most young women looking for a job have none",
+     "so":"Back firms with 5 to 49 workers, paid apprenticeships, and childcare that matches working hours.",
+     "stats":[
+      [
+       "39%",
+       "of university-educated women work or seek work, down from 63% in 2010"
+      ],
+      [
+       "4.4% a year",
+       "growth in Jordanians' private wage jobs, 2016 to 2025"
+      ]
+     ],
+     "visual":{
+      "items":[
+       [
+        "Women aged 20 to 24",
+        69,
+        1
+       ],
+       [
+        "All women",
+        36.5,
+        1
+       ],
+       [
+        "Men aged 20 to 24",
+        36,
+        0
+       ],
+       [
+        "Everyone aged 15 to 64",
+        20.6,
+        0
+       ],
+       [
+        "All men",
+        16.6,
+        0
+       ]
+      ],
+      "title":"Unemployment by group, 2025",
+      "type":"bars",
+      "unit":"%"
+     }
+    },
+    "jpfhs-2023":{
+     "hero":[
+      "32%",
+      "of children aged 6 to 59 months have anaemia"
+     ],
+     "icon":"heartPulse",
+     "msg":"Almost everyone reaches a clinic; nutrition and prevention lag",
+     "so":"Combine anaemia testing, breastfeeding support and vaccine follow-up in the north, the camps and the South.",
+     "stats":[
+      [
+       "99%",
+       "of births take place in a health facility"
+      ],
+      [
+       "57%",
+       "of children aged 24 to 35 months have every scheduled vaccine"
+      ]
+     ],
+     "visual":{
+      "items":[
+       [
+        "Mafraq",
+        45,
+        1
+       ],
+       [
+        "Jarash",
+        44,
+        1
+       ],
+       [
+        "Irbid",
+        43,
+        1
+       ],
+       [
+        "Poorest fifth of homes",
+        39,
+        1
+       ],
+       [
+        "Jordan average",
+        32,
+        0
+       ],
+       [
+        "Richest fifth of homes",
+        18,
+        0
+       ]
+      ],
+      "title":"Children with anaemia, 2023",
+      "type":"bars",
+      "unit":"%"
+     }
+    },
+    "pisa-2025":{
+     "hero":[
+      "26%",
+      "reach the basic level in reading"
+     ],
+     "icon":"graduation",
+     "msg":"Three in four 15-year-old students cannot read at the basic level",
+     "so":"Start with Arabic reading in the early grades, in all schools and not only the poorer ones.",
+     "stats":[
+      [
+       "17 points",
+       "fall in low performers in science since 2022"
+      ],
+      [
+       "39%",
+       "of students are in schools short of teachers, down from 57%"
+      ]
+     ],
+     "visual":{
+      "hi":0,
+      "items":[
+       [
+        "Reading",
+        26,
+        69
+       ],
+       [
+        "Mathematics",
+        31,
+        65
+       ],
+       [
+        "Science",
+        48,
+        74
+       ]
+      ],
+      "legend":[
+       "Jordan",
+       "OECD average"
+      ],
+      "title":"Students reaching the basic level, 2025",
+      "type":"pairs",
+      "unit":"%"
+     }
+    },
+    "unhcr-vaf-2026":{
+     "hero":[
+      "66%",
+      "of refugees live below the refugee poverty line, 2025"
+     ],
+     "icon":"users",
+     "msg":"Refugee poverty is stuck and hunger is rising",
+     "so":"Fund cash and work permits together, and review each year as people return to Syria.",
+     "stats":[
+      [
+       "93%",
+       "of refugee households are in debt"
+      ],
+      [
+       "5%",
+       "of working-age Syrians hold a work permit"
+      ]
+     ],
+     "visual":{
+      "hi":1,
+      "items":[
+       [
+        "Syrians in towns",
+        46,
+        66
+       ],
+       [
+        "Others in towns",
+        50,
+        65
+       ],
+       [
+        "Camps",
+        25,
+        43
+       ]
+      ],
+      "legend":[
+       "2023",
+       "2025"
+      ],
+      "title":"Refugee households short of food",
+      "type":"pairs",
+      "unit":"%"
+     }
+    },
+    "water-utilities-2024":{
+     "hero":[
+      "42 litres",
+      "billed to each person at home per day in the north, 2024"
+     ],
+     "icon":"droplet",
+     "msg":"The north gets the least water, from the weakest company",
+     "so":"Networks, pumps and treatment plants in the north are where extra money would change most.",
+     "stats":[
+      [
+       "60%",
+       "of Yarmouk's running costs covered without grants"
+      ],
+      [
+       "41%",
+       "of water lost or unbilled nationally, August 2026"
+      ]
+     ],
+     "visual":{
+      "hi":1,
+      "items":[
+       [
+        "Yarmouk (north)",
+        96,
+        42.2
+       ],
+       [
+        "Miyahuna (Amman)",
+        132,
+        56.3
+       ],
+       [
+        "Aqaba",
+        347,
+        74.6
+       ]
+      ],
+      "legend":[
+       "Supplied",
+       "Billed to homes"
+      ],
+      "title":"Litres per person per day, 2024",
+      "type":"pairs",
+      "unit":""
+     }
+    },
+    "wb-economic-outlook":{
+     "hero":[
+      "2.7%",
+      "economic growth estimated for 2026"
+     ],
+     "icon":"trend",
+     "msg":"Growth of about 3% a year is too slow for new jobseekers",
+     "so":"Grants and very low-cost finance fit better than new government debt.",
+     "stats":[
+      [
+       "83.6%",
+       "of GDP: government debt, end-2025"
+      ],
+      [
+       "14.7%",
+       "of women in the labour force, Q2 2026"
+      ]
+     ],
+     "visual":{
+      "items":[
+       [
+        "2026",
+        2.7,
+        1
+       ],
+       [
+        "2027",
+        2.9,
+        0
+       ],
+       [
+        "2028",
+        3,
+        0,
+        "3.0%"
+       ]
+      ],
+      "title":"Economic growth, World Bank forecast",
+      "type":"cols",
+      "unit":"%"
+     }
+    },
+    "wfp-cost-of-inaction":{
+     "hero":[
+      "320,000",
+      "refugees estimated short of food, September 2025"
+     ],
+     "icon":"utensils",
+     "msg":"Diets got worse as food aid was cut",
+     "so":"Restarting cash for the poorest families outside the camps is the most direct use of new money.",
+     "stats":[
+      [
+       "JOD 15",
+       "monthly food aid per person, cut from 23"
+      ],
+      [
+       "69%",
+       "of assisted families in towns cannot afford basic food"
+      ]
+     ],
+     "visual":{
+      "hi":1,
+      "items":[
+       [
+        "Towns",
+        13,
+        27
+       ],
+       [
+        "Camps",
+        5,
+        20
+       ]
+      ],
+      "legend":[
+       "Before the cuts",
+       "2025"
+      ],
+      "title":"Households with borderline diets",
+      "type":"pairs",
+      "unit":"%"
+     }
+    }
+   },
+   "takeaways":[
+    {
+     "big":"9 hours a week",
+     "icon":"droplet",
+     "text":"That is how long northern pipes are under pressure. Scarcity could cost up to 6.6% of GDP by 2050.",
+     "title":"Water is the tightest limit"
+    },
+    {
+     "big":"15%",
+     "icon":"briefcase",
+     "text":"Share of women aged 15 to 64 in the labour force. Growth of about 3% is too slow for new jobseekers.",
+     "title":"Growth is not creating enough jobs"
+    },
+    {
+     "big":"83.6% of GDP",
+     "icon":"landmark",
+     "text":"Government debt at end-2025. Grants and very low-cost loans fit best.",
+     "title":"Debt limits new borrowing"
+    },
+    {
+     "big":"1.2% of GDP",
+     "icon":"zap",
+     "text":"Their combined losses in 2025, from IMF figures.",
+     "title":"Power and water companies lose money"
+    },
+    {
+     "big":"26%",
+     "icon":"graduation",
+     "text":"Share of 15-year-old students who reach the basic reading level.",
+     "title":"Access is wide, quality lags"
+    },
+    {
+     "big":"2 in 3 refugees",
+     "icon":"users",
+     "text":"Live in poverty. Food aid outside the camps stopped in April 2026.",
+     "title":"Refugees are poorer as aid falls"
+    }
+   ]
+  },
   "common":[
    [
     "Payment for verified results.",

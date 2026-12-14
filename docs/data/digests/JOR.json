@@ -107,8 +107,50 @@
      "5% of the main fund's money paid, no results yet"
     ]
    ],
+   "entities":[
+    [
+     "Reports read",
+     [
+      "World Bank",
+      "IMF",
+      "OECD",
+      "UNHCR",
+      "WFP",
+      "Department of Statistics",
+      "Ministry of Water and Irrigation",
+      "Ministry of Energy with the EU",
+      "Economic Research Forum",
+      "International Growth Centre"
+     ]
+    ],
+    [
+     "Funders of the 11 programmes",
+     [
+      "World Bank",
+      "IFC",
+      "US DFC and US Government",
+      "EBRD",
+      "EIB and EU",
+      "Green Climate Fund",
+      "Asian Infrastructure Investment Bank",
+      "Global Concessional Financing Facility",
+      "AFD",
+      "Abu Dhabi (L'IMAD and Abu Dhabi Fund)",
+      "UK",
+      "WFP",
+      "UNHCR"
+     ]
+    ],
+    [
+     "Databases searched",
+     [
+      "IATI: what funders publish",
+      "World Bank projects"
+     ]
+    ]
+   ],
    "headline":"US$12.6bn of programmes is under way, but 72% of it sits in two projects that are not yet built. The quickest gains are in smaller grants that unblock delivery.",
-   "headlineNote":"Ten programmes added together by this digest, without the yearly refugee appeals.",
+   "headlineNote":"US$12.6bn adds up ten of the 11 programmes we studied, without the yearly refugee appeal. The US$12.5bn below is a separate count from funder databases.",
    "leave":"Already financed or commercial, so leave these to others: the main National Water Carrier contract, the current As-Samra expansion and the railway line itself.",
    "openings":[
     {
@@ -163,29 +205,41 @@
    "programmes":{
     "ardi-agriculture":{
      "by":"World Bank, with two trust funds",
-     "end":"2030-09",
-     "good":[
-      "10 of 14 results due in 2026 were judged likely to be on time",
-      "Herding homes with better water rose from 3,000 to 10,650"
-     ],
-     "icon":"sprout",
-     "join":[
-      "Small grants for independent checks and a monitoring system would speed up the rest"
-     ],
-     "kpis":[
+     "done":[
       [
-       "US$241M",
-       "total financing"
+       "Reach is growing.",
+       "Farmers reached rose from 46,404 in January to 63,812 in June 2026."
       ],
       [
-       "63,812",
-       "farmers reached, target 112,303"
+       "Mostly on time.",
+       "10 of the 14 results due in 2026 were judged likely to be met on time."
+      ],
+      [
+       "The approach has support.",
+       "In a separate ILO project, about 80% of farmers with new rainwater units reported higher yields."
+      ]
+     ],
+     "end":"2030-09",
+     "facts":[
+      [
+       "63,812 farmers",
+       "had received equipment or services by June 2026. The target is 112,303"
+      ],
+      [
+       "10,650 households",
+       "of herders had better water for their animals, up from 3,000 in January 2026"
+      ],
+      [
+       "2.2M m³",
+       "of rainwater storage was recorded, against a target of 16.2M"
       ],
       [
        "US$16.5M",
-       "of results wait for audit checks"
+       "of results were achieved but waiting for audit checks in June 2026"
       ]
      ],
+     "icon":"sprout",
+     "join":"Small grants for independent checks and a monitoring system would speed up everything else. For a separate project, the IFAD livestock programme with the same ministry showed a US$10.44M gap in March 2026. Check its status first.",
      "msg":"More than half the target farmers are reached. Slow audits hold up payments.",
      "paid":49,
      "ring":[
@@ -193,7 +247,43 @@
       "49%",
       "of the money paid out so far"
      ],
+     "risks":[
+      [
+       "Weak monitoring.",
+       "No manual, no digital system and a vacant specialist post after three years."
+      ],
+      [
+       "Slow audits.",
+       "Late checks by the Audit Bureau hold up payments."
+      ],
+      [
+       "Paid ahead of results.",
+       "US$54.1M of the money paid by June 2026 was for results still to come."
+      ]
+     ],
      "start":"2022-11",
+     "steps":[
+      [
+       "Nov 2022",
+       "Programme starts",
+       1
+      ],
+      [
+       "Dec 2025",
+       "US$116M more approved",
+       1
+      ],
+      [
+       "June 2026",
+       "63,812 farmers reached",
+       1
+      ],
+      [
+       "Sept 2030",
+       "Programme closes",
+       0
+      ]
+     ],
      "usd":241,
      "visual":{
       "items":[
@@ -232,45 +322,93 @@
       "title":"Reached by June 2026, against the 2030 target",
       "type":"bars",
       "unit":"%"
-     },
-     "watch":[
-      "No monitoring manual or digital system after three years",
-      "US$54.1M was paid in advance, for results still to come"
-     ]
+     }
     },
     "as-samra":{
      "by":"US Government, Veolia and Morganti, Arab Bank-led lenders",
+     "done":[
+      [
+       "Frees fresh water.",
+       "Farms use treated water, which frees 4M to 6M m³ of fresh water a year for towns."
+      ],
+      [
+       "Good quality.",
+       "No days failed the treated water standard at the end of the last expansion."
+      ],
+      [
+       "Private money came in.",
+       "The last expansion cost about US$205M, of which US$98M was US grants."
+      ]
+     ],
      "end":"2037-12",
-     "good":[
-      "Treated water reached farms and freed fresh water for towns",
-      "No quality failures recorded at the end of the last expansion"
-     ],
-     "icon":"recycle",
-     "join":[
-      "The current expansion is funded",
-      "Repeat the model at Wadi Zarqa: a milestone grant beside private and bank finance"
-     ],
-     "kpis":[
+     "facts":[
       [
        "365,000 m³",
-       "treated a day at full capacity"
+       "of wastewater can be treated each day at full capacity"
+      ],
+      [
+       "+45,000 m³",
+       "a day will be added by the US$28M expansion, due in 2028"
       ],
       [
        "109M m³",
-       "of treated water a year, above the 99M target"
+       "of treated water a year was released at the end of the last expansion, above the 99M target"
       ],
       [
-       "US$28M",
-       "current expansion, due in 2028"
+       "2 million people",
+       "in Zarqa and Amman were counted as benefiting (2018 report)"
       ]
      ],
+     "icon":"recycle",
+     "join":"The current expansion is funded. The next need is the planned Wadi Zarqa plant: 150,000 m³ a day, to be designed and built from 2028 to 2031. Repeat the As-Samra model with a grant for part of the cost, paid by milestone, beside private and bank finance.",
      "msg":"One long private contract keeps most of Jordan's wastewater treated.",
      "ring":[
       65,
       "60–70%",
       "of Jordan's wastewater treated here"
      ],
+     "risks":[
+      [
+       "Demand is catching up.",
+       "The last expansion was sized for needs up to 2025. The new works add only about 12%."
+      ],
+      [
+       "Old results.",
+       "Most published results date from 2018 or earlier. No 2025 volume or quality data was found."
+      ],
+      [
+       "Farmers' concerns.",
+       "Farmers reported poorer irrigation water, although their income did not fall."
+      ]
+     ],
      "start":"2008-01",
+     "steps":[
+      [
+       "2008",
+       "Plant starts running",
+       1
+      ],
+      [
+       "2015",
+       "Capacity reaches 365,000 m³ a day",
+       1
+      ],
+      [
+       "July 2026",
+       "US$28M expansion signed",
+       1
+      ],
+      [
+       "2028",
+       "Expansion due to finish",
+       0
+      ],
+      [
+       "2037",
+       "Plant returns to the state",
+       0
+      ]
+     ],
      "usd":28,
      "visual":{
       "items":[
@@ -293,38 +431,45 @@
       "title":"Treatment capacity, thousand m³ a day",
       "type":"bars",
       "unit":""
-     },
-     "watch":[
-      "The expansion adds only about 12% while flows keep rising",
-      "Yearly volume and quality data for 2025 were not found"
-     ]
+     }
     },
     "electricity-efficiency":{
      "by":"World Bank, with the power company NEPCO",
-     "end":"2028-02",
-     "good":[
-      "Money is released only after independent checks",
-      "Power cuts are within the agreed limit"
-     ],
-     "icon":"zap",
-     "join":[
-      "Fund energy works in the public buildings already audited",
-      "Or co-lend for grid batteries with the EBRD"
-     ],
-     "kpis":[
+     "done":[
       [
-       "US$500M",
-       "in two World Bank loans"
+       "Savings beat the target.",
+       "They reached almost twice the end target, well before closing."
+      ],
+      [
+       "More wind and solar.",
+       "NEPCO received 2,334 GWh in the first half of 2026, up from 2,072 GWh a year earlier."
+      ],
+      [
+       "Paid on proof.",
+       "Independent checks confirm each result before the World Bank pays."
+      ]
+     ],
+     "end":"2028-02",
+     "facts":[
+      [
+       "JOD 188.4M",
+       "(about US$266M) of savings and extra revenue at the power company NEPCO by June 2026. The end target was JOD 95M"
       ],
       [
        "27%",
-       "of electricity from renewables, September 2026"
+       "of electricity came from renewables in September 2026. The agreed minimum is 26%"
+      ],
+      [
+       "0.41",
+       "power cuts per customer in 2025, within the limit of 0.5"
       ],
       [
        "95%",
        "of electricity users have smart meters"
       ]
      ],
+     "icon":"zap",
+     "join":"The loans go to the treasury, so a new funder would work alongside. The clearest gap is energy works in public buildings already audited: five audits accepted, 20 planned by end-2027. Grid batteries are another, with the EBRD.",
      "msg":"Savings at the power company have more than quadrupled since 2023.",
      "paid":72,
      "ring":[
@@ -332,7 +477,43 @@
       "72%",
       "of the loans paid out so far"
      ],
+     "risks":[
+      [
+       "NEPCO still loses money.",
+       "It lost JOD 351M (about US$495M) in 2025, and its accounts carry a warning on its ability to continue."
+      ],
+      [
+       "Two results are off track.",
+       "Public bodies paying bills on time, and turning government advances into NEPCO shares."
+      ],
+      [
+       "Unclear power cut data.",
+       "The November 2026 report gives two figures, 0.23 and 0.41, without explaining the gap."
+      ]
+     ],
      "start":"2023-03",
+     "steps":[
+      [
+       "March 2023",
+       "First US$250M loan starts",
+       1
+      ],
+      [
+       "April 2025",
+       "Second US$250M loan added",
+       1
+      ],
+      [
+       "June 2026",
+       "Savings reach JOD 188.4M",
+       1
+      ],
+      [
+       "Feb 2028",
+       "Programme closes",
+       0
+      ]
+     ],
      "usd":500,
      "visual":{
       "items":[
@@ -360,38 +541,45 @@
       "title":"NEPCO savings and extra revenue, as reported",
       "type":"cols",
       "unit":"JOD M"
-     },
-     "watch":[
-      "NEPCO still lost JOD 351M in 2025",
-      "Prompt payment of bills by public bodies is off track"
-     ]
+     }
     },
     "health-sector-reform":{
      "by":"World Bank, with a parallel Abu Dhabi Fund grant",
-     "end":"2031-06",
-     "good":[
-      "29,000 X-ray and scan reports issued remotely",
-      "National breast cancer screening launched"
-     ],
-     "icon":"heartPulse",
-     "join":[
-      "Parallel grants for screening equipment, training or digital links",
-      "Agree them with the Ministry and the Abu Dhabi Fund"
-     ],
-     "kpis":[
+     "done":[
       [
-       "US$400M",
-       "World Bank package"
+       "Preparation is moving.",
+       "A national breast cancer screening initiative has been launched."
       ],
       [
-       "AED 370M",
-       "parallel Abu Dhabi grant"
+       "Remote care already works.",
+       "The centre has monitored over 19,000 dialysis sessions and more than 900 intensive care patients."
+      ],
+      [
+       "No programme results yet.",
+       "The first World Bank rating, in September 2026, covers preparation only."
+      ]
+     ],
+     "end":"2031-06",
+     "facts":[
+      [
+       "2.2%",
+       "of eligible women were screened for breast cancer in 2024. The target is 7%"
+      ],
+      [
+       "JOD 113M",
+       "(about US$159M) of new unpaid health bills in 2024. The target is zero by June 2031"
       ],
       [
        "12 hospitals",
-       "linked to the Digital Health Centre"
+       "were linked to the Abu Dhabi-funded Digital Health Centre by February 2026"
+      ],
+      [
+       "29,000",
+       "X-ray and scan reports had been issued remotely by that centre by February 2026"
       ]
      ],
+     "icon":"heartPulse",
+     "join":"Avoid a separate project. Offer parallel grants for screening equipment, health worker training or digital links between hospitals, agreed with the Ministry of Health and the Abu Dhabi Fund. Wait for verified results before a larger commitment.",
      "msg":"The programme has just started, so results cannot be judged yet.",
      "paid":25,
      "ring":[
@@ -399,65 +587,104 @@
       "25%",
       "paid out, before results were recorded"
      ],
+     "risks":[
+      [
+       "Systems are not ready.",
+       "Hospital billing and referral systems were not yet in use."
+      ],
+      [
+       "Paid before results.",
+       "25% of the money was paid out before any result was recorded."
+      ],
+      [
+       "No independent check.",
+       "Figures for the Digital Health Centre come from the ministries that run it."
+      ]
+     ],
      "start":"2026-07",
+     "steps":[
+      [
+       "July 2025",
+       "Digital Health Centre opens",
+       1
+      ],
+      [
+       "July 2026",
+       "Reform programme starts",
+       1
+      ],
+      [
+       "Sept 2026",
+       "First report: no results recorded yet",
+       1
+      ],
+      [
+       "June 2031",
+       "Programme closes",
+       0
+      ]
+     ],
      "usd":400,
      "visual":{
       "items":[
        [
-        "July 2025",
-        "Digital Health Centre opens",
+        "World Bank loan",
+        349,
+        0
+       ],
+       [
+        "Abu Dhabi grant (AED 370M)",
+        101,
         1
        ],
        [
-        "July 2026",
-        "Reform programme takes effect",
-        1
-       ],
-       [
-        "September 2026",
-        "First report: still at starting values",
-        1
-       ],
-       [
-        "June 2031",
-        "Target: no new health arrears",
+        "Global Concessional Financing Facility",
+        51,
         0
        ]
       ],
-      "title":"Where it stands",
-      "type":"steps"
-     },
-     "watch":[
-      "Hospital billing and referral systems were not yet in use",
-      "Digital centre figures have no independent check"
-     ]
+      "title":"Where the money comes from",
+      "type":"bars",
+      "unit":"US$M"
+     }
     },
     "masar-education":{
      "by":"World Bank, with grants from three trust funds",
-     "end":"2029-06",
-     "good":[
-      "1,306 teachers completed a diploma, against a target of 400",
-      "Over 12,700 vocational graduates so far (preliminary)"
-     ],
-     "icon":"graduation",
-     "join":[
-      "Finance early reading, where results lag most",
-      "Or school meals once the grant ends"
-     ],
-     "kpis":[
+     "done":[
       [
-       "US$405M",
-       "in loans and grants"
+       "Better kindergartens.",
+       "Children in classrooms that meet the standard rose from 52,581 to over 80,000 in eight months."
       ],
       [
-       "80,000+",
-       "children in quality kindergartens"
+       "Vocational graduates are coming through.",
+       "Over 12,700 students have graduated, towards a target of 50,000 (preliminary)."
+      ],
+      [
+       "Reforms adopted.",
+       "Hiring rules and the literacy plan are in place. The law for a single ministry is in Parliament."
+      ]
+     ],
+     "end":"2029-06",
+     "facts":[
+      [
+       "80,000+ children",
+       "were in kindergartens meeting quality standards in August 2026. The target is 90,000"
       ],
       [
        "54%",
-       "of 10-year-olds cannot read a text for their age"
+       "of 10-year-olds cannot read a text for their age (August 2025)"
+      ],
+      [
+       "1,306 teachers",
+       "had completed a diploma by August 2026, against a target of 400"
+      ],
+      [
+       "66,742 pupils",
+       "received school meals, including 26,533 refugees (December 2025)"
       ]
      ],
+     "icon":"graduation",
+     "join":"Finance early reading, where results lag most, or add to the US$23.5M of grants planned in the World Bank's next phase on digital learning. School meals are another option: the current grant closes on 31 December 2026.",
      "msg":"Kindergartens are improving, but early reading support has not reached pupils yet.",
      "paid":45,
      "ring":[
@@ -465,7 +692,43 @@
       "45%",
       "of the money paid out so far"
      ],
+     "risks":[
+      [
+       "Early reading has not started.",
+       "No pupils were counted in the targeted reading programmes by August 2026. The target is 150,000."
+      ],
+      [
+       "Few new places.",
+       "Only 259 extra kindergarten places, against a target of 25,000."
+      ],
+      [
+       "Refugees are left behind.",
+       "529 refugees entered vocational education, against a target of 5,000."
+      ]
+     ],
      "start":"2024-09",
+     "steps":[
+      [
+       "Sept 2024",
+       "Programme starts",
+       1
+      ],
+      [
+       "Aug 2026",
+       "80,000 children in quality kindergartens",
+       1
+      ],
+      [
+       "Dec 2026",
+       "School meals grant closes",
+       0
+      ],
+      [
+       "June 2029",
+       "Programme closes",
+       0
+      ]
+     ],
      "usd":405,
      "visual":{
       "items":[
@@ -504,38 +767,45 @@
       "title":"Reached by August 2026, against the final target",
       "type":"bars",
       "unit":"%"
-     },
-     "watch":[
-      "Several figures still await verification",
-      "The school meals grant ends on 31 December 2026"
-     ]
+     }
     },
     "naf-cash-transfers":{
      "by":"World Bank, Government of Jordan and the UK",
+     "done":[
+      [
+       "Reach beat the target.",
+       "Emergency cash supported 455,863 households, against a target of 400,000."
+      ],
+      [
+       "The core caseload is held.",
+       "210,837 households in June 2026, above the agreed minimum of 200,000."
+      ],
+      [
+       "More than cash.",
+       "59,007 people also received another service, mainly health insurance or scholarships."
+      ]
+     ],
      "end":"2029-03",
-     "good":[
-      "World Bank rates the emergency project highly satisfactory",
-      "Core programme is above its agreed floor of 200,000 households"
-     ],
-     "icon":"coins",
-     "join":[
-      "Grants for the social registry and disability support",
-      "Use the World Bank-run trust fund"
-     ],
-     "kpis":[
+     "facts":[
       [
        "1.2M people",
-       "receiving cash, end-2025"
+       "in about 250,000 households received cash at end-2025"
       ],
       [
        "65%",
-       "of the poor covered"
+       "of poor people in Jordan were covered at end-2025, says the IMF"
+      ],
+      [
+       "100%",
+       "of households were paid digitally in December 2025"
       ],
       [
        "97%",
-       "of complaints handled on time"
+       "of complaints were handled on time by December 2025"
       ]
      ],
+     "icon":"coins",
+     "join":"The clearest entry is grants for systems: the social registry and disability support. Use the World Bank-run trust fund that the UK, Netherlands, Canada, Germany and Norway already use. Tie payment to verified numbers of people reached.",
      "msg":"Cash reaches about 250,000 poor households, all paid digitally.",
      "paid":80,
      "ring":[
@@ -543,7 +813,48 @@
       "80%",
       "of US$1.39bn in loans paid out so far"
      ],
+     "risks":[
+      [
+       "The social registry is late.",
+       "It was due in December 2025 and is now expected a year later."
+      ],
+      [
+       "Not ready for the next shock.",
+       "Early warning and emergency cash procedures were unfinished in June 2026."
+      ],
+      [
+       "The disability grant has not started paying.",
+       "No recipients were recorded by June 2026, against a target of 20,000."
+      ]
+     ],
      "start":"2020-06",
+     "steps":[
+      [
+       "2020",
+       "Emergency cash project starts",
+       1
+      ],
+      [
+       "Dec 2025",
+       "455,863 households supported",
+       1
+      ],
+      [
+       "April 2026",
+       "New disability grant approved",
+       1
+      ],
+      [
+       "Dec 2026",
+       "Emergency project closes",
+       0
+      ],
+      [
+       "March 2029",
+       "Successor programme closes",
+       0
+      ]
+     ],
      "usd":1390,
      "visual":{
       "items":[
@@ -570,38 +881,45 @@
       "title":"Reached so far, against the target",
       "type":"bars",
       "unit":"%"
-     },
-     "watch":[
-      "The single social registry is a year late",
-      "Emergency cash procedures were unfinished in June 2026"
-     ]
+     }
     },
     "refugee-cash-food":{
      "by":"WFP and UNHCR, with many donors",
-     "end":"2027-12",
-     "good":[
-      "89% of recipients were satisfied in follow-up checks",
-      "UNHCR cash reached about 13,000 families in towns, July to September 2026"
-     ],
-     "icon":"users",
-     "join":[
-      "The quickest route to direct relief",
-      "Grant to WFP or UNHCR, for Jordan only"
-     ],
-     "kpis":[
+     "done":[
       [
-       "135,000",
-       "refugees in towns lost food aid, April 2026"
+       "Money reaches people.",
+       "89% of recipients were satisfied in UNHCR's follow-up checks."
       ],
       [
-       "81,000",
-       "refugees in camps still got it, July 2026"
+       "Cash still flows in towns.",
+       "UNHCR paid about 13,000 families between July and September 2026."
+      ],
+      [
+       "Returns are supported.",
+       "Return cash has helped more than 17,000 people from the camps."
+      ]
+     ],
+     "end":"2027-12",
+     "facts":[
+      [
+       "135,000 refugees",
+       "living in towns lost WFP food aid in April 2026"
+      ],
+      [
+       "81,000 refugees",
+       "in camps still received food aid in July 2026, at JOD 15 (US$21) a person a month"
+      ],
+      [
+       "70%",
+       "of refugee households could not cover half of their basic needs in 2026"
       ],
       [
        "330,877",
-       "refugees registered, November 2026"
+       "refugees were registered with UNHCR on 30 November 2026"
       ]
      ],
+     "icon":"users",
+     "join":"This is the quickest route to direct relief: a grant to WFP or UNHCR, for Jordan only. WFP needs US$28.6M for six months. Restoring food aid for the poorest families in towns is the clearest gap. Pair it with help to get work permits.",
      "msg":"Needs are rising while the money shrinks.",
      "paid":29,
      "paidNote":"funded",
@@ -610,7 +928,43 @@
       "29%",
       "of UNHCR's US$280M appeal funded"
      ],
+     "risks":[
+      [
+       "Funding is shrinking.",
+       "UNHCR was short of nearly US$200M on 30 September 2026."
+      ],
+      [
+       "Families are poorer.",
+       "Average income fell to JOD 218 a month, while spending averaged JOD 316."
+      ],
+      [
+       "Numbers are changing.",
+       "About 230,500 refugees returned to Syria between December 2024 and September 2026."
+      ]
+     ],
      "start":"2023-01",
+     "steps":[
+      [
+       "April 2026",
+       "Food aid outside the camps stops",
+       1
+      ],
+      [
+       "Sept 2026",
+       "Return cash opens to refugees outside camps",
+       1
+      ],
+      [
+       "Jan 2027",
+       "WFP needs US$28.6M to last until here",
+       0
+      ],
+      [
+       "2027",
+       "Current WFP plan ends",
+       0
+      ]
+     ],
      "usd":280,
      "usdNote":"a year",
      "visual":{
@@ -644,110 +998,189 @@
       "title":"Average refugee household income a month, in Jordanian dinars",
       "type":"cols",
       "unit":"JOD"
-     },
-     "watch":[
-      "70% of households cannot cover half of their basic needs",
-      "About 230,500 people have returned to Syria, so review yearly"
-     ]
+     }
     },
     "uae-jordan-railway":{
      "by":"L'IMAD (Abu Dhabi) with four Jordanian bodies",
+     "done":[
+      [
+       "Ground is broken.",
+       "The ceremony took place in Aqaba on 5 October 2026 before the King of Jordan and the Crown Prince of Abu Dhabi."
+      ],
+      [
+       "First contract awarded.",
+       "About US$10M for access roads to the railway, tunnel and bridge sites."
+      ],
+      [
+       "Customers are owners.",
+       "The phosphate and potash companies hold shares, so traffic is more certain."
+      ]
+     ],
      "end":"2032-03",
-     "good":[
-      "Its main customers, the phosphate and potash firms, are also owners",
-      "5,000 jobs expected in the south"
-     ],
-     "icon":"train",
-     "join":[
-      "Leave the line itself to investors",
-      "Fund job training in Ma'an, Aqaba and Karak, and small suppliers"
-     ],
-     "kpis":[
+     "facts":[
       [
        "US$2.5bn",
-       "stated investment"
+       "is the stated investment, shared equally by Abu Dhabi and Jordan"
       ],
       [
        "403 km",
-       "of track to Aqaba"
+       "of track from the mines to the port of Aqaba, including a 43 km link to Ma'an"
       ],
       [
-       "16M tonnes",
-       "of phosphate and potash a year at full capacity"
+       "5,000 jobs",
+       "are expected by the company in southern Jordan"
+      ],
+      [
+       "US$40M",
+       "a year is the expected saving on transport costs"
       ]
      ],
+     "icon":"train",
+     "join":"This is a commercial investment led by Abu Dhabi, so grants should not go into the line itself. Support what surrounds it: job training in Ma'an, Aqaba and Karak, finance for small suppliers, and public works for the Ma'an dry port.",
      "msg":"Ground is broken. Financing is expected to close in early 2027.",
      "ring":[
       50,
       "50%",
       "of the railway company is owned by Abu Dhabi"
      ],
+     "risks":[
+      [
+       "Financing is not complete.",
+       "The launch announcements name no lenders or main contractor."
+      ],
+      [
+       "Cost and length have grown.",
+       "From US$2.3bn and 360 km in April 2026 to US$2.5bn and 403 km in October."
+      ],
+      [
+       "Low direct return.",
+       "The saving equals about 1.6% of the cost a year, by our calculation. Cargo fees were not found."
+      ]
+     ],
      "start":"2026-10",
+     "steps":[
+      [
+       "April 2026",
+       "Company set up",
+       1
+      ],
+      [
+       "Oct 2026",
+       "Ground broken, first contract awarded",
+       1
+      ],
+      [
+       "Early 2027",
+       "Financing due to close, main works start",
+       0
+      ],
+      [
+       "About 2032",
+       "Main works finish (our estimate)",
+       0
+      ]
+     ],
      "usd":2500,
      "visual":{
       "items":[
        [
-        "April 2026",
-        "Company set up",
-        1
+        "Phosphate",
+        13,
+        0,
+        "13M tonnes"
        ],
        [
-        "October 2026",
-        "Ground-breaking and first contract",
-        1
-       ],
-       [
-        "Early 2027",
-        "Financing closes, main works start",
-        0
-       ],
-       [
-        "About 2032",
-        "Main works finish (digest estimate)",
-        0
+        "Potash",
+        3,
+        0,
+        "about 3M tonnes"
        ]
       ],
-      "title":"Where it stands",
-      "type":"steps"
-     },
-     "watch":[
-      "No lenders or main contractor named yet",
-      "Cost and track length have grown since April 2026"
-     ]
+      "title":"Planned cargo at full capacity, million tonnes a year",
+      "type":"bars",
+      "unit":""
+     }
     },
     "water-carrier":{
      "by":"Meridiam and SUEZ, with US, European and World Bank Group lenders",
+     "done":[
+      [
+       "Money secured.",
+       "More than US$6bn from over 20 lenders, banks and funds, says the IFC (November 2026)."
+      ],
+      [
+       "Land acquired.",
+       "The ministry says it holds the whole route of about 410 km."
+      ],
+      [
+       "No water yet.",
+       "Main works start in 2027, so delivery cannot be judged."
+      ]
+     ],
      "end":"2030-12",
-     "good":[
-      "More than 20 lenders, banks and funds are in",
-      "Land acquired for the whole 410 km route"
-     ],
-     "icon":"droplet",
-     "join":[
-      "The main contract is financed",
-      "Fund the pipes and reservoirs that will receive the water, about JOD 860M"
-     ],
-     "kpis":[
+     "facts":[
       [
        "US$6.6bn",
-       "total cost, November 2026"
+       "is the total cost given by the government in November 2026"
       ],
       [
        "300M m³",
-       "of drinking water a year when complete"
+       "of drinking water a year is the planned output when complete"
       ],
       [
-       "60 to 110 m³",
-       "water per person a year, before and after"
+       "61 to 110 m³",
+       "is the expected rise in water per person a year. The scarcity line is 500 m³"
+      ],
+      [
+       "JOD 2.20",
+       "(about US$3.10) is what the state will pay per m³. It sells water at about JOD 1.00 to 1.08"
       ]
      ],
+     "icon":"droplet",
+     "join":"The main contract is financed. The better entry is the local pipes and reservoirs that must receive the water, put at about JOD 860M (US$1.2bn). A grant or low-cost loan could finance one governorate's share.",
      "msg":"Jordan's largest project is financed. First water is due at the end of 2030.",
      "ring":[
       40,
       "40%",
       "of Jordan's drinking water needs, when complete"
      ],
+     "risks":[
+      [
+       "Cost is rising.",
+       "From about US$5.8bn in April 2026 to US$6.6bn in November, with no public explanation found."
+      ],
+      [
+       "Pressure on public finances.",
+       "The state buys the water at about twice the price it sells it for."
+      ],
+      [
+       "Environment.",
+       "Lenders class it as high risk: corals, brine, land and a route near Wadi Rum."
+      ]
+     ],
      "start":"2026-11",
+     "steps":[
+      [
+       "18 Nov 2026",
+       "Foundation stone laid",
+       1
+      ],
+      [
+       "3 Dec 2026",
+       "Minister reports financing closed",
+       1
+      ],
+      [
+       "Early 2027",
+       "Excavation due to start",
+       0
+      ],
+      [
+       "End-2030",
+       "First water due",
+       0
+      ]
+     ],
      "usd":6600,
      "visual":{
       "items":[
@@ -785,38 +1218,45 @@
       "title":"Largest announced contributions",
       "type":"bars",
       "unit":"US$M"
-     },
-     "watch":[
-      "Water will cost JOD 2.20 per m³, about twice the current selling price",
-      "High environmental risk: corals, brine and land"
-     ]
+     }
     },
     "water-efficiency":{
      "by":"World Bank, Global Concessional Financing Facility and AFD",
-     "end":"2028-12",
-     "good":[
-      "Designs for US$93M of works are under way",
-      "The need is clear: water saved now is usable before the Carrier opens"
-     ],
-     "icon":"wrench",
-     "join":[
-      "Pay for an embedded engineering and buying team",
-      "Or pay per verified cubic metre saved"
-     ],
-     "kpis":[
+     "done":[
       [
-       "US$300M",
-       "total financing"
+       "Designs are moving.",
+       "Designs for US$93M of works were under way by March 2026."
       ],
       [
-       "42%",
-       "of water lost or unbilled nationally, end-2025"
+       "National losses fell.",
+       "Down 6.7 percentage points in three years, but the IMF does not credit this project."
       ],
       [
-       "0 of 1.6M",
-       "people with better service, April 2026"
+       "First women trained.",
+       "20 women recorded under the plumber certification activity, against a target of 550."
       ]
      ],
+     "end":"2028-12",
+     "facts":[
+      [
+       "42%",
+       "of supplied water was lost or not billed across Jordan at end-2025"
+      ],
+      [
+       "0 of 1,500 km",
+       "of planned pipes had been replaced by April 2026"
+      ],
+      [
+       "0 of 1.6M people",
+       "had better water service from the project by April 2026"
+      ],
+      [
+       "US$13M",
+       "of contracts had been signed by March 2026, mostly for design and supervision"
+      ]
+     ],
+     "icon":"wrench",
+     "join":"More money would not speed it up: the limit is design and buying capacity. Pay for an engineering and buying team inside the water companies, or pay per verified cubic metre saved. Wait for the first works contracts before a larger commitment.",
      "msg":"Three years in, no pipes have been replaced.",
      "paid":3.8,
      "ring":[
@@ -824,7 +1264,43 @@
       "3.8%",
       "of World Bank-managed money paid out so far"
      ],
+     "risks":[
+      [
+       "Very slow delivery.",
+       "Almost nothing had been built three years after approval."
+      ],
+      [
+       "Lower ambition.",
+       "The water-saving target was cut from 10M to 7M m³ a year in March 2026."
+      ],
+      [
+       "Weak water companies.",
+       "They missed their targets on unpaid bills at end-2025 and in March 2026."
+      ]
+     ],
      "start":"2023-06",
+     "steps":[
+      [
+       "June 2023",
+       "Project starts",
+       1
+      ],
+      [
+       "July 2025",
+       "World Bank lowers progress rating",
+       1
+      ],
+      [
+       "March 2026",
+       "US$13M of contracts signed",
+       1
+      ],
+      [
+       "Dec 2028",
+       "Project closes",
+       0
+      ]
+     ],
      "usd":300,
      "visual":{
       "items":[
@@ -851,38 +1327,45 @@
       "title":"Reached so far, against the final target",
       "type":"bars",
       "unit":"%"
-     },
-     "watch":[
-      "Design and buying capacity is the limit, not money",
-      "Water-saving target cut from 10M to 7M m³ a year"
-     ]
+     }
     },
     "youth-technology-jobs":{
      "by":"World Bank and the Global Concessional Financing Facility",
-     "end":"2028-08",
-     "good":[
-      "World Bank raised its ratings of the programme in November 2026",
-      "10,157 Jordanian women trained, double the target"
-     ],
-     "icon":"laptop",
-     "join":[
-      "A follow-on is being designed, so shape it now",
-      "Tie payment to verified jobs, or fund a refugee window"
-     ],
-     "kpis":[
+     "done":[
       [
-       "US$200M",
-       "total financing"
+       "Women did well.",
+       "10,157 Jordanian women were trained, more than double the target of 4,800."
       ],
       [
-       "7,345",
-       "people with new income, target 10,000"
+       "Income is picking up.",
+       "People with new income rose from 4,938 in February to 7,345 in September 2026."
       ],
       [
-       "760,554",
-       "pupils taught digital skills"
+       "Services went online.",
+       "178 government services are digital, with about 52.9 million transactions."
       ]
      ],
+     "end":"2028-08",
+     "facts":[
+      [
+       "17,602 people",
+       "had been trained by September 2026, above the target of 15,000"
+      ],
+      [
+       "7,345 people",
+       "had new income by September 2026, against a target of 10,000"
+      ],
+      [
+       "163 Syrians",
+       "had new income, against a target of 1,500"
+      ],
+      [
+       "760,554 pupils",
+       "had received the new digital skills lessons at school"
+      ]
+     ],
+     "icon":"laptop",
+     "join":"A follow-on project is being designed, so this is a good time to shape it. Co-finance wage support or training tied to verified jobs, support the hubs outside Amman, or fund a window for refugees. Agree how jobs are checked first.",
      "msg":"Training passed its target, but jobs for Syrians are far behind.",
      "paid":54,
      "ring":[
@@ -890,7 +1373,43 @@
       "54%",
       "paid out after six and a half years"
      ],
+     "risks":[
+      [
+       "Not all are jobs.",
+       "New income includes short freelance tasks and part-time work."
+      ],
+      [
+       "Syrians are far behind.",
+       "Work permit rules, employers' reluctance and social security checks hold them back."
+      ],
+      [
+       "Slow spending.",
+       "Almost half of the US$200M was still unspent in November 2026. Start-up grants were dropped."
+      ]
+     ],
      "start":"2020-04",
+     "steps":[
+      [
+       "April 2020",
+       "Project starts",
+       1
+      ],
+      [
+       "June 2026",
+       "Aqaba and Irbid hubs open",
+       1
+      ],
+      [
+       "Nov 2026",
+       "World Bank raises its ratings",
+       1
+      ],
+      [
+       "Aug 2028",
+       "Project closes, over three years later than planned",
+       0
+      ]
+     ],
      "usd":200,
      "visual":{
       "items":[
@@ -929,11 +1448,7 @@
       "title":"Reached by September 2026, against the final target",
       "type":"bars",
       "unit":"%"
-     },
-     "watch":[
-      "New income includes short freelance tasks",
-      "Work permit rules hold back Syrians"
-     ]
+     }
     }
    },
    "reads":[
@@ -1599,7 +2114,7 @@
      ],
      [
       "Water price",
-      "JOD 2.20 per m³, weighted, 26 years"
+      "JOD 2.20 per m³, average over 26 years"
      ],
      [
       "Disbursed",
@@ -1665,7 +2180,7 @@
     "glance":[
      [
       "Financing",
-      "World Bank US$200M; GCFF and AFD US$50M each"
+      "World Bank US$200M; AFD and Global Concessional Financing Facility US$50M each"
      ],
      [
       "Implementer",
@@ -1677,7 +2192,7 @@
      ],
      [
       "Disbursed",
-      "US$11.3M in all, March 2026"
+      "US$11.3M of US$300M, March 2026"
      ],
      [
       "Progress rating",
@@ -2031,7 +2546,7 @@
      ],
      [
       "Disbursed",
-      "US$960M of US$990M; US$151M of US$400M"
+      "Emergency project US$960M of US$990M; successor US$151M of US$400M"
      ],
      [
       "World Bank rating",

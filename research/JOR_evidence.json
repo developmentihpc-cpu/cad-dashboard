@@ -1318,5 +1318,35 @@
   "item":"refugee-cash-food",
   "note":"UNHCR socio-economic survey, May 2026",
   "url":"https://www.unhcr.org/sites/default/files/2026-06/2026-vaf-socio-economic-survey-on-refugees-in-Jordan.pdf"
+ },
+ {
+  "claim":"Location: geographic coverage is all the country",
+  "item":"44000-P180508",
+  "note":"Program Appraisal Document, Table 1",
+  "url":"https://documents1.worldbank.org/curated/en/099030724090013143/pdf/BOSIB16cf79c7b0e11866f16620aa3ba670.pdf"
+ },
+ {
+  "claim":"Location: national digital government services and systems; no governorates named, so shown as nationwide",
+  "item":"44000-P180291",
+  "note":"Program Information Document, programme scope",
+  "url":"https://documents1.worldbank.org/curated/en/099021924052036546/pdf/P1802911e26f690b1b06c180ca49f25c8b.pdf"
+ },
+ {
+  "claim":"Location: national investment and accountability reforms; no governorates named, so shown as nationwide",
+  "item":"44000-P175662",
+  "note":"World Bank project page",
+  "url":"https://projects.worldbank.org/en/projects-operations/project-detail/P175662"
+ },
+ {
+  "claim":"Location: policy financing to the national government, so shown as nationwide",
+  "item":"44000-P509855",
+  "note":"World Bank press release, 30 June 2026",
+  "url":"https://www.worldbank.org/en/news/press-release/2026/06/30/world-bank-approves-us-700-million-in-financing-to-boost-private-investment-and-jobs-in-jordan"
+ },
+ {
+  "claim":"Location: policy loan supporting national reforms (title: Supporting the Jordanian Reform Process, DPL), so shown as nationwide",
+  "item":"DE-1-202467603",
+  "note":"IATI record",
+  "url":"https://d-portal.org/ctrack.html#view=act&aid=DE-1-202467603"
  }
 ]

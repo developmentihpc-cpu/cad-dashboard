@@ -850,16 +850,16 @@ function buildCountryDeck(opts){
     bars(T('Commitments by sector', 'الالتزامات حسب القطاع'), RG.sectors, 2.24);
     bars(T('Commitments by funder', 'الالتزامات حسب الممول'), RG.funders, 4.56);
     // right: the 15 largest
-    const TX = 5.25, TW = 7.58, cw = [0.28, 2.86, 1.34, 1.42, 0.5, 0.46, 0.72], rh = 0.268;
+    const TX = 5.25, TW = 7.58, cw = [0.26, 2.24, 1.08, 1.22, 1.15, 0.47, 0.46, 0.7], rh = 0.268;
     eyebrow(sl, T('The 15 largest active programmes', 'أكبر 15 برنامجاً قائماً'), TX - 0.1, 2.24, TW, C.SKY_DK);
     const cell = (t, o) => ({ text:String(t), options: Object.assign({ color:C.INK, valign:'middle', margin:[0, 0.05, 0, 0.05] }, o || {}) }), B0 = { type:'none' }, BL = { type:'solid', pt:0.5, color:C.LINE };
-    const hd = ['#', T('Programme', 'البرنامج'), T('Funder', 'الممول'), T('Sector', 'القطاع'), T('US$M', 'مليون $'), T('Paid', 'المصروف'), T('Ends', 'ينتهي')].map((t, i) => cell(t, { bold:true, color:C.WHITE, fill:{ color:C.SKY_DK }, align: i > 3 ? 'right' : 'left', border:[B0, B0, B0, B0] }));
-    const rows = top.map((r, i) => { const q = PK.programmes.titles[r.id], o = { fill:{ color: i % 2 ? C.CARD : C.WHITE }, border:[B0, B0, BL, B0] }, sp = r.raw.spent ? Math.min(100, Math.round(100 * r.raw.spent / r.raw.usd)) + '%' : '–';
-      return [cell(i + 1, { ...o, color:C.MUTE }), cell(q ? tx(q) : r.title, { ...o, bold:true }), cell(nm(r.funder), o), cell(nm(r.sector), o), cell(M(r.raw.usd), { ...o, bold:true, align:'right' }), cell(sp, { ...o, align:'right' }), cell(my(r.raw.end), { ...o, align:'right' })]; });
+    const hd = ['#', T('Programme', 'البرنامج'), T('Funder', 'الممول'), T('Sector', 'القطاع'), T('Location', 'الموقع'), T('US$M', 'مليون $'), T('Paid', 'المصروف'), T('Ends', 'ينتهي')].map((t, i) => cell(t, { bold:true, color:C.WHITE, fill:{ color:C.SKY_DK }, align: i > 4 ? 'right' : 'left', border:[B0, B0, B0, B0] }));
+    const rows = top.map((r, i) => { const q = PK.programmes.titles[r.id], wh = (PK.programmes.where || {})[r.id], o = { fill:{ color: i % 2 ? C.CARD : C.WHITE }, border:[B0, B0, BL, B0] }, sp = r.raw.spent ? Math.min(100, Math.round(100 * r.raw.spent / r.raw.usd)) + '%' : '–';
+      return [cell(i + 1, { ...o, color:C.MUTE }), cell(q ? tx(q) : r.title, { ...o, bold:true }), cell(nm(r.funder), o), cell(nm(r.sector), o), cell(wh ? tx(wh) : '–', o), cell(M(r.raw.usd), { ...o, bold:true, align:'right' }), cell(sp, { ...o, align:'right' }), cell(my(r.raw.end), { ...o, align:'right' })]; });
     sl.table([hd, ...rows], { x:TX, y:2.5, w:TW, colW:cw, rowH:rh, fontFace:BODY, fontSize:7, border:{ type:'none' } });
-    sl.text(T('Paid = share of the commitment paid out so far; – = none published. Figures are as funders publish them: joint programmes can be counted twice, and many Gulf and private investments are missing.',
-              'المصروف = نسبة ما صُرف من الالتزام حتى الآن؛ – = لم يُنشر. الأرقام كما ينشرها الممولون: قد تُحتسب البرامج المشتركة مرتين، ولا تشمل كثيراً من الاستثمارات الخليجية والخاصة.'),
-      { x:0.4, y:6.83, w:12.43, h:0.24, fontFace:BODY, fontSize:7.4, color:C.MUTE, valign:'middle', fit:'shrink' });
+    sl.text(T('Paid = share of commitment paid out so far; – = none published. Figures as published by funders: joint programmes can be counted twice, and many Gulf and private investments are missing.',
+              'المصروف = نسبة ما صُرف من الالتزام حتى الآن؛ – = لم يُنشر. الأرقام كما ينشرها الممولون: قد تُحتسب البرامج المشتركة مرتين، ولا تشمل كثيراً من الاستثمارات الخليجية والخاصة.') + (PK.programmes.whereNote ? ' ' + tx(PK.programmes.whereNote) : ''),
+      { x:0.4, y:6.83, w:12.43, h:0.24, fontFace:BODY, fontSize:7, color:C.MUTE, valign:'middle', fit:'shrink' });
     foot(sl, T('IATI (d-portal) and World Bank Projects, collected ', 'مبادرة IATI (بوابة d-portal) ومشاريع البنك الدولي، جُمعت في ') + `${+ad} ${MON[+am - 1]} ${ay}`);
   });
   // ══ REFUGEE SITUATION (country pack `refugees`) — key figures, where refugees live (map), the situation and what it means for support ══

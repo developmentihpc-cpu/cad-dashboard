@@ -71,7 +71,7 @@ function prRegister(reg, names) {
     tiles: [String(reg.count), prUsd(reg.total), sectors[0][0], funders[0][0]].map((v, i) => [v, PR_T.cTiles[i]]),
     chart: { title: PR_T.cSector, bars: sectors.slice(0, 9).map(s => [s[0], Math.round(s[2] / 1e6), 0]), unit:'' },
     rows: reg.rows.map(r => ({ id: r.id, title: (names || {})[r.id] || title(r.title), funder: prFunder(r.funder), sector: PR_DAC[r.dac] || '', usd: Math.round(r.usd / 1e6).toLocaleString('en-US'),
-      spent: !r.spent ? '–' : 100 * r.spent / r.usd < 1 ? '<1%' : Math.min(100, Math.round(100 * r.spent / r.usd)) + '%', end: prMonth(r.end), link: r.link })) };
+      spent: !r.spent ? '–' : 100 * r.spent / r.usd < 1 ? '<1%' : Math.min(100, Math.round(100 * r.spent / r.usd)) + '%', end: prMonth(r.end), link: r.link, raw: r })) };
 }
 const prCut = (t, n) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
 // source links by publisher; several pages of one publisher are numbered

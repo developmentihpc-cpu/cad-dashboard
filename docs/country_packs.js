@@ -170,6 +170,26 @@ const COUNTRY_PACKS = {
       sources: ['Ministry of Planning (EMV executive programme 2026–2029) · Petra · AD Ports Group · EU · EBRD · IMF',
                 'وزارة التخطيط (البرنامج التنفيذي 2026–2029) · بترا · موانئ أبوظبي · الاتحاد الأوروبي · البنك الأوروبي لإعادة الإعمار والتنمية · صندوق النقد الدولي'],
     },
+    // ── active programmes (one slide after the UAE projects): figures come from data/programmes/{ISO3}.json; short names for the 15 largest ──
+    programmes: {
+      titles: {
+        '44000-P173974': ['Emergency Cash Transfer (COVID-19 response)', 'التحويلات النقدية الطارئة (الاستجابة لكوفيد-19)'],
+        '44000-P175662': ['Transparent and Climate-Responsive Investments', 'الاستثمارات الشفافة والمستجيبة للمناخ'],
+        '44000-P509855': ['Growth and Competitiveness budget support II', 'دعم الموازنة للنمو والتنافسية – المرحلة الثانية'],
+        '44000-P171296': ['Electricity Efficiency and Supply Reliability', 'كفاءة قطاع الكهرباء وموثوقية الإمداد'],
+        '44000-P508708': ['Resilient and Sustainable Social Protection', 'الحماية الاجتماعية المرنة والمستدامة'],
+        '44000-P503369': ['MASAR education and skills reform', 'برنامج «مسار» لإصلاح التعليم والمهارات'],
+        '44000-P508781': ['Health Sector Reform Program', 'برنامج إصلاح القطاع الصحي'],
+        'XM-DAC-41140-JO03.01.011.URT1': ['Unconditional food and cash transfers to refugees', 'تحويلات غذائية ونقدية غير مشروطة للاجئين'],
+        '44000-P180291': ['People-Centric Digital Government', 'الحكومة الرقمية المتمحورة حول الإنسان'],
+        '44000-P180508': ["Women's Economic Opportunities", 'تعزيز الفرص الاقتصادية للمرأة'],
+        'US-GOV-1-278-26-SO-G2GGR-S-NEARFA-0001': ['Aqaba-Amman Water Desalination and Conveyance', 'تحلية ونقل المياه العقبة – عمّان'],
+        'XM-DAC-46025-ISDB-JOR1038': ['Emergency Food Security, Phase II', 'الأمن الغذائي الطارئ – المرحلة الثانية'],
+        '44000-P176619': ['Water Sector Efficiency', 'كفاءة قطاع المياه'],
+        '44000-P167946': ['ARDI agriculture resilience and innovation', 'برنامج «أردي» لمرونة الزراعة والابتكار'],
+        'DE-1-202467603': ['Modernization for Growth reform support', 'التحديث من أجل النمو: دعم مسيرة الإصلاح'],
+      },
+    },
     // ── governorate atlas: two maps per slide ──
     atlas: [
       { after: 'wash', title: ['Drinking water', 'مياه الشرب'],

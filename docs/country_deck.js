@@ -813,6 +813,55 @@ function buildCountryDeck(opts){
   // development opportunities first — right after the country overview
   if (PK && PK.opportunities) S.push(() => oppSlide());
   if (PK && PK.uae) S.push(() => projectsSlide(PK.uae, T(`${country} in context`, `${NAME} في سياقها`), NAME, T('UAE projects', 'المشاريع الإماراتية'), T('UAE projects across ' + country, 'المشاريع الإماراتية في ' + NAME), T('UAE partners', 'الجهات الإماراتية')));
+  // ══ ACTIVE PROGRAMMES (country pack `programmes` + opts.programmes = prRegister() of data/programmes/{ISO3}.json) —
+  //    how many, commitments by sector and by funder, the 15 largest. Everything on one slide ══
+  if (PK && PK.programmes && opts.programmes) S.push(() => {
+    const sl = newSlide(C.WHITE), RG = opts.programmes, top = RG.rows.slice(0, 15), sum = top.reduce((t, r) => t + r.raw.usd, 0);
+    const nm = s => ar && typeof AR_PROG !== 'undefined' ? (AR_PROG[s] || s) : s, pc = v => Math.round(100 * v / RG.total) + '%', M = v => Math.round(v / 1e6).toLocaleString('en-US');
+    const usd = v => v >= 1e9 ? T(`US$${(v / 1e9).toFixed(1)}bn`, `${(v / 1e9).toFixed(1)} مليار دولار`) : T(`US$${M(v)}M`, `${M(v)} مليون دولار`);
+    const MON = ar ? ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const my = iso => { const [y, m] = String(iso || '').split('-'); return y && m ? MON[+m - 1] + ' ' + y : '—'; }, [ay, am, ad] = RG.asOf.split('-');
+    head(sl, T('Active programmes', 'البرامج القائمة'), NAME, T(`${RG.count} active programmes, worth ${usd(RG.total)} in commitments`, `${RG.count} برنامجاً قائماً بالتزامات قيمتها ${usd(RG.total)}`));
+    // four key numbers
+    const s0 = RG.sectors[0], f0 = RG.funders[0];
+    [[String(RG.count), T('active programmes are published by funders', 'برنامجاً قائماً ينشرها الممولون')],
+     [usd(RG.total), T('is committed to these programmes', 'إجمالي الالتزامات لهذه البرامج')],
+     [pc(sum), T(`of commitments (${usd(sum)}) sit in the 15 largest programmes`, `من الالتزامات (${usd(sum)}) في أكبر 15 برنامجاً`)],
+     [pc(f0[2]), T(`of commitments (${usd(f0[2])}) come from the largest funder, the ${nm(f0[0])}`, `من الالتزامات (${usd(f0[2])}) من أكبر ممول: ${nm(f0[0])}`)]].forEach(([big, t], i) => {
+      const w = 2.97, x = 0.5 + i * (w + 0.15);
+      sl.shape(p.ShapeType.rect, { x, y:1.32, w, h:0.78, fill:{ color:C.CARD }, line:{ type:'none' } });
+      sl.shape(p.ShapeType.rect, { x, y:1.32, w, h:0.04, fill:{ color:C.GOLD }, line:{ type:'none' } });
+      const bw = ar && big.length > 8 ? 1.5 : big.length > 6 ? 1.32 : 0.86;
+      sl.text(big, { x:x + 0.06, y:1.38, w:bw, h:0.7, fontFace:HEAD, fontSize: big.length > 6 ? 15 : 19, bold:true, color:C.INK, valign:'middle', fit:'shrink' });
+      sl.text(t, { x:x + 0.06 + bw, y:1.38, w:w - bw - 0.1, h:0.7, fontFace:BODY, fontSize:8.4, color:C.MUTE, valign:'middle', wrap:true });
+    });
+    // left: two bar lists, value then number of programmes
+    const LW = 4.75, NW = 1.95, VW = 1.12, BX = 0.5 + NW + 0.06, BW = LW - NW - VW - 0.12;
+    const bars = (title, list, y0) => {
+      eyebrow(sl, title, 0.4, y0, LW + 0.1, C.SKY_DK);
+      sl.text(T('US$ million (number of programmes)', 'مليون دولار (عدد البرامج)'), { x:0.4, y:y0 + 0.2, w:LW, h:0.2, fontFace:BODY, fontSize:7.2, color:C.MUTE, valign:'middle' });
+      list.slice(0, 8).forEach((s, i) => {
+        const y = y0 + 0.44 + i * 0.228;
+        sl.text(nm(s[0]), { x:0.4, y, w:NW + 0.1, h:0.228, fontFace:BODY, fontSize:7.8, color:C.INK, valign:'middle', fit:'shrink' });
+        sl.shape(p.ShapeType.rect, { x:BX, y:y + 0.045, w:Math.max(0.03, BW * s[2] / list[0][2]), h:0.14, fill:{ color: i ? C.SKY : C.SKY_DK }, line:{ type:'none' } });
+        sl.text([{ text:M(s[2]), options:{ bold:true, color:C.INK } }, { text:'  (' + s[1] + ')', options:{ color:C.MUTE } }], { x:BX + BW * s[2] / list[0][2], y, w:VW + 0.1, h:0.228, fontFace:BODY, fontSize:7.8, valign:'middle' });
+      });
+    };
+    bars(T('Commitments by sector', 'الالتزامات حسب القطاع'), RG.sectors, 2.24);
+    bars(T('Commitments by funder', 'الالتزامات حسب الممول'), RG.funders, 4.56);
+    // right: the 15 largest
+    const TX = 5.25, TW = 7.58, cw = [0.28, 2.86, 1.34, 1.42, 0.5, 0.46, 0.72], rh = 0.268;
+    eyebrow(sl, T('The 15 largest active programmes', 'أكبر 15 برنامجاً قائماً'), TX - 0.1, 2.24, TW, C.SKY_DK);
+    const cell = (t, o) => ({ text:String(t), options: Object.assign({ color:C.INK, valign:'middle', margin:[0, 0.05, 0, 0.05] }, o || {}) }), B0 = { type:'none' }, BL = { type:'solid', pt:0.5, color:C.LINE };
+    const hd = ['#', T('Programme', 'البرنامج'), T('Funder', 'الممول'), T('Sector', 'القطاع'), T('US$M', 'مليون $'), T('Paid', 'المصروف'), T('Ends', 'ينتهي')].map((t, i) => cell(t, { bold:true, color:C.WHITE, fill:{ color:C.SKY_DK }, align: i > 3 ? 'right' : 'left', border:[B0, B0, B0, B0] }));
+    const rows = top.map((r, i) => { const q = PK.programmes.titles[r.id], o = { fill:{ color: i % 2 ? C.CARD : C.WHITE }, border:[B0, B0, BL, B0] }, sp = r.raw.spent ? Math.min(100, Math.round(100 * r.raw.spent / r.raw.usd)) + '%' : '–';
+      return [cell(i + 1, { ...o, color:C.MUTE }), cell(q ? tx(q) : r.title, { ...o, bold:true }), cell(nm(r.funder), o), cell(nm(r.sector), o), cell(M(r.raw.usd), { ...o, bold:true, align:'right' }), cell(sp, { ...o, align:'right' }), cell(my(r.raw.end), { ...o, align:'right' })]; });
+    sl.table([hd, ...rows], { x:TX, y:2.5, w:TW, colW:cw, rowH:rh, fontFace:BODY, fontSize:7, border:{ type:'none' } });
+    sl.text(T('Paid = share of the commitment paid out so far; – = none published. Figures are as funders publish them: joint programmes can be counted twice, and many Gulf and private investments are missing.',
+              'المصروف = نسبة ما صُرف من الالتزام حتى الآن؛ – = لم يُنشر. الأرقام كما ينشرها الممولون: قد تُحتسب البرامج المشتركة مرتين، ولا تشمل كثيراً من الاستثمارات الخليجية والخاصة.'),
+      { x:0.4, y:6.83, w:12.43, h:0.24, fontFace:BODY, fontSize:7.4, color:C.MUTE, valign:'middle', fit:'shrink' });
+    foot(sl, T('IATI (d-portal) and World Bank Projects, collected ', 'مبادرة IATI (بوابة d-portal) ومشاريع البنك الدولي، جُمعت في ') + `${+ad} ${MON[+am - 1]} ${ay}`);
+  });
   // ══ REFUGEE SITUATION (country pack `refugees`) — key figures, where refugees live (map), the situation and what it means for support ══
   if (PK && PK.refugees) S.push(() => {
     const sl = newSlide(C.WHITE), RF = PK.refugees, m = PK.built && PK.built[RF.map];

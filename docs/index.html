@@ -9,18 +9,18 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <link  href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
-<script src="i18n_ar.js?v=20261214o"></script>
-<script src="sub_ar.js?v=20261214o"></script>
-<script src="focus_areas.js?v=20261214o"></script>
-<script src="country_packs.js?v=20261214o"></script>
-<script src="severity.js?v=20261214o"></script>
-<script src="ind_defs.js?v=20261214o"></script>
-<script src="deck_kit.js?v=20261214o"></script>
-<script src="hs_labels.js?v=20261214o"></script>
-<script src="country_deck.js?v=20261214o"></script>
-<script src="pdf_deck.js?v=20261214o"></script>
-<script src="region_deck.js?v=20261214o"></script>
-<script src="programme_report.js?v=20261214o"></script>
+<script src="i18n_ar.js?v=20261214p"></script>
+<script src="sub_ar.js?v=20261214p"></script>
+<script src="focus_areas.js?v=20261214p"></script>
+<script src="country_packs.js?v=20261214p"></script>
+<script src="severity.js?v=20261214p"></script>
+<script src="ind_defs.js?v=20261214p"></script>
+<script src="deck_kit.js?v=20261214p"></script>
+<script src="hs_labels.js?v=20261214p"></script>
+<script src="country_deck.js?v=20261214p"></script>
+<script src="pdf_deck.js?v=20261214p"></script>
+<script src="region_deck.js?v=20261214p"></script>
+<script src="programme_report.js?v=20261214p"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1874,7 +1874,7 @@ body {
 <body>
 
 <header class="app-header">
-  <img src="logo.png?v=20261214o" alt="UAE Presidential Court · International Humanitarian and Philanthropic Council" style="height:52px;width:auto;display:block">
+  <img src="logo.png?v=20261214p" alt="UAE Presidential Court · International Humanitarian and Philanthropic Council" style="height:52px;width:auto;display:block">
   <div class="app-header-title" data-ar="لوحة احتياجات الدول">Country Needs Dashboard</div>
   <div class="hdr-search" role="search">
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -3310,7 +3310,7 @@ function repImgRatio(src) {
 }
 let REP_LOGO = null;
 async function repLogo() {
-  if (!REP_LOGO) REP_LOGO = repFetchDataUrl('logo.png?v=20261214o', 4000)
+  if (!REP_LOGO) REP_LOGO = repFetchDataUrl('logo.png?v=20261214p', 4000)
     .then(data => data.replace(/^data:[^;,]*/, 'data:image/png'))   // always embedded as PNG
     .then(async data => ({ data, ratio: await repImgRatio(data) })).catch(() => null);
   return REP_LOGO;
@@ -3763,13 +3763,15 @@ async function repBuildCountryBlob(country, setStatus, fmt) {
     Promise.race([repSubnational(country), new Promise(r => setTimeout(() => r({}), 45000))])]);
   const focus = await Promise.race([repFocusAreas(country), new Promise(r => setTimeout(() => r([]), 30000))]).catch(() => []);
   const pack = await Promise.race([repCountryPack(country), new Promise(r => setTimeout(() => r(null), 40000))]).catch(() => null);
+  // active programmes slide: only for countries whose pack asks for it; without the data the slide is left out
+  const programmes = pack && pack.programmes ? await progJson('data/programmes/' + COUNTRY_ISO[country] + '.json').then(r => prRegister(r)).catch(() => null) : null;
   const flagRatio = await repImgRatio(flagData);
   const need = needScores()[country] || {};
   const blob = await window.buildCountryDeck({
     country, data: Object.assign({}, d, pol ? pol.wgi : {}, smeData(country), govData(country), uisData(country)), sme: (EXTRA.sme || {})[COUNTRY_ISO[country]] || null, power: (EXTRA.power || {})[COUNTRY_ISO[country]] || null, products: (EXTRA.products || {})[COUNTRY_ISO[country]] || null, tbi: (EXTRA.tbi || {})[COUNTRY_ISO[country]] || null, icons: await repIcons('1B6FA8').catch(() => ({})), iconsW: await repIcons('FFFFFF').catch(() => ({})), info: COUNTRY_INFO[country] || {}, iso2: (COUNTRY_ISO2[country] || '').toLowerCase(),
     politics: pol && pol.ok ? { hos: pol.hos, hog: pol.hog, gov: pol.gov, office: pol.office, hogOffice: pol.hogOffice,
       hosSince: pol.hosSince, hosUntil: pol.hosUntil, hogSince: pol.hogSince, hogUntil: pol.hogUntil, hosTerm: pol.hosTerm, hogTerm: pol.hogTerm } : null,
-    flagData, flagRatio, mapData, logo, subnational, focus, pack, dateStr: repDateStr(), PptxGenJS: repDeckCtor(fmt), output: 'blob', lang,
+    flagData, flagRatio, mapData, logo, subnational, focus, pack, programmes, dateStr: repDateStr(), PptxGenJS: repDeckCtor(fmt), output: 'blob', lang,
     trade: await repTrade(country),
     region: repRegionOf(country), income: COUNTRY_INCOME[country] || '',
     need: need.need != null ? { score: need.need, rank: need.rank, of: (needScores().__ranked || []).length } : null,

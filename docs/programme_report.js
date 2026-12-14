@@ -99,7 +99,7 @@ async function buildProgrammeReport(opts) {
     part(1, needPage, S.map(s => ({ icon: s.icon, t: s.name, page: s.page }))), part(2, openDiv, [{ icon:'coins', t: PR_T.openT, page: openPage }])];
   const steps = [['landmark', ...B.explored], ...(reg ? [['trend', PR_T.found[0](reg.count), PR_T.found[1](prUsd(reg.total))]] : []), ['check', PR_T.studied[0](P.length), PR_T.studied[1](B.studiedUsd)]];
   const facts = [...(reg ? [['coins', reg.funders[0][0], PR_T.bigFunder(prUsd(reg.funders[0][2]))], ['building', reg.sectors[0][0], PR_T.bigSector(prUsd(reg.sectors[0][2]))]] : []), ...B.keyFacts];
-  const year = new Date(D.asOf + (/^\d{4}-\d\d-\d\d$/.test(D.asOf) ? 'T12:00:00Z' : '')).getFullYear() || new Date().getFullYear();
+  const year = new Date(prLastDay(D.asOf) + (/^\d{4}-\d\d-\d\d$/.test(D.asOf) ? 'T12:00:00Z' : '')).getFullYear() || new Date().getFullYear();
   const icons = {}; if (typeof repIcons === 'function') for (const c of ['FFFFFF', PR_C.DEEP, PR_C.GOLD, PR_C.BLUE]) icons[c] = await repIcons(c).catch(() => ({}));
   const reads = R.map(x => ({ t: B.reading[x.id][0], s: x.org + ', ' + x.year + '  ·  ' + B.reading[x.id][1], link: x.links[0] }));
   const ctx = { reads, country: opts.country, D, B, R, P, reg, icons, S, parts, steps, facts, srcPage, asOf: D.asOf, from: year - 6, to: Math.min(year + 11, Math.max(...P.map(x => +x.b.end.slice(0, 4)))) + 1,
@@ -276,11 +276,12 @@ const prSub = (k, t, y, z) => k.text(t, k.L, y, k.W, z || 10.6, { bold:true, col
 function prPdfCover(k, ctx) {
   const C = PR_C; k.rect(0, 0, 210, 297, C.DEEP); k.rect(0, 0, 6, 297, C.GOLD);
   const y = k.text(ctx.country, 22, 104, 166, k.fitZ(ctx.country, 166, 48, true), { bold:true, color: C.WHITE }); k.rect(22, y + 5, 34, 1.2, C.GOLD);
-  k.text(PR_T.coverT, 22, y + 13, 166, 21, { color: C.WHITE, lh:1.3 }); k.put(ctx.asOf, 22, 270, 10.5, false, PR_C.SKY);
+  k.text(PR_T.coverT, 22, y + 13, 166, 21, { color: C.WHITE, lh:1.3 }); k.put(prLastDay(ctx.asOf), 22, 270, 10.5, false, PR_C.SKY);
 }
 // summary, kept light: main message, what we did, reports read, programmes by sector, key facts
+const prLastDay = s => String(s).replace(/^\d+ to /, "");   // "8 to 14 December 2026" gives the last day
 function prPdfSummary(k, ctx) {
-  const { B, P } = ctx, C = PR_C, G = 8, n = ctx.steps.length, w = (k.W - (n - 1) * 8) / n;
+  const { B, P } = ctx, C = PR_C, G = 7, n = ctx.steps.length, w = (k.W - (n - 1) * 8) / n;
   let y = k.text(PR_T.sumT, k.L, k.top, k.W, 16, { bold:true, color: C.DEEP }) + 2;
   k.dry = true; const hh = k.text(B.headline, 0, 0, k.W - 14, 11.8, { bold:true, lh:1.36 }) + 7; k.dry = false;
   k.rect(k.L, y, k.W, hh, C.DEEP); k.rect(k.L, y, 2, hh, C.GOLD); k.text(B.headline, k.L + 8, y + 3.5, k.W - 14, 11.8, { bold:true, color: C.WHITE, lh:1.36 }); y += hh + G;
@@ -308,7 +309,7 @@ const PR_BX = [15, 74, 103, 133, 164];                    // columns: programme,
 function prPdfBoard(k, ctx, y) {
   const C = PR_C; PR_T.cols.forEach((c, i) => k.put(c, PR_BX[i], y + 1.8, 7.2, true, C.MUTE));
   const tx = PR_BX[4] + 31 - k.width(PR_T.today, 6.4); k.rect(tx - 1.4, y - 0.4, 0.4, 2.6, C.TEXT); k.put(PR_T.today, tx, y + 1.8, 6.4, false, C.MUTE); y += 3.4;
-  const rh = Math.min(9.4, 85.5 / ctx.P.length);
+  const rh = Math.min(9.4, 90.5 / ctx.P.length);
   ctx.P.forEach((q, i) => { const first = !i || ctx.P[i - 1].sector !== q.sector; k.line(first ? k.L : k.L + 7.6, y, k.R, first ? C.MUTE : C.LINE, first ? 0.3 : 0.2); const m = y + (rh - 7.6) / 2, f = k.wrap(q.b.funder, 27, 7);
     k.icon(ctx, q.b.icon, k.L + 0.6, m + 1.2, 5, C.DEEP); k.put(q.sector, k.L + 7.6, m + 2.6, 6.4, false, C.MUTE); k.put(q.p.name, k.L + 7.6, m + 6.3, k.fitZ(q.p.name, 50, 7.9, true), true, C.DEEP);
     f.slice(0, 2).forEach((l, j) => k.put(l, PR_BX[1], m + (f.length > 1 ? 3 : 4.7) + j * 3.2, 7, false, C.TEXT)); k.size(q.b, ctx.maxUsd, PR_BX[2], m, 26); k.paid(q.b, PR_BX[3], m, 26); k.span(ctx, q.b, prTone(q.p.tone), PR_BX[4], m, 31); k.d.link(k.L, y, k.W, rh, { pageNumber: q.page }); y += rh; });
@@ -439,7 +440,7 @@ async function prDocx(ctx) {
 
   // cover
   const lb = { left: edge(C.GOLD, 48) }, sc = PR_T.srcCols, lc = PR_T.leftCols, TOP = { top: edge(C.GOLD, 14) }, bd = { bottom: edge(C.LINE, 4) };
-  add(tbl([{ h:250, c: [cell([para([run(country, country.length > 14 ? 30 : 44, WH)], Object.assign({ heading: X.HeadingLevel.TITLE }, sp(230, 14))), para([run(PR_T.coverT, 19, { color: C.WHITE })], sp(0, 22)), para([run(ctx.asOf, 10.5, { color:PR_C.SKY })])], 180, { fill: C.DEEP, m:[0, 8, 0, 11], borders: lb })] }], [180]));
+  add(tbl([{ h:250, c: [cell([para([run(country, country.length > 14 ? 30 : 44, WH)], Object.assign({ heading: X.HeadingLevel.TITLE }, sp(230, 14))), para([run(PR_T.coverT, 19, { color: C.WHITE })], sp(0, 22)), para([run(prLastDay(ctx.asOf), 10.5, { color:PR_C.SKY })])], 180, { fill: C.DEEP, m:[0, 8, 0, 11], borders: lb })] }], [180]));
   // summary, kept light: main message, what we did, reports read, programmes by sector, key facts
   add(para([run(PR_T.sumT, 15, NV)], Object.assign({ heading: X.HeadingLevel.HEADING_1, pageBreakBefore:true }, sp(0, 5))));
   add(tbl([[cell([para([run(B.headline, 11.4, WH)], { spacing: { before:0, after:0, line:280 } })], 180, { fill: C.DEEP, m:[2.8, 5, 2.8, 6], borders: lb })]], [180]), sub(PR_T.didT, 17, 4));

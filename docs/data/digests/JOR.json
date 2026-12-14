@@ -26,7 +26,7 @@
     "Two thirds live in poverty, and food aid outside the camps stopped in April 2026."
    ]
   ],
-  "asOf":"8 December 2026",
+  "asOf":"8 to 14 December 2026",
   "brief":{
    "common":[
     [
@@ -58,14 +58,13 @@
      ["check","Can be checked","Its funders or partners publish enough for us to describe progress, risks and gaps."]
     ],
     "compare":[
-     ["9 of the 15","belong to eight of the programmes we studied. Two of the nine are the cash transfer loans, which we treat as one programme."],
+     ["10 of the 15","belong to nine of the programmes we studied. Two of the ten are the cash transfer loans, which we treat as one programme."],
      ["3 more studied","are not among the 15: the UAE-Jordan railway, As-Samra and Youth, Technology and Jobs. Each is central to its sector."],
-     ["6 of the 15","were not studied. Three are broad government reform loans, two are on the list below, and one is not reviewed yet."]
+     ["5 of the 15","were not studied. Three are broad government reform loans. The other two, and the reasons, are in the list below."]
     ]
    },
    "considered":[
     ["Three large reform loans","Too broad","Support wide government reform, not one programme"],
-    ["Emergency Food Security, Phase II","Not reviewed","Islamic Development Bank project, for a later edition"],
     [
      "AD Ports in Aqaba",
      "Unconfirmed",
@@ -139,7 +138,7 @@
      ]
     ],
     [
-     "Funders of the 11 programmes",
+     "Funders of the 12 programmes",
      [
       "World Bank",
       "IFC",
@@ -150,6 +149,7 @@
       "Asian Infrastructure Investment Bank",
       "Global Concessional Financing Facility",
       "AFD",
+      "Islamic Development Bank",
       "Abu Dhabi (L'IMAD and Abu Dhabi Fund)",
       "UK",
       "WFP",
@@ -168,8 +168,8 @@
     "2 databases",
     "searched for active programmes: IATI, where funders publish their work, and World Bank projects."
    ],
-   "headline":"US$12.6bn of programmes is under way, but 72% of it sits in two projects that are not yet built. The quickest gains are in smaller grants that unblock delivery.",
-   "headlineNote":"The two totals are separate counts. US$12.6bn adds up ten of the 11 programmes, without the yearly refugee appeal, and includes private money.",
+   "headline":"US$12.8bn of programmes is under way, but 71% of it sits in two projects that are not yet built. The quickest gains are in smaller grants that unblock delivery.",
+   "headlineNote":"The two totals are separate counts. US$12.8bn adds up 11 of the 12 programmes, without the yearly refugee appeal, and includes private money.",
    "keyFacts":[
     [
      "clock",
@@ -234,6 +234,107 @@
     }
    ],
    "programmes":{
+    "isdb-food-security":{
+ "by": "Islamic Development Bank",
+ "done": [
+  [
+   "Grain money moved fast.",
+   "US$168.4M of US$180M was paid out between September 2025 and February 2026."
+  ],
+  [
+   "It builds on a first phase.",
+   "That phase had supplied 560,000 tonnes of wheat and barley when the bank reported on 2023."
+  ]
+ ],
+ "end": "2028-06",
+ "facts": [
+  [
+   "600,000 tonnes",
+   "of grain planned for the national reserve: 250,000 of wheat and 350,000 of barley"
+  ],
+  [
+   "US$3.2M",
+   "paid out of the US$20M for the farm part, with nothing recorded since December 2025"
+  ],
+  [
+   "11,000 tonnes",
+   "of cold storage planned in the northern Jordan Valley, to cut crop losses"
+  ],
+  [
+   "2,000 wells",
+   "planned to store rainwater on small farms, about 30 m³ each"
+  ]
+ ],
+ "funder": "Islamic Development Bank",
+ "icon": "sprout",
+ "join": "Grants for laboratory equipment and training, once the design is ready, or for more rainwater wells. Check first with the bank and the Ministry of Agriculture what is still unfunded.",
+ "msg": "Grain money was paid out in five months. The farm part has barely started.",
+ "paid": 86,
+ "ring": [
+  86,
+  "86%",
+  "of the money paid out by February 2026"
+ ],
+ "risks": [
+  [
+   "The farm part is late.",
+   "The design of the laboratories was advertised again in August 2026."
+  ],
+  [
+   "No results published.",
+   "We found no report on grain delivered in this phase, and no award for the cold store."
+  ],
+  [
+   "The need returns.",
+   "Grain is used up and must be bought again, mostly with repayable finance."
+  ]
+ ],
+ "start": "2025-09",
+ "steps": [
+  [
+   "Dec 2024",
+   "Cabinet approves",
+   1
+  ],
+  [
+   "Sept 2025",
+   "First payment",
+   1
+  ],
+  [
+   "Feb 2026",
+   "94% of grain money paid",
+   1
+  ],
+  [
+   "June 2028",
+   "Planned end",
+   0
+  ]
+ ],
+ "usd": 200,
+ "visual": {
+  "items": [
+   [
+    "Grain for the reserve",
+    94,
+    0,
+    "US$168.4M of US$180M"
+   ],
+   [
+    "Cold store, laboratories, wells",
+    16,
+    1,
+    "US$3.2M of US$20M"
+   ]
+  ],
+  "progress": true,
+  "title": "Money paid out so far, by part of the project",
+  "type": "bars",
+  "unit": "%"
+ }
+}
+,
     "ardi-agriculture":{
      "funder":"World Bank, trust funds",
      "by":"World Bank, with two trust funds",
@@ -1887,7 +1988,7 @@
      "msg":"Farming uses half the water, so it must grow more with less.",
      "name":"Agriculture and climate",
      "programmes":[
-      "ardi-agriculture"
+      "ardi-agriculture","isdb-food-security"
      ]
     },
     {
@@ -2286,7 +2387,7 @@
      ]
     }
    ],
-   "studiedUsd":"US$12.6bn"
+   "studiedUsd":"US$12.8bn"
   },
   "common":[
    [
@@ -2361,6 +2462,99 @@
   },
   "programmes":[
    {
+ "chart": {
+  "bars": [
+   [
+    "Grain",
+    94,
+    0
+   ],
+   [
+    "Farm part",
+    16,
+    1
+   ]
+  ],
+  "caption": "Chart by this digest from the bank's payment records.",
+  "title": "Share of money paid out, by part",
+  "unit": "%"
+ },
+ "evidenceNote": "Bank payment records, cabinet decision, tender notices; no results report found",
+ "funders": "Islamic Development Bank",
+ "glance": [
+  [
+   "Funder",
+   "Islamic Development Bank US$200.3M"
+  ],
+  [
+   "Implementer",
+   "Ministry of Industry, Trade and Supply (grain); Ministry of Agriculture (farm part)"
+  ],
+  [
+   "Running",
+   "September 2025 to June 2028"
+  ],
+  [
+   "Disbursed",
+   "US$171.6M, to February 2026"
+  ]
+ ],
+ "id": "isdb-food-security",
+ "links": [
+  "https://d-portal.org/ctrack.html#view=act&aid=XM-DAC-46025-ISDB-JOR1038",
+  "https://www.pm.gov.jo/Ar/NewsDetails/h123456789",
+    "https://www.moa.gov.jo/Ar/NewsDetails/%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82_%D9%88%D8%B1%D8%B4%D8%A9_%D9%85%D8%B4%D8%B1%D9%88%D8%B9_%D8%A7%D9%84%D8%A3%D9%85%D9%86_%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A_%D8%A7%D9%84%D8%B7%D8%A7%D8%B1%D8%A6_2_%D9%81%D9%8A_%D8%B9%D9%85%D9%91%D8%A7%D9%86",
+  "https://www.isdb.org/project-procurement/tenders/2026/eoi/consultancy-services-detailed-design-preparing-tender-document-constructing-0",
+  "https://www.isdb.org/project-procurement/tenders/2025/spn/design-construction-and-equipping-cold-and-freezer-storage-warehouses",
+  "https://2023.ar.isdb.org/wp-content/uploads/2024/04/IsDB_AR23_Chapter1_EN_v2.pdf"
+ ],
+ "meta": "All Jordan · September 2025 to June 2028 · US$200M from the Islamic Development Bank",
+ "name": "Emergency Food Security, Phase II",
+ "plugin": "Grants for laboratory equipment and staff training, once the design is ready, or for more rainwater wells. Check first with the bank and the Ministry of Agriculture what is still unfunded.",
+ "results": [
+  "The bank's records show US$171.6M paid out of US$200.3M, or 86%.",
+  "The first phase had supplied 560,000 tonnes of wheat and barley when the bank reported on 2023.",
+  "The cold store was put out to tender in October 2025. No contract award was found."
+ ],
+ "running": "Yes, to June 2028",
+ "scale": "US$200M; grain for the national reserve",
+ "sector": "food",
+ "tiles": [
+  [
+   "86%",
+   "of US$200.3M paid out, by February 2026"
+  ],
+  [
+   "600,000 t",
+   "of wheat and barley planned"
+  ],
+  [
+   "US$20M",
+   "for cold storage, laboratories and wells"
+  ],
+  [
+   "2,000",
+   "rainwater wells planned"
+  ]
+ ],
+ "title": "Emergency Food Security Project, Phase II: wheat and barley reserves, with cold storage, laboratories and rainwater wells",
+ "tone": "mixed",
+ "verdict": "Grain money paid quickly; the farm part is late",
+ "weak": [
+  "The search for a firm to design the laboratories was advertised in June 2026 and again in August 2026.",
+  "Grain purchases refill a reserve that is used up, so the need returns.",
+  "Most of the money is repayable finance, at a time when public debt is high."
+ ],
+ "what": "The Islamic Development Bank finances wheat and barley for Jordan's national reserve. A smaller part of about US$20M, run by the Ministry of Agriculture, is for a cold store in the northern Jordan Valley, central laboratories and about 2,000 rainwater wells. It follows a first US$200M phase agreed in 2022.",
+ "why": [
+  "US$168.4M of the US$180M for grain was paid out in five months, from September 2025 to February 2026.",
+  "Only US$3.2M of the US$20M loan had been paid out, with no payment recorded since December 2025.",
+  "No report on the grain delivered or on other results of this phase was found."
+ ],
+ "whyHead": "Why results are mixed"
+}
+,
+  {
     "chart":{
      "bars":[
       [

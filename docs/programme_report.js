@@ -102,7 +102,7 @@ async function buildProgrammeReport(opts) {
   const facts = [...(reg ? [['coins', reg.funders[0][0], PR_T.bigFunder(prUsd(reg.funders[0][2]))], ['building', reg.sectors[0][0], PR_T.bigSector(prUsd(reg.sectors[0][2]))]] : []), ...B.keyFacts];
   const year = new Date(prLastDay(D.asOf) + (/^\d{4}-\d\d-\d\d$/.test(D.asOf) ? 'T12:00:00Z' : '')).getFullYear() || new Date().getFullYear();
   const icons = {}; if (typeof repIcons === 'function') for (const c of ['FFFFFF', PR_C.DEEP, PR_C.GOLD, PR_C.BLUE]) icons[c] = await repIcons(c).catch(() => ({}));
-  const ctx = { deep, country: opts.country, D, B, R, P, reg, icons, S, parts, steps, facts, srcPage, asOf: D.asOf, from: year - 6, to: Math.min(year + 11, Math.max(...P.map(x => +x.b.end.slice(0, 4)))) + 1,
+  const ctx = { deep, country: D.officialName || opts.country, D, B, R, P, reg, icons, S, parts, steps, facts, srcPage, asOf: D.asOf, from: year - 6, to: Math.min(year + 11, Math.max(...P.map(x => +x.b.end.slice(0, 4)))) + 1,
     now: year + (new Date().getFullYear() === year ? new Date().getMonth() / 12 : 0.9), maxUsd: Math.max(...P.map(x => x.b.usd)) };
   const fonts = await prLoadFonts();
   return opts.fmt === 'docx' ? prDocx(ctx) : prPdf(ctx, fonts);
@@ -274,7 +274,7 @@ function prPdfFrame(k, ctx, n) {
 const prSub = (k, t, y, z) => k.text(t, k.L, y, k.W, z || 10.6, { bold:true, color: PR_C.DEEP }) + 1.6;
 function prPdfCover(k, ctx) {
   const C = PR_C; k.rect(0, 0, 210, 297, C.DEEP); k.rect(0, 0, 6, 297, C.GOLD);
-  const y = k.text(ctx.country, 22, 104, 166, k.fitZ(ctx.country, 166, 48, true), { bold:true, color: C.WHITE }); k.rect(22, y + 5, 34, 1.2, C.GOLD);
+  const nm = prCoverName(ctx.country), one = k.fitZ(nm, 166, 48, true), y = k.text(nm, 22, 104, one < 36 ? 155 : 166, one < 36 ? 36 : one, { bold:true, color: C.WHITE }); k.rect(22, y + 5, 34, 1.2, C.GOLD);
   k.text(PR_T.coverT, 22, y + 13, 166, 21, { color: C.WHITE, lh:1.3 }); k.put(prLastDay(ctx.asOf), 22, 270, 10.5, false, PR_C.SKY);
 }
 // summary, kept light: main message, what we did, reports read, programmes by sector, key facts
@@ -346,6 +346,8 @@ function prPdfSources(k, ctx, y) {
   return k.table([{ w:86, t:c[0], color: C.LINK }, { w:44, t:c[1] }, { w:26, t:c[2] }, { w:24, t:c[3], bold:true, color: C.DEEP }], ctx.R.map(r => [{ t: r.title, link: r.links[0] }, r.org, r.year, r.reliability]), k.L, y, { size:7.8 });
 }
 // one page on one programme
+// a long official name takes two lines on the cover; its last two words stay together
+const prCoverName = c => c.split(' ').length > 2 ? c.replace(/ (\S+)$/, '\u00a0$1') : c;
 function prPdfProgramme(k, ctx, { p, b }) {
   const C = PR_C, x = k.L, tone = prTone(p.tone), chip = PR_T.tone[p.tone], cw = k.width(chip, 9, true) + 12.5, by = b.by + '  ·  ' + b.start.slice(0, 4) + ' to ' + b.end.slice(0, 4), half = (k.W - 6) / 2, fw = (k.W - 9) / 4;
   const label = (t, xx, y, w) => k.text(t, xx, y, w, 9.6, { bold:true, color: C.DEEP }) + 1;
@@ -437,7 +439,7 @@ async function prDocx(ctx) {
 
   // cover
   const lb = { left: edge(C.GOLD, 48) }, sc = PR_T.srcCols, lc = PR_T.leftCols, TOP = { top: edge(C.GOLD, 14) }, bd = { bottom: edge(C.LINE, 4) };
-  add(tbl([{ h:250, c: [cell([para([run(country, country.length > 14 ? 30 : 44, WH)], Object.assign({ heading: X.HeadingLevel.TITLE }, sp(230, 14))), para([run(PR_T.coverT, 19, { color: C.WHITE })], sp(0, 22)), para([run(prLastDay(ctx.asOf), 10.5, { color:PR_C.SKY })])], 180, { fill: C.DEEP, m:[0, 8, 0, 11], borders: lb })] }], [180]));
+  add(tbl([{ h:250, c: [cell([para([run(prCoverName(country), country.length > 14 ? 34 : 44, WH)], Object.assign({ heading: X.HeadingLevel.TITLE }, sp(230, 14))), para([run(PR_T.coverT, 19, { color: C.WHITE })], sp(0, 22)), para([run(prLastDay(ctx.asOf), 10.5, { color:PR_C.SKY })])], 180, { fill: C.DEEP, m:[0, 8, 0, 11], borders: lb })] }], [180]));
   // summary, kept light: main message, what we did, reports read, programmes by sector, key facts
   add(para([run(PR_T.sumT, 15, NV)], Object.assign({ heading: X.HeadingLevel.HEADING_1, pageBreakBefore:true }, sp(0, 5))));
   add(tbl([[cell([para([run(B.headline, 11.4, WH)], { spacing: { before:0, after:0, line:280 } })], 180, { fill: C.DEEP, m:[2.8, 5, 2.8, 6], borders: lb })]], [180]), sub(PR_T.didT, 28, 5));

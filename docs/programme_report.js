@@ -282,9 +282,9 @@ const prLastDay = s => String(s).replace(/^\d+ to /, "");   // "8 to 14 December
 function prPdfSummary(k, ctx) {
   const { B, P } = ctx, C = PR_C, G = 11, n = ctx.steps.length, w = (k.W - (n - 1) * 8) / n;
   let y = k.text(PR_T.sumT, k.L, k.top, k.W, 16, { bold:true, color: C.DEEP }) + 2;
-  // narrowest width with the same number of lines, so that no word is left alone on the last line
-  k.dry = true; const hT = w => k.text(B.headline, 0, 0, w, 11.4, { bold:true, lh:1.36 }), hh = hT(k.W - 14) + 7; let hw = k.W - 14; while (hw > 100 && hT(hw - 2) + 7 <= hh + 0.01) hw -= 2; k.dry = false;
-  k.rect(k.L, y, k.W, hh, C.DEEP); k.rect(k.L, y, 2, hh, C.GOLD); k.text(B.headline, k.L + 8, y + 3.5, hw, 11.4, { bold:true, color: C.WHITE, lh:1.36 }); y += hh + G;
+  // full width of the box; a slightly smaller size is used when it saves a line, so that no word is left alone on the last line
+  k.dry = true; const hT = z => k.text(B.headline, 0, 0, k.W - 12, z, { bold:true, lh:1.36 }), hn = z => Math.round(hT(z) / z * 100); let hz = 11.4; while (hz > 10 && hn(hz) >= hn(11.4)) hz -= 0.1; if (hn(hz) >= hn(11.4)) hz = 11.4; const hh = hT(hz) + 7; k.dry = false;
+  k.rect(k.L, y, k.W, hh, C.DEEP); k.rect(k.L, y, 2, hh, C.GOLD); k.text(B.headline, k.L + 8, y + 3.5, k.W - 12, hz, { bold:true, color: C.WHITE, lh:1.36 }); y += hh + G;
   y = prSub(k, PR_T.didT, y, 11); const z = Math.min(...ctx.steps.map(q => k.fitZ(q[1], w - 15, 14, true)));
   ctx.steps.forEach(([ic, big, t], i) => { const x = k.L + i * (w + 8); k.rect(x, y, w, 22.8, C.TILE); k.rect(x, y, w, 0.9, C.GOLD); k.icon(ctx, ic, x + 3.4, y + 3.4, 5.6, C.BLUE); k.put(big, x + 11.4, y + 7.9, z, true, C.DEEP); k.text(t, x + 3.4, y + 10.8, w - 5.5, 7.4, { lh:1.3 });
     if (i) k.poly([[x - 5.6, y + 8], [x - 2.4, y + 11], [x - 5.6, y + 14]], C.GOLD); }); y += 23.9;
@@ -443,7 +443,7 @@ async function prDocx(ctx) {
   add(tbl([{ h:250, c: [cell([para([run(prCoverName(country), country.length > 14 ? 34 : 44, WH)], Object.assign({ heading: X.HeadingLevel.TITLE }, sp(230, 14))), para([run(PR_T.coverT, 19, { color: C.WHITE })], sp(0, 22)), para([run(prLastDay(ctx.asOf), 10.5, { color:PR_C.SKY })])], 180, { fill: C.DEEP, m:[0, 8, 0, 11], borders: lb })] }], [180]));
   // summary, kept light: main message, what we did, reports read, programmes by sector, key facts
   add(para([run(PR_T.sumT, 15, NV)], Object.assign({ heading: X.HeadingLevel.HEADING_1, pageBreakBefore:true }, sp(0, 5))));
-  add(tbl([[cell([para([run(B.headline, 11.4, WH)], { spacing: { before:0, after:0, line:280 } })], 180, { fill: C.DEEP, m:[2.8, 34, 2.8, 6], borders: lb })]], [180]), sub(PR_T.didT, 28, 5));
+  add(tbl([[cell([para([run(B.headline, 10.8, WH)], { spacing: { before:0, after:0, line:280 } })], 180, { fill: C.DEEP, m:[2.8, 3, 2.8, 6], borders: lb })]], [180]), sub(PR_T.didT, 28, 5));
   add(tbl([ctx.steps.map(([i, big, t], j) => cell([para(ic(i, 5, C.BLUE, big, 12, NV), hang(7.5)), para([run(t, 7.2)], sp(3, 0))], 60, { fill: C.TILE, m:[1.6, 1.6, 1.4, 2.8], borders: Object.assign({}, TOP, sep(j)) }))], W3));
   if (B.headlineNote) add(para([run(B.headlineNote, 6.4, MU)], sp(3, 0)));
   const bw = [6, 52, 30, 30, 30, 32], rh = 8.4, rows = [PR_T.cols.map((c, i) => cell([para([run(c, 6.8, { bold:true, color: C.MUTE }), ...(i === 4 ? [run('   ▌', 5.5, { color: C.TEXT }), run(PR_T.today, 6, MU)] : [])])], i ? bw[i + 1] : 58, { span: i ? 1 : 2, m:[0, 0, 0.4, 0], borders: { bottom: edge(C.MUTE, 6) } }))];

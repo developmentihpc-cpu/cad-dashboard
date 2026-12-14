@@ -30,7 +30,7 @@ const PR_T = {
   tone: { good:'Working well', mixed:'Mixed results', early:'Too early to judge', poor:'Far behind' },
   six: 'What the evidence says', verdicts: (n) => 'How the ' + n + ' main programmes are doing', best: 'Best openings for a new funder', more: p => 'All openings on page ' + p,
   boardT: 'The programmes at a glance', boardS: 'Size, money paid out and dates. Our verdict comes from published results.',
-  today: 'Today', cols: ['Programme', 'Size', 'Paid out', 'Running'], notPub: 'Not published', page: p => 'Page ' + p,
+  today: 'Today', cols: ['Programme', 'Total funding', 'Share paid out', 'Start to end'], notPub: 'Not published', page: p => 'Page ' + p,
   openT: 'Where a new funder adds most', openS: 'Six gaps that the published results point to, and how to fill each one.', how: 'How', leave: 'Leave to others', commonT: 'What the programmes that work have in common',
   needT: 'The need in charts', needS: 'What the main reports say, one message each.', so: 'What it means', open: 'Open the source',
   srcT: 'The reports behind these pages', srcCols: ['Report', 'Organisation', 'Date', 'Reliability'],
@@ -40,7 +40,7 @@ const PR_T = {
   cTitle: 'All active programmes reported by funders', cSub: (n, d) => 'What funders publish to the IATI and World Bank databases, collected on ' + d + '.',
   cTiles: ['active programmes published', 'in published commitments, before removing overlaps', 'largest sector by commitments', 'largest reporting funder'],
   cSector: 'Commitments by sector, US$ million', cFunders: 'Commitments by funder, US$ million',
-  cNote: 'Read with care: these entries are not checked one by one. Joint programmes can be counted twice, many Gulf and private investments are missing, and some United States entries may have ended in 2025. A dash means no spending is published yet. The total is a separate count from the one on page 1.',
+  cNote: 'Read with care: these entries are not checked one by one. Joint programmes can be counted twice, many Gulf and private investments are missing, and some United States entries may have ended in 2025. “Spent” is the share of the commitment paid out so far; a dash means no spending is published yet. The total is a separate count from the one on page 1.',
   cTable: n => 'The ' + n + ' largest', cCols: ['Programme', 'Funder', 'Sector', 'US$M', 'Spent', 'Ends'],
 };
 // OECD-DAC sector groups, as used by IATI
@@ -178,7 +178,7 @@ class PrPen {
 
   // A chart inside the box x, y, w, h. v = { type: bars | cols | pairs | lines | steps, title, unit, items … }; item = [label, value, highlight, text?]
   visual(v, x, y, w, h) {
-    const C = PR_C, z = 7.6, tz = 8.2; this.put(v.title, x, y + 3.2, tz, true, C.TEXT); const top = y + 6, H = h - 6, lab = it => it[3] || prVal(it[1], v.unit);
+    const C = PR_C, z = 7.6, tz = 8.2; this.put(v.title, x, y + 3.2, this.fitZ(v.title, w - (v.legend ? this.width(v.legend.join(''), 7.3) + 18 : 0), tz, true), true, C.TEXT); const top = y + 6, H = h - 6, lab = it => it[3] || prVal(it[1], v.unit);
     if (v.type === 'bars') {
       const n = v.items.length, rh = Math.min(11.5, H / n), bh = Math.min(6, rh * 0.6), lw = Math.min(w * 0.46, Math.max(...v.items.map(i => this.width(i[0], z))) + 2.5), vw = Math.max(...v.items.map(i => this.width(lab(i), z, true))) + 2, bw = w - lw - vw;
       const max = v.progress ? 100 : Math.max(...v.items.map(i => i[1])) || 1;
@@ -273,8 +273,8 @@ function prPdfKey(k, ctx) {
   g.forEach(([t, list], i) => { const x = k.L + i * (gw + 3), n = String(list.length); k.rect(x, y, gw, gh, C.TILE); k.rect(x, y, gw, 8, prTone(t)); k.icon(ctx, PR_TICON[t], x + 2.2, y + 2, 4, C.WHITE);
     k.put(PR_T.tone[t], x + 8, y + 5.1, k.fitZ(PR_T.tone[t], gw - 17, 8.6, true), true, C.WHITE); k.put(n, x + gw - 3 - k.width(n, 12, true), y + 5.6, 12, true, C.WHITE);
     list.forEach((q, j) => { const yy = y + 10 + j * 8.6, two = k.width(q.p.name, 7.8) > gw - 9.5; k.icon(ctx, q.b.icon, x + 2.2, yy + 1, 4.6, C.NAVY); k.text(q.p.name, x + 8.4, yy + (two ? 0 : 1.6), gw - 9.5, 7.8, { lh:1.25, max:2 }); k.d.link(x, yy - 0.6, gw, 8.4, { pageNumber: q.page }); }); });
-  y = prSub(k, PR_T.best, y + gh + 5); const bh = Math.min(33, 278 - y);
-  B.openings.slice(0, 3).forEach((o, i) => { const x = k.L + i * (w + 4); k.rect(x, y, 0.8, bh, C.good); k.icon(ctx, o.icon, x + 4, y + 1, 6, C.NAVY); k.text(o.title, x + 12, y + 0.6, w - 13, 8.8, { bold:true, color: C.NAVY }); k.put(o.big, x + 4, y + 15.5, k.fitZ(o.big, w - 5, 14, true), true, C.ORANGE); k.text(o.how, x + 4, y + 18.8, w - 5, 8, {}); });
+  y = prSub(k, PR_T.best, y + gh + 5); const bh = Math.min(46, 278 - y);
+  B.openings.slice(0, 3).forEach((o, i) => { const x = k.L + i * (w + 4); k.rect(x, y, 0.8, bh, C.good); k.icon(ctx, o.icon, x + 4, y + 1, 6, C.NAVY); k.text(o.title, x + 12, y + 0.6, w - 13, 8.8, { bold:true, color: C.NAVY }); k.put(o.big, x + 4, y + 15.5, k.fitZ(o.big, w - 5, 14, true), true, C.ORANGE); const a = k.text(o.text, x + 4, y + 18.8, w - 5, 7.8, {}); k.text(o.how, x + 4, a + 1.4, w - 5, 7.8, { bold:true, color: C.good }); });
   k.put(PR_T.more(3), k.L, y + bh + 5, 7.8, true, C.LINK); k.d.link(k.L, y + bh + 1.5, 60, 5, { pageNumber: 3 });
 }
 const PR_BX = [15, 79, 117, 151];                         // overview columns: programme, size, paid out, running
@@ -391,7 +391,7 @@ async function prDocx(ctx) {
   add(tbl(tk, W3), sub(PR_T.verdicts(P.length), 8));
   add(tbl([ctx.board.map(([t, l], i) => cell([para(ic(PR_TICON[t], 3.8, C.WHITE, PR_T.tone[t] + '  ' + l.length, 7.8, WH), hang(5.2))], gw, { fill: prTone(t), mid:true, m:[1.3, 0.3, 1.3, 1.8], borders: sep(i) })),
     ctx.board.map(([, l], i) => cell(l.map(q => para(ic(q.b.icon, 4.2, C.NAVY, q.p.name, 7.5, { color: C.TEXT }, 'p' + q.n), hang(5.8, 3, 3))), gw, { fill: C.TILE, m:[1, 1.6, 1, 1.8], borders: sep(i) }))], ctx.board.map(() => gw)), sub(PR_T.best, 11));
-  add(tbl([B.openings.slice(0, 3).map(o => cell([para(ic(o.icon, 5.4, C.NAVY, o.title, 8.8, NV), hang(7.5)), para([run(o.big, 14, { bold:true, color: C.ORANGE })], sp(5, 3)), para([run(o.how, 8.3)])], 60, { m:[0.5, 2, 0.5, 3], borders: { left: edge(C.good, 18) } }))], W3), para([jump('open', PR_T.more(3), 7.6, { bold:true, color: C.LINK })], sp(6, 0)));
+  add(tbl([B.openings.slice(0, 3).map(o => cell([para(ic(o.icon, 5.4, C.NAVY, o.title, 8.8, NV), hang(7.5)), para([run(o.big, 14, { bold:true, color: C.ORANGE })], sp(4, 2)), para([run(o.text, 8)]), para([run(o.how, 8, { bold:true, color: C.good })], sp(3, 0))], 60, { m:[0.5, 2, 0.5, 3], borders: { left: edge(C.good, 18) } }))], W3), para([jump('open', PR_T.more(3), 7.6, { bold:true, color: C.LINK })], sp(6, 0)));
 
   // page 2: all programmes compared
   head(PR_T.boardT, PR_T.boardS); const bw = [64, 39, 33, 44], rows = [PR_T.cols.map((c, i) => cell([para([run(c, 7.4, { bold:true, color: C.MUTE })])], bw[i], { m:[0, 0, 1, i ? 0 : 1.5] }))], bd = { bottom: edge(C.LINE, 4) }, rh = 12.4;

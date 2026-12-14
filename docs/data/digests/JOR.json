@@ -116,7 +116,7 @@
      "how":"Grant or soft loan for one governorate",
      "icon":"droplet",
      "id":"water-carrier",
-     "text":"Needed for local networks and reservoirs. The Carrier's main contract is financed; this part is not yet.",
+     "text":"(about US$1.2bn) is the estimated cost of local pipes and reservoirs to receive National Water Carrier water. It is not yet financed.",
      "title":"Pipes to receive the new water"
     },
     {
@@ -124,15 +124,15 @@
      "how":"Grant to WFP or UNHCR, for Jordan only",
      "icon":"users",
      "id":"refugee-cash-food",
-     "text":"Lost WFP food aid in April 2026. This is the quickest route to direct relief.",
+     "text":"lost their monthly food aid from WFP in April 2026. These are refugees living in towns.",
      "title":"Food aid outside the refugee camps"
     },
     {
-     "big":"0 of 150,000",
+     "big":"0 of 150,000 pupils",
      "how":"Grant alongside the MASAR programme",
      "icon":"graduation",
      "id":"masar-education",
-     "text":"Pupils in grades 1 to 3 counted in targeted reading programmes so far.",
+     "text":"had joined the targeted reading programmes for grades 1 to 3 by August 2026. The programme ends in 2029.",
      "title":"Early reading"
     },
     {
@@ -140,7 +140,7 @@
      "how":"Grant for an embedded team",
      "icon":"wrench",
      "id":"water-efficiency",
-     "text":"Of pipes replaced. Design and buying capacity is the limit, not money.",
+     "text":"of planned water pipe replacement was done by April 2026. The delay is in design and purchasing, not money.",
      "title":"Engineers to unblock water works"
     },
     {
@@ -148,15 +148,15 @@
      "how":"Small grant for checks and monitoring",
      "icon":"check",
      "id":"ardi-agriculture",
-     "text":"Of farm programme results are waiting for audit checks.",
+     "text":"of farm programme results are achieved but still waiting for audit checks, which holds up payments.",
      "title":"Faster checks for farm support"
     },
     {
-     "big":"0 of 20,000",
+     "big":"0 of 20,000 people",
      "how":"Grant through the World Bank-run trust fund",
      "icon":"heart",
      "id":"naf-cash-transfers",
-     "text":"Recipients of the new cash grant for people with disabilities and older people by June 2026.",
+     "text":"have received the new cash grant for people with disabilities and older people. Count at June 2026.",
      "title":"Support for people with disabilities"
     }
    ],
@@ -183,7 +183,7 @@
       ],
       [
        "US$16.5M",
-       "of results waiting for audit checks"
+       "of results wait for audit checks"
       ]
      ],
      "msg":"More than half the target farmers are reached. Slow audits hold up payments.",
@@ -191,7 +191,7 @@
      "ring":[
       49,
       "49%",
-      "of the money paid out"
+      "of the money paid out so far"
      ],
      "start":"2022-11",
      "usd":241,
@@ -200,37 +200,42 @@
        [
         "Farmers reached",
         57,
-        0
+        0,
+        "63,812 of 112,303"
        ],
        [
         "Seedlings handed out",
         47,
-        0
+        0,
+        "852,000 of 1.8M"
        ],
        [
-        "People better protected",
+        "People protected from climate risks",
         36,
-        0
+        0,
+        "111,508 of 309,550"
        ],
        [
-        "Rainwater storage",
+        "Rainwater storage, m³",
         14,
-        1
+        1,
+        "2.2M of 16.2M"
        ],
        [
         "Water-saving loans verified",
         0,
-        1
+        1,
+        "0 of 1,960"
        ]
       ],
       "progress":true,
-      "title":"Share of 2030 target, June 2026",
+      "title":"Reached by June 2026, against the 2030 target",
       "type":"bars",
       "unit":"%"
      },
      "watch":[
       "No monitoring manual or digital system after three years",
-      "US$54.1M of the money paid was advances"
+      "US$54.1M was paid in advance, for results still to come"
      ]
     },
     "as-samra":{
@@ -285,7 +290,7 @@
         0
        ]
       ],
-      "title":"Daily capacity, thousand m³",
+      "title":"Treatment capacity, thousand m³ a day",
       "type":"bars",
       "unit":""
      },
@@ -317,7 +322,7 @@
       ],
       [
        "95%",
-       "of users on smart meters"
+       "of electricity users have smart meters"
       ]
      ],
      "msg":"Savings at the power company have more than quadrupled since 2023.",
@@ -325,7 +330,7 @@
      "ring":[
       72,
       "72%",
-      "of the loans paid out"
+      "of the loans paid out so far"
      ],
      "start":"2023-03",
      "usd":500,
@@ -458,40 +463,45 @@
      "ring":[
       45,
       "45%",
-      "of the money paid out"
+      "of the money paid out so far"
      ],
      "start":"2024-09",
      "usd":405,
      "visual":{
       "items":[
        [
-        "Quality kindergartens",
+        "Children in quality kindergartens",
         89,
-        0
+        0,
+        "80,000 of 90,000"
        ],
        [
         "Vocational graduates",
         26,
-        0
+        0,
+        "12,700 of 50,000"
        ],
        [
         "Refugees in vocational education",
         11,
-        1
+        1,
+        "529 of 5,000"
        ],
        [
         "Extra kindergarten places",
         1,
-        1
+        1,
+        "259 of 25,000"
        ],
        [
-        "Early reading programmes",
+        "Pupils in targeted reading programmes",
         0,
-        1
+        1,
+        "0 of 150,000"
        ]
       ],
       "progress":true,
-      "title":"Progress towards final targets, August 2026",
+      "title":"Reached by August 2026, against the final target",
       "type":"bars",
       "unit":"%"
      },
@@ -531,33 +541,33 @@
      "ring":[
       80,
       "80%",
-      "of US$1.39bn in loans paid out"
+      "of US$1.39bn in loans paid out so far"
      ],
      "start":"2020-06",
      "usd":1390,
      "visual":{
       "items":[
        [
-        "Households, emergency project",
+        "Households given emergency cash",
         114,
         0,
-        "114%"
+        "455,863 of 400,000"
        ],
        [
-        "Linked to work or training",
+        "People linked to work or training",
         33,
         1,
-        "33%"
+        "3,340 of 10,000"
        ],
        [
-        "Disability and older age grant",
+        "People on the new disability grant",
         0,
         1,
-        "0%"
+        "0 of 20,000"
        ]
       ],
       "progress":true,
-      "title":"Progress towards target",
+      "title":"Reached so far, against the target",
       "type":"bars",
       "unit":"%"
      },
@@ -585,7 +595,7 @@
       ],
       [
        "81,000",
-       "in camps still received it, July 2026"
+       "refugees in camps still got it, July 2026"
       ],
       [
        "330,877",
@@ -631,7 +641,7 @@
         1
        ]
       ],
-      "title":"Average refugee household income a month",
+      "title":"Average refugee household income a month, in Jordanian dinars",
       "type":"cols",
       "unit":"JOD"
      },
@@ -670,7 +680,7 @@
      "ring":[
       50,
       "50%",
-      "owned by L'IMAD of Abu Dhabi"
+      "of the railway company is owned by Abu Dhabi"
      ],
      "start":"2026-10",
      "usd":2500,
@@ -702,7 +712,7 @@
      },
      "watch":[
       "No lenders or main contractor named yet",
-      "Cost and length have grown since April 2026"
+      "Cost and track length have grown since April 2026"
      ]
     },
     "water-carrier":{
@@ -735,7 +745,7 @@
      "ring":[
       40,
       "40%",
-      "of drinking water needs, when complete"
+      "of Jordan's drinking water needs, when complete"
      ],
      "start":"2026-11",
      "usd":6600,
@@ -812,7 +822,7 @@
      "ring":[
       3.8,
       "3.8%",
-      "of World Bank-managed money paid out"
+      "of World Bank-managed money paid out so far"
      ],
      "start":"2023-06",
      "usd":300,
@@ -838,7 +848,7 @@
        ]
       ],
       "progress":true,
-      "title":"Progress towards the final target",
+      "title":"Reached so far, against the final target",
       "type":"bars",
       "unit":"%"
      },
@@ -851,7 +861,7 @@
      "by":"World Bank and the Global Concessional Financing Facility",
      "end":"2028-08",
      "good":[
-      "World Bank raised both ratings in November 2026",
+      "World Bank raised its ratings of the programme in November 2026",
       "10,157 Jordanian women trained, double the target"
      ],
      "icon":"laptop",
@@ -887,31 +897,36 @@
        [
         "People trained",
         117,
-        0
+        0,
+        "17,602 of 15,000"
        ],
        [
-        "Private investment",
+        "Private investment raised",
         100,
-        0
+        0,
+        "US$20.1M of 20M"
        ],
        [
-        "New income opportunities",
+        "People with new income",
         73,
-        0
+        0,
+        "7,345 of 10,000"
        ],
        [
-        "Start-ups matched",
-        41,
-        0
+        "Users of technology hubs",
+        68,
+        0,
+        "8,204 of 12,000"
        ],
        [
         "Syrians with new income",
         11,
-        1
+        1,
+        "163 of 1,500"
        ]
       ],
       "progress":true,
-      "title":"Share of final target, September 2026",
+      "title":"Reached by September 2026, against the final target",
       "type":"bars",
       "unit":"%"
      },
@@ -924,15 +939,15 @@
    "reads":[
     [
      "72%",
-     "of the money is in two projects that are not yet built: the National Water Carrier and the railway"
+     "of the total programme money is in two projects that are not yet built: the National Water Carrier and the railway"
     ],
     [
      "3 of 11",
-     "are working well: cash transfers, electricity and the As-Samra wastewater plant"
+     "programmes are working well: cash transfers, electricity and the As-Samra wastewater plant"
     ],
     [
      "3.8%",
-     "paid out on the water loss project after three years: the slowest among those that publish spending"
+     "of the water loss project's money was paid out in three years: the slowest among those that publish spending"
     ]
    ],
    "reports":{
@@ -951,7 +966,7 @@
       ],
       [
        "63%",
-       "of it expected from private investors"
+       "of that investment is expected from private investors"
       ]
      ],
      "visual":{
@@ -987,7 +1002,7 @@
         1
        ]
       ],
-      "title":"Priority investment to 2030",
+      "title":"Priority investment needed by 2030",
       "type":"bars",
       "unit":"US$M"
      }
@@ -1007,7 +1022,7 @@
       ],
       [
        "US$1.49bn",
-       "yearly on the ambitious path"
+       "yearly power investment needed on the ambitious path"
       ]
      ],
      "visual":{
@@ -1075,7 +1090,7 @@
         1
        ]
       ],
-      "title":"Official financing with no lender yet",
+      "title":"Official financing with no lender yet, by year",
       "type":"cols",
       "unit":"US$M"
      }
@@ -1198,11 +1213,11 @@
      "stats":[
       [
        "17 points",
-       "fall in low performers in science since 2022"
+       "drop since 2022 in the share of students below the basic level in science"
       ],
       [
        "39%",
-       "of students are in schools short of teachers, down from 57%"
+       "of students are in schools short of teachers, down from 57% in 2022"
       ]
      ],
      "visual":{
@@ -1274,7 +1289,7 @@
        "2023",
        "2025"
       ],
-      "title":"Refugee households short of food",
+      "title":"Share of refugee households short of food",
       "type":"pairs",
       "unit":"%"
      }
@@ -1282,7 +1297,7 @@
     "water-utilities-2024":{
      "hero":[
       "42 litres",
-      "billed to each person at home per day in the north, 2024"
+      "of water a day billed per person at home in the north, 2024"
      ],
      "icon":"droplet",
      "msg":"The north gets the least water, from the weakest company",
@@ -1378,7 +1393,7 @@
      "stats":[
       [
        "JOD 15",
-       "monthly food aid per person, cut from 23"
+       "of food aid per person a month, cut from JOD 23"
       ],
       [
        "69%",
@@ -1403,7 +1418,7 @@
        "Before the cuts",
        "2025"
       ],
-      "title":"Households with borderline diets",
+      "title":"Households with barely adequate diets",
       "type":"pairs",
       "unit":"%"
      }
@@ -1413,37 +1428,37 @@
     {
      "big":"9 hours a week",
      "icon":"droplet",
-     "text":"That is how long northern pipes are under pressure. Scarcity could cost up to 6.6% of GDP by 2050.",
+     "text":"Water runs in the northern networks for only about nine hours a week. Scarcity could cost up to 6.6% of GDP by 2050.",
      "title":"Water is the tightest limit"
     },
     {
      "big":"15%",
      "icon":"briefcase",
-     "text":"Share of women aged 15 to 64 in the labour force. Growth of about 3% is too slow for new jobseekers.",
+     "text":"Only 15% of women aged 15 to 64 work or look for work. Growth of about 3% a year is too slow for new jobseekers.",
      "title":"Growth is not creating enough jobs"
     },
     {
      "big":"83.6% of GDP",
      "icon":"landmark",
-     "text":"Government debt at end-2025. Grants and very low-cost loans fit best.",
+     "text":"Government debt equalled 83.6% of GDP at end-2025. Grants and very low-cost loans fit best.",
      "title":"Debt limits new borrowing"
     },
     {
      "big":"1.2% of GDP",
      "icon":"zap",
-     "text":"Their combined losses in 2025, from IMF figures.",
+     "text":"Together they lost the equal of 1.2% of GDP in 2025 (IMF figures).",
      "title":"Power and water companies lose money"
     },
     {
      "big":"26%",
      "icon":"graduation",
-     "text":"Share of 15-year-old students who reach the basic reading level.",
+     "text":"Only 26% of 15-year-old students reach the basic reading level. The OECD average is 69%.",
      "title":"Access is wide, quality lags"
     },
     {
      "big":"2 in 3 refugees",
      "icon":"users",
-     "text":"Live in poverty. Food aid outside the camps stopped in April 2026.",
+     "text":"Two in three live below the refugee poverty line. Food aid outside the camps stopped in April 2026.",
      "title":"Refugees are poorer as aid falls"
     }
    ]

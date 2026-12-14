@@ -29,7 +29,7 @@ const PR_T = {
   foot: d => 'Summaries in our own words; the links lead to the originals  ·  Sources read ' + d,
   title: c => c + ' active programmes and investments', coverT: 'Active programmes and investments', sumT: 'Summary',
   tone: { good:'Working well', mixed:'Mixed results', early:'Too early to judge', poor:'Far behind' },
-  didT: 'What we did', boardT: n => 'The ' + n + ' programmes we studied', factsT: 'Key facts to know', 
+  whereT: 'Where: ', didT: 'What we did', boardT: n => 'The ' + n + ' programmes we studied', factsT: 'Key facts to know', 
   found: [n => n + ' programmes', v => 'are active. Funders publish ' + v + ' of commitments to them.'], studied: [n => n + ' programmes', v => 'studied in depth. They cover the key sectors and are worth ' + v + '.'], bigSector: v => 'is the largest sector, with ' + v + ' of commitments', bigFunder: v => 'is the largest funder, with ' + v + ' of commitments',
   parts: [['Active programmes', 'What funders publish, and a closer look at the programmes that matter most.'], ['Country needs', 'What the evidence says, sector by sector, and which programmes are already at work.'], ['Funding opportunities', 'The gaps that the published results point to.']],
   today: 'Today', cols: ['Programme', 'Funder', 'Total funding', 'Share paid out', 'Start to end'], notPub: 'Not published', page: p => 'Page ' + p,
@@ -352,7 +352,11 @@ function prPdfProgramme(k, ctx, { p, b }) {
   const tall = f => { const was = k.dry; k.dry = true; const h = f(); k.dry = was; return h; };
   let y = k.top; k.rect(x, y, k.W, 0.6, tone); k.badge(ctx, b.icon, x, y, 14, tone); k.rect(k.R - cw, y, cw, 8, C.TRACK); k.rect(k.R - cw, y, 1.4, 8, tone); k.icon(ctx, PR_TICON[p.tone], k.R - cw + 3, y + 1.8, 4.4, C.DEEP); k.put(chip, k.R - cw + 9, y + 5.2, 9, true, C.DEEP);
   k.put(p.name, x + 18, y + 6.6, k.fitZ(p.name, k.W - cw - 21, 16, true), true, C.DEEP); k.put(by, x + 18, y + 12.4, k.fitZ(by, k.W - 19, 8.2), false, C.MUTE);
-  y += 18; k.put(b.msg, x, y + 4, k.fitZ(b.msg, k.W, 12, true), true, C.TEXT); y += 9.5;
+  y += 18;
+  // where it is: pin, place in bold, then the detail
+  if (b.where) { const s = '  ·  ' + b.where[1], room = k.W - 11, lead = PR_T.whereT + b.where[0]; let z = 8.4; while (z > 6 && k.width(lead, z, true) + k.width(s, z) > room) z -= 0.1;
+    k.rect(x, y - 1.5, k.W, 7, C.SOFT); k.icon(ctx, 'pin', x + 2.2, y - 0.2, 4.4, C.DEEP); k.put(lead, x + 8.6, y + 3.1, z, true, C.DEEP); k.put(s, x + 8.6 + k.width(lead, z, true), y + 3.1, z, false, C.TEXT); y += 8.5; }
+  k.put(b.msg, x, y + 4, k.fitZ(b.msg, k.W, 12, true), true, C.TEXT); y += 9.5;
   // what it is, beside the key facts
   const gl = p.glance, fact = ([a, v], yy) => Math.max(k.text(a, x + 115, yy + 0.8, 21, 6.9, { color: C.MUTE, lh:1.22 }), k.text(v, x + 137, yy + 0.8, 43, 7.1, { bold:true, lh:1.22 })) + 0.8;
   const factsH = tall(() => gl.reduce((yy, g) => fact(g, yy), 0)), e = k.text(p.what, x, label(PR_T.what, x, y, 108), 106, 8.4, { lh:1.42 });
@@ -459,9 +463,10 @@ async function prDocx(ctx) {
       grid([{ w:68, t:c[0] }, { w:28, t:c[1] }, { w:27, t:c[2] }, { w:14, t:c[3], right:true, bold:true, color: C.DEEP }, { w:12, t:c[4], right:true }, { w:15, t:c[5], right:true }, { w:16, t:PR_T.deepT, right:true, bold:true, color: C.DEEP }], big.map((x, i) => [{ t: prCut(x.title, 90), link: x.link }, x.funder, x.sector, x.usd, x.spent, x.end, dp[i] ? { t: PR_T.page(dp[i].page), go: 'p' + dp[i].n } : '']), 6.9, i => dp[i]), para([run(PR_T.cNote, 6.6, MU)], sp(5, 0))); }
 
   // one page on each programme
-  for (const { p, b, n } of P) { const tone = prTone(p.tone), vh = 56, top = { top: edge(tone, 8) }, st = { type:'steps', title: PR_T.steps, items: b.steps }; brk();
+  for (const { p, b, n } of P) { const tone = prTone(p.tone), vh = 50, top = { top: edge(tone, 8) }, st = { type:'steps', title: PR_T.steps, items: b.steps }; brk();
     const rg = await pic(42, vh, k => k.ring(b.ring, 0, 0, 42, vh), b.ring[1] + ' ' + b.ring[2]), im = await pic(129, vh, k => k.visual(b.visual, 0, 0, 128, vh), say(b.visual)), tl = await pic(180, 29, k => k.visual(st, 0, 0, 179, 29), say(st)), box = [[PR_T.good, b.done, C.good, 'check'], [PR_T.watch, b.risks, C.poor, 'alert']];
     add(tbl([[cell([para([icon(b.icon, 8, C.WHITE)], centre)], 14, { fill: tone, mid:true, m:[0, 0, 0, 0], borders: top }), cell([para([new X.Bookmark({ id:'p' + n, children: [run(p.name, p.name.length > 30 ? 13 : 15, NV)] })], { heading: X.HeadingLevel.HEADING_1 }), para([run(b.by + '  ·  ' + b.start.slice(0, 4) + ' to ' + b.end.slice(0, 4), 7, MU)], sp(1, 0))], 122, { m:[1, 0, 1, 3], borders: top }), cell([para([icon(PR_TICON[p.tone], 4, C.DEEP), run('  ' + PR_T.tone[p.tone], 8.2, Object.assign({}, NV, up(4, 8.2)))], centre)], 44, { fill: C.TRACK, mid:true, m:[0, 0, 0, 0], borders: Object.assign({ left: edge(tone, 36) }, top) })]], [14, 122, 44]),
+      ...(b.where ? [gap(4), tbl([[cell([para([icon('pin', 4, C.DEEP), run('  ' + PR_T.whereT + b.where[0], 7.6, Object.assign({}, NV, up(4, 7.6))), run('  ·  ' + b.where[1], 7.4, up(4, 7.6))])], 180, { fill: C.SOFT, mid:true, m:[0.8, 1, 0.8, 2] })]], [180])] : []),
       para([run(b.msg, b.msg.length > 68 ? 9.8 : 11.2, { bold:true })], sp(10, 9)),
       tbl([[cell([para([run(PR_T.what, 9.2, NV)], sp(0, 3)), para([run(p.what, 8.2)], { spacing: { before:0, after:0, line:272 } })], 112, { m:[0, 4, 0, 0] }), cell([para([run(PR_T.facts, 9.2, NV)], sp(0, 3)), tbl(p.glance.map(([a, v]) => [cell([para([run(a, 6.5, MU)])], 23, { m:[0.5, 0.5, 0.5, 0], borders: { top: edge(C.LINE, 4) } }), cell([para([run(v, 6.6, { bold:true })])], 45, { m:[0.5, 0, 0.5, 0.5], borders: { top: edge(C.LINE, 4) } })]), [23, 45]), gap(1)], 68, { m:[0, 0, 0, 0] })]], [112, 68]), gap(11),
       tbl([b.facts.map((t, j) => cell([para([run(t[0], t[0].length > 14 ? 9.2 : 12, NV)]), para([run(t[1], 7)], sp(2, 0))], 45, { fill: C.TILE, m:[1.2, 1, 1.4, 2.4], borders: Object.assign({ top: edge(C.GOLD, 14) }, sep(j)) }))], W4), gap(13),

@@ -1282,5 +1282,41 @@
   "item":"isdb-food-security",
   "note":"Islamic Development Bank annual report 2023, chapter 1",
   "url":"https://2023.ar.isdb.org/wp-content/uploads/2024/04/IsDB_AR23_Chapter1_EN_v2.pdf"
+ },
+ {
+  "claim":"Location: Design contracts in Irbid, Jerash, Ajloun and Mafraq (Safawi)",
+  "item":"water-efficiency",
+  "note":"Yarmouk Water Company procurement plan, 2026: contracts YWC-005, 011, 015, 101 and the Zumleh to Zaatari pipeline",
+  "url":"https://documents1.worldbank.org/curated/en/099042926081533319/pdf/P176619-1c207bdc-8ff6-4143-ae6e-dc544f661a74.pdf"
+ },
+ {
+  "claim":"Location: Design contracts in Karak, Tafilah and Ma'an",
+  "item":"water-efficiency",
+  "note":"Aqaba Water Company procurement plan, 17 December 2025: contracts AWC-018, 020, 022, under implementation",
+  "url":"https://documents1.worldbank.org/curated/en/099121725073519224/pdf/P176619-fcce3f39-a62e-4f73-a222-f48d7e1d925d.pdf"
+ },
+ {
+  "claim":"Location: Technology hubs in Marka (Amman), Irbid and Aqaba",
+  "item":"youth-technology-jobs",
+  "note":"Implementation report, 29 November 2026, section 4.1",
+  "url":"https://documents.worldbank.org/curated/en/099112926124040003/pdf/P170669-0b2912a7-e4a4-4c4e-8439-e9a8eecb0c8e.pdf"
+ },
+ {
+  "claim":"Location: Added school meals in Mafraq, Irbid and the Azraq and Zaatari camps",
+  "item":"masar-education",
+  "note":"Additional financing paper, subcomponent 1(a)(iii)",
+  "url":"https://documents.worldbank.org/curated/en/099061925085596554/pdf/P503369-49d86b99-2037-4596-900f-e98817229ad7.pdf"
+ },
+ {
+  "claim":"Location: Digital Health Centre linked to 12 public hospitals, including Ramtha, Tafileh, Mafraq, Maan and Iman-Ajloun",
+  "item":"health-sector-reform",
+  "note":"Jordan Times, reporting Petra",
+  "url":"https://jordantimes.com/news/local/health-digital-economy-ministries-expand-digital-health-centre-services"
+ },
+ {
+  "claim":"Location: Two main camps, Zaatari and Azraq; 81% live outside camps, mainly in and around Amman, Irbid and Mafraq",
+  "item":"refugee-cash-food",
+  "note":"UNHCR socio-economic survey, May 2026",
+  "url":"https://www.unhcr.org/sites/default/files/2026-06/2026-vaf-socio-economic-survey-on-refugees-in-Jordan.pdf"
  }
 ]

@@ -225,6 +225,7 @@
    ],
    "programmes":{
     "isdb-food-security":{
+     "where":["All Jordan","cold store in the northern Jordan Valley, central laboratories in Amman"],
      "ids":["XM-DAC-46025-ISDB-JOR1038"],
  "by": "Islamic Development Bank",
  "done": [
@@ -327,6 +328,7 @@
 }
 ,
     "ardi-agriculture":{
+     "where":["All Jordan","community rainwater storage is in the Badia drylands"],
      "ids":["44000-P167946"],
      "funder":"World Bank, trust funds",
      "by":"World Bank, with two trust funds",
@@ -450,6 +452,7 @@
      }
     },
     "as-samra":{
+     "where":["Zarqa governorate","plant at As-Samra, treating wastewater from Amman and Zarqa"],
      "funder":"US Government",
      "by":"US Government, Veolia and Morganti, Arab Bank-led lenders",
      "done":[
@@ -560,6 +563,7 @@
      }
     },
     "electricity-efficiency":{
+     "where":["All Jordan","the national transmission grid and electricity users across the country"],
      "ids":["44000-P171296"],
      "funder":"World Bank",
      "by":"World Bank, with the power company NEPCO",
@@ -672,6 +676,7 @@
      }
     },
     "health-sector-reform":{
+     "where":["All Jordan","remote care links 12 public hospitals, including Ramtha, Mafraq, Ajloun, Tafilah and Ma'an"],
      "ids":["44000-P508781"],
      "funder":"World Bank, trust fund",
      "by":"World Bank, with a parallel Abu Dhabi Fund grant",
@@ -779,6 +784,7 @@
      }
     },
     "masar-education":{
+     "where":["All Jordan","added school meals go to Mafraq, Irbid and the Zaatari and Azraq refugee camps"],
      "ids":["44000-P503369"],
      "funder":"World Bank, trust funds",
      "by":"World Bank, with grants from three trust funds",
@@ -902,6 +908,7 @@
      }
     },
     "naf-cash-transfers":{
+     "where":["All Jordan","cash goes to eligible households across the country"],
      "ids":["44000-P173974","44000-P508708"],
      "funder":"World Bank, UK",
      "by":"World Bank, Government of Jordan and the UK",
@@ -1018,6 +1025,7 @@
      }
     },
     "refugee-cash-food":{
+     "where":["Zaatari camp (Mafraq) and Azraq camp (Zarqa)","and towns, mainly Amman, Irbid and Mafraq"],
      "ids":["XM-DAC-41140-JO03.01.011.URT1"],
      "funder":"WFP and UNHCR donors",
      "by":"WFP and UNHCR, with many donors",
@@ -1137,6 +1145,7 @@
      }
     },
     "uae-jordan-railway":{
+     "where":["Aqaba, Ma'an and Karak governorates","from the mines at Shidiya and Ghor Al Safi to the port of Aqaba"],
      "funder":"Abu Dhabi (L'IMAD) and Jordan",
      "by":"L'IMAD (Abu Dhabi) with four Jordanian bodies",
      "done":[
@@ -1239,6 +1248,7 @@
      }
     },
     "water-carrier":{
+     "where":["Aqaba to Amman","desalination plant on the Gulf of Aqaba, pipeline north to the capital"],
      "ids":["US-GOV-1-278-26-SO-G2GGR-S-NEARFA-0001"],
      "funder":"US DFC, Jordan, EBRD and others",
      "by":"Meridiam and SUEZ, with US, European and World Bank Group lenders",
@@ -1360,6 +1370,7 @@
      }
     },
     "water-efficiency":{
+     "where":["Irbid, Jerash, Ajloun, Mafraq, Karak, Tafilah, Ma'an","design contracts signed or in procurement"],
      "ids":["44000-P176619"],
      "funder":"World Bank, AFD, trust fund",
      "by":"World Bank, Global Concessional Financing Facility and AFD",
@@ -1471,6 +1482,7 @@
      }
     },
     "youth-technology-jobs":{
+     "where":["Amman (Marka), Irbid and Aqaba","the three technology hubs; training and job support are nationwide"],
      "ids":["44000-P170669"],
      "funder":"World Bank, trust fund",
      "by":"World Bank and the Global Concessional Financing Facility",

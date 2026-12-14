@@ -117,6 +117,7 @@ const DK = (() => {
     alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
     plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
     clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   };
   const MAP_SLOTS = { country: { w:6.0, h:4.3 }, region: { w:7.55, h:5.35 }, sub: { w:7.3, h:5.08 }, focus: { w:4.6, h:5.3 }, atlas: { w:3.2, h:4.35 } };
   // Fit an image of the given width/height ratio inside a box, centred, without distortion

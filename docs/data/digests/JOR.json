@@ -151,7 +151,7 @@
    ],
    "explored":[
     "2 databases",
-    "searched for active programmes: IATI, where funders publish their work, and World Bank projects. We also read 10 main reports."
+    "searched for active programmes: IATI, where funders publish their work, and World Bank projects."
    ],
    "headline":"US$12.6bn of programmes is under way, but 72% of it sits in two projects that are not yet built. The quickest gains are in smaller grants that unblock delivery.",
    "headlineNote":"The two totals are separate counts. US$12.6bn adds up ten of the 11 programmes, without the yearly refugee appeal, and includes private money.",
@@ -220,6 +220,7 @@
    ],
    "programmes":{
     "ardi-agriculture":{
+     "funder":"World Bank, trust funds",
      "by":"World Bank, with two trust funds",
      "done":[
       [
@@ -341,6 +342,7 @@
      }
     },
     "as-samra":{
+     "funder":"US Government",
      "by":"US Government, Veolia and Morganti, Arab Bank-led lenders",
      "done":[
       [
@@ -450,6 +452,7 @@
      }
     },
     "electricity-efficiency":{
+     "funder":"World Bank",
      "by":"World Bank, with the power company NEPCO",
      "done":[
       [
@@ -560,6 +563,7 @@
      }
     },
     "health-sector-reform":{
+     "funder":"World Bank, trust fund",
      "by":"World Bank, with a parallel Abu Dhabi Fund grant",
      "done":[
       [
@@ -665,6 +669,7 @@
      }
     },
     "masar-education":{
+     "funder":"World Bank, trust funds",
      "by":"World Bank, with grants from three trust funds",
      "done":[
       [
@@ -786,6 +791,7 @@
      }
     },
     "naf-cash-transfers":{
+     "funder":"World Bank, UK",
      "by":"World Bank, Government of Jordan and the UK",
      "done":[
       [
@@ -900,6 +906,7 @@
      }
     },
     "refugee-cash-food":{
+     "funder":"WFP and UNHCR donors",
      "by":"WFP and UNHCR, with many donors",
      "done":[
       [
@@ -1017,6 +1024,7 @@
      }
     },
     "uae-jordan-railway":{
+     "funder":"Abu Dhabi (L'IMAD) and Jordan",
      "by":"L'IMAD (Abu Dhabi) with four Jordanian bodies",
      "done":[
       [
@@ -1118,6 +1126,7 @@
      }
     },
     "water-carrier":{
+     "funder":"US DFC, Jordan, EBRD and others",
      "by":"Meridiam and SUEZ, with US, European and World Bank Group lenders",
      "done":[
       [
@@ -1237,6 +1246,7 @@
      }
     },
     "water-efficiency":{
+     "funder":"World Bank, AFD, trust fund",
      "by":"World Bank, Global Concessional Financing Facility and AFD",
      "done":[
       [
@@ -1346,6 +1356,7 @@
      }
     },
     "youth-technology-jobs":{
+     "funder":"World Bank, trust fund",
      "by":"World Bank and the Global Concessional Financing Facility",
      "done":[
       [
@@ -1466,6 +1477,18 @@
       "unit":"%"
      }
     }
+   },
+   "reading":{
+    "wb-economic-outlook":["Macro Poverty Outlook: Jordan","growth and poverty"],
+    "imf-fifth-review":["Fifth review of the IMF programme","debt and public finances"],
+    "jpfhs-2023":["Population and Family Health Survey 2023","health and nutrition"],
+    "pisa-2025":["PISA 2025: Jordan results","learning at age 15"],
+    "jobs-panel-survey-2025":["Labor Market Panel Survey 2025","jobs"],
+    "ccdr":["Country Climate and Development Report","climate and water"],
+    "water-utilities-2024":["Water Utilities Monitoring Report 2024","water supply"],
+    "unhcr-vaf-2026":["Socio-Economic Survey on Refugees 2026","refugee living conditions"],
+    "wfp-cost-of-inaction":["Cost of Inaction: Impact of WFP Assistance Cuts","food aid"],
+    "energy-strategy-2035":["Energy Sector Strategy 2025–2035","energy"]
    },
    "sectors":[
     {

@@ -1,7 +1,8 @@
 /* programme_report.js — "Active programmes and investment" report, as PDF or Word.
  *
  * A visual briefing: every page leads with its message, then a chart, then a few short points.
- *   page 1      summary, kept light: main message, what we did, status of the programmes, key facts
+ *   page 1      title page
+ *   page 2      summary: main message, what we did, reports read, programmes by sector, key facts
  *   part 1      Active programmes: what funders publish (docs/data/programmes/{ISO3}.json), the studied programmes compared, one page each
  *   part 2      Country needs: one page a sector (two charts, the programmes at work, where money would help)
  *   part 3      Where a new funder adds most
@@ -20,18 +21,17 @@
 
 const PR_DOCX_URL = 'https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';
 const PR_C = { NAVY:'14365A', ORANGE:'F5722E', LINK:'1B74C5', TILE:'F1F5FB', LINE:'C9CED6', TEXT:'1A1A1A', MUTE:'5A5F66', BLUE:'2079D8', PALE:'A3B8D1', TRACK:'DFE7F1', WHITE:'FFFFFF', SOFT:'DDEFE1', good:'0A7D28', mixed:'B86A00', early:'4A6785', poor:'B3261E' };
-const PR_TONES = ['good', 'mixed', 'early', 'poor'];
 const PR_TICON = { good:'check', mixed:'trend', early:'clock', poor:'alert' };
 
 const PR_T = {
-  running: c => c.toUpperCase() + '  ·  ACTIVE PROGRAMMES AND INVESTMENT',
+  running: c => c.toUpperCase() + '  ·  ACTIVE PROGRAMMES AND INVESTMENTS',
   foot: d => 'Summaries in our own words; the links lead to the originals  ·  Sources read ' + d,
-  title: c => c + ': active programmes and investment', sub: d => 'Summary  ·  ' + d,
+  title: c => c + ' active programmes and investments', coverT: 'Active programmes and investments', sumT: 'Summary', readT: n => 'The ' + n + ' main reports we read',
   tone: { good:'Working well', mixed:'Mixed results', early:'Too early to judge', poor:'Far behind' },
   didT: 'What we did', boardT: n => 'The ' + n + ' programmes we studied', factsT: 'Key facts to know', 
   found: [n => n + ' programmes', v => 'are active. Funders publish ' + v + ' of commitments to them.'], studied: [n => n + ' programmes', v => 'studied in depth: the most significant ones, worth ' + v + '.'], bigSector: v => 'is the largest sector, with ' + v + ' of commitments', bigFunder: v => 'is the largest funder, with ' + v + ' of commitments',
   parts: [['Active programmes', 'What funders publish, and a closer look at the programmes that matter most.'], ['Country needs', 'What the evidence says, sector by sector, and which programmes are already at work.'], ['Where a new funder adds most', 'The gaps that the published results point to.']],
-  today: 'Today', cols: ['Programme', 'Our verdict', 'Total funding', 'Share paid out', 'Start to end'], notPub: 'Not published', page: p => 'Page ' + p,
+  today: 'Today', cols: ['Programme', 'Funder', 'Total funding', 'Share paid out', 'Start to end'], notPub: 'Not published', page: p => 'Page ' + p,
   openT: 'Where a new funder adds most', openS: 'Six gaps that the published results point to, and how to fill each one.', how: 'How', leave: 'Leave to others', commonT: 'What the programmes that work have in common',
   source: 'Source: ', workT: 'Programmes at work', gapT: 'Where more money would help', funding: (n, v) => 'Funders publish ' + n + ' active programmes here, worth ' + v,
   srcPT: 'Sources', srcPS: 'Who we looked at, and the reports behind these pages.',
@@ -85,22 +85,24 @@ async function buildProgrammeReport(opts) {
   const D = opts.digest, B = D.brief, reg = prRegister(opts.register, D.names);
   if (!B) throw new Error('The report content for this country is not ready yet');
   const R = D.reports;
-  // programme pages follow the order of the page 1 table: by verdict
-  const P = PR_TONES.flatMap(t => D.programmes.filter(p => p.tone === t)).map((p, i) => ({ p, b: B.programmes[p.id], n: i + 1 }));
-  // page numbers: summary, then each part after its title page
-  let pg = 3; const regPage = reg ? pg++ : 0, leftPage = pg++; P.forEach(x => { x.page = pg++; x.sector = (B.sectors.find(s => s.programmes.includes(x.p.id)) || {}).name || ''; });
+  // programmes are listed by sector, in the order of the needs pages, and carry the icon of their sector
+  const secOf = id => B.sectors.find(s => s.programmes.includes(id)) || {}, inSec = B.sectors.flatMap(s => s.programmes), D1 = D.programmes;
+  const P = [...inSec.map(id => D1.find(p => p.id === id)).filter(Boolean), ...D1.filter(p => !inSec.includes(p.id))].map((p, i) => { const s = secOf(p.id), b = B.programmes[p.id]; return { p, b: Object.assign({}, b, { icon: s.icon || b.icon }), sector: s.name || '', n: i + 1 }; });
+  // page numbers: cover, summary, then each part after its title page
+  let pg = 4; const regPage = reg ? pg++ : 0, leftPage = pg++; P.forEach(x => { x.page = pg++; });
   const src = v => { if (Array.isArray(v)) return v; const r = R.find(q => q.id === v); return [r.org + ', ' + r.year, r.links[0]]; }, needPage = pg++;
   const S = B.sectors.map(s => { const d = reg ? reg.dac.filter(q => s.dac.includes(String(q[0]))) : [], n = d.reduce((a, q) => a + q[1], 0), v = d.reduce((a, q) => a + q[2], 0);
     return Object.assign({}, s, { page: pg++, charts: s.charts.map(c => Object.assign({}, c, { src: src(c.src) })), list: s.programmes.map(id => P.find(x => x.p.id === id)).filter(Boolean), funding: n ? PR_T.funding(n, prUsd(v)) : '' }); });
   const openDiv = pg++, openPage = pg++, srcPage = pg, part = (i, page, items) => ({ n: i + 1, t: PR_T.parts[i][0], s: PR_T.parts[i][1], page, items });
-  const parts = [part(0, 2, [...(reg ? [{ icon:'trend', t: PR_T.cTitle, page: regPage }] : []), { icon:'check', t: PR_T.leftT, page: leftPage }, ...P.map(x => ({ icon: x.b.icon, t: x.p.name, tone: x.p.tone, page: x.page }))]),
+  const parts = [part(0, 3, [...(reg ? [{ icon:'trend', t: PR_T.cTitle, page: regPage }] : []), { icon:'check', t: PR_T.leftT, page: leftPage }, ...P.map(x => ({ icon: x.b.icon, t: x.p.name, tone: x.p.tone, page: x.page }))]),
     part(1, needPage, S.map(s => ({ icon: s.icon, t: s.name, page: s.page }))), part(2, openDiv, B.openings.map(o => ({ icon: o.icon, t: o.title, page: openPage })))];
   const steps = [['landmark', ...B.explored], ...(reg ? [['trend', PR_T.found[0](reg.count), PR_T.found[1](prUsd(reg.total))]] : []), ['check', PR_T.studied[0](P.length), PR_T.studied[1](B.studiedUsd)]];
   const facts = [...(reg ? [['coins', reg.funders[0][0], PR_T.bigFunder(prUsd(reg.funders[0][2]))], ['building', reg.sectors[0][0], PR_T.bigSector(prUsd(reg.sectors[0][2]))]] : []), ...B.keyFacts];
   const year = new Date(D.asOf + (/^\d{4}-\d\d-\d\d$/.test(D.asOf) ? 'T12:00:00Z' : '')).getFullYear() || new Date().getFullYear();
   const icons = {}; if (typeof repIcons === 'function') for (const c of ['FFFFFF', PR_C.NAVY, PR_C.ORANGE, PR_C.BLUE]) icons[c] = await repIcons(c).catch(() => ({}));
-  const ctx = { country: opts.country, D, B, R, P, reg, icons, S, parts, steps, facts, srcPage, asOf: D.asOf, from: year - 6, to: Math.min(year + 11, Math.max(...P.map(x => +x.b.end.slice(0, 4)))) + 1,
-    now: year + (new Date().getFullYear() === year ? new Date().getMonth() / 12 : 0.9), maxUsd: Math.max(...P.map(x => x.b.usd)), board: PR_TONES.map(t => [t, P.filter(x => x.p.tone === t)]).filter(g => g[1].length) };
+  const reads = R.map(x => ({ t: B.reading[x.id][0], s: x.org + ', ' + x.year + '  ·  ' + B.reading[x.id][1], link: x.links[0] }));
+  const ctx = { reads, country: opts.country, D, B, R, P, reg, icons, S, parts, steps, facts, srcPage, asOf: D.asOf, from: year - 6, to: Math.min(year + 11, Math.max(...P.map(x => +x.b.end.slice(0, 4)))) + 1,
+    now: year + (new Date().getFullYear() === year ? new Date().getMonth() / 12 : 0.9), maxUsd: Math.max(...P.map(x => x.b.usd)) };
   const fonts = await prLoadFonts();
   return opts.fmt === 'docx' ? prDocx(ctx) : prPdf(ctx, fonts);
 }
@@ -255,7 +257,7 @@ async function prPdf(ctx, fonts) {
   const page = () => { if (!first) doc.addPage(); first = false; prPdfFrame(k, ctx, doc.getNumberOfPages()); };
   const head = (t, s) => { let y = k.text(t, k.L, k.top, k.W, 16, { bold:true, color: PR_C.NAVY }); y = k.text(s, k.L, y + 0.2, k.W, 8.6, { color: PR_C.MUTE }) + 1.5; k.rect(k.L, y, k.W, 0.5, PR_C.ORANGE); return y + 3.5; };
   const divider = i => { page(); prPdfDivider(k, ctx, ctx.parts[i]); };
-  page(); prPdfSummary(k, ctx);
+  page(); prPdfCover(k, ctx); page(); prPdfSummary(k, ctx);
   divider(0); if (ctx.reg) { page(); prPdfRegister(k, ctx, head(PR_T.cTitle, PR_T.cSub(ctx.reg.count, prDate(ctx.reg.asOf)))); }
   page(); prPdfLeft(k, ctx, head(PR_T.leftT, PR_T.leftS));
   P.forEach(x => { page(); prPdfProgramme(k, ctx, x); });
@@ -270,20 +272,26 @@ function prPdfFrame(k, ctx, n) {
   const t = String(n); k.put(t, k.R - k.width(t, 6.6), 291.6, 6.6, false, PR_C.MUTE);
 }
 const prSub = (k, t, y, z) => k.text(t, k.L, y, k.W, z || 10.6, { bold:true, color: PR_C.NAVY }) + 1.6;
-// page 1, kept light: main message, what we did in three steps, status of the programmes, key facts
+function prPdfCover(k, ctx) {
+  const C = PR_C; k.rect(0, 0, 210, 297, C.NAVY); k.rect(0, 0, 6, 297, C.ORANGE);
+  const y = k.text(ctx.country, 22, 104, 166, k.fitZ(ctx.country, 166, 48, true), { bold:true, color: C.WHITE }); k.rect(22, y + 5, 34, 1.2, C.ORANGE);
+  k.text(PR_T.coverT, 22, y + 13, 166, 21, { color: C.WHITE, lh:1.3 }); k.put(ctx.asOf, 22, 270, 10.5, false, 'C9D6E6');
+}
+// summary, kept light: main message, what we did, reports read, programmes by sector, key facts
 function prPdfSummary(k, ctx) {
-  const { B, P } = ctx, C = PR_C, ttl = PR_T.title(ctx.country), n = ctx.steps.length, w = (k.W - (n - 1) * 8) / n;
-  let y = k.text(ttl, k.L, k.top + 1, k.W, k.fitZ(ttl, k.W, 18, true), { bold:true, color: C.NAVY });
-  y = k.text(PR_T.sub(ctx.asOf), k.L, y + 0.2, k.W, 8.8, { color: C.MUTE }) + 3;
-  k.dry = true; const hh = k.text(B.headline, 0, 0, k.W - 14, 12.4, { bold:true, lh:1.4 }) + 8; k.dry = false;
-  k.rect(k.L, y, k.W, hh, C.NAVY); k.rect(k.L, y, 2, hh, C.ORANGE); k.text(B.headline, k.L + 8, y + 4, k.W - 14, 12.4, { bold:true, color: C.WHITE, lh:1.4 }); y += hh + 7;
-  y = prSub(k, PR_T.didT, y, 11.5);
-  ctx.steps.forEach(([ic, big, t], i) => { const x = k.L + i * (w + 8); k.rect(x, y, w, 35, C.TILE); k.rect(x, y, w, 0.9, C.ORANGE); k.icon(ctx, ic, x + 4, y + 3.6, 6, C.BLUE); k.put(big, x + 4, y + 16.4, k.fitZ(big, w - 7, 17, true), true, C.NAVY); k.text(t, x + 4, y + 18.8, w - 7, 7.7, { lh:1.3 });
-    if (i) k.poly([[x - 5.6, y + 14.5], [x - 2.4, y + 17.5], [x - 5.6, y + 20.5]], C.ORANGE); }); y += 36.5;
-  if (B.headlineNote) y = k.text(B.headlineNote, k.L, y, k.W, 6.8, { color: C.MUTE }); y = prPdfBoard(k, ctx, prSub(k, PR_T.boardT(P.length), y + 6, 11.5));
-  y = prSub(k, PR_T.factsT, y + 7, 11.5); const fw = (k.W - 5) / 2, fh = 16.5;
-  ctx.facts.forEach(([ic, big, t], i) => { const x = k.L + (i % 2) * (fw + 5), yy = y + Math.floor(i / 2) * (fh + 3); k.rect(x, yy, fw, fh, C.TILE); k.rect(x, yy, 0.9, fh, C.ORANGE); k.icon(ctx, ic, x + 4, yy + 4.8, 7, C.BLUE); k.put(big, x + 14.5, yy + 6.4, k.fitZ(big, fw - 17, 12.5, true), true, C.NAVY); k.text(t, x + 14.5, yy + 8.1, fw - 16, 7.6, { lh:1.28 }); });
-  y = 281; let x = k.L; ctx.parts.forEach((p, i) => { const t = p.t + '  ' + p.page, z = 7.8; if (i) { k.put('·', x, y, z, true, C.MUTE); x += 4; } k.put(t, x, y, z, true, C.LINK); k.d.link(x, y - 3.4, k.width(t, z, true), 5, { pageNumber: p.page }); x += k.width(t, z, true) + 4; });
+  const { B, P } = ctx, C = PR_C, n = ctx.steps.length, w = (k.W - (n - 1) * 8) / n;
+  let y = k.text(PR_T.sumT, k.L, k.top, k.W, 16, { bold:true, color: C.NAVY }) + 2;
+  k.dry = true; const hh = k.text(B.headline, 0, 0, k.W - 14, 11.8, { bold:true, lh:1.36 }) + 7; k.dry = false;
+  k.rect(k.L, y, k.W, hh, C.NAVY); k.rect(k.L, y, 2, hh, C.ORANGE); k.text(B.headline, k.L + 8, y + 3.5, k.W - 14, 11.8, { bold:true, color: C.WHITE, lh:1.36 }); y += hh + 5;
+  y = prSub(k, PR_T.didT, y, 11); const z = Math.min(...ctx.steps.map(q => k.fitZ(q[1], w - 15, 14, true)));
+  ctx.steps.forEach(([ic, big, t], i) => { const x = k.L + i * (w + 8); k.rect(x, y, w, 24, C.TILE); k.rect(x, y, w, 0.9, C.ORANGE); k.icon(ctx, ic, x + 3.4, y + 3.4, 5.6, C.BLUE); k.put(big, x + 11.4, y + 7.9, z, true, C.NAVY); k.text(t, x + 3.4, y + 10.8, w - 5.5, 7.4, { lh:1.3 });
+    if (i) k.poly([[x - 5.6, y + 9], [x - 2.4, y + 12], [x - 5.6, y + 15]], C.ORANGE); }); y += 25.2;
+  if (B.headlineNote) y = k.text(B.headlineNote, k.L, y, k.W, 6.6, { color: C.MUTE });
+  y = prSub(k, PR_T.readT(ctx.reads.length), y + 4.5, 11); const half = Math.ceil(ctx.reads.length / 2), cw = (k.W - 6) / 2;
+  ctx.reads.forEach((q, i) => { const x = k.L + (i < half ? 0 : cw + 6), yy = y + (i % half) * 7.6; k.line(x, yy, x + cw, C.LINE, 0.2); k.put(q.t, x, yy + 3.2, k.fitZ(q.t, cw, 7.6, true), true, C.LINK); k.put(q.s, x, yy + 6.3, k.fitZ(q.s, cw, 6.6), false, C.MUTE); k.d.link(x, yy, cw, 7.2, { url: q.link }); }); y += half * 7.6;
+  y = prPdfBoard(k, ctx, prSub(k, PR_T.boardT(P.length), y + 4, 11));
+  y = prSub(k, PR_T.factsT, y + 5, 11); const fw = (k.W - (ctx.facts.length - 1) * 3) / ctx.facts.length, fz = Math.min(...ctx.facts.map(f => k.fitZ(f[1], fw - 5, 11.5, true)));
+  ctx.facts.forEach(([, big, t], i) => { const x = k.L + i * (fw + 3); k.rect(x, y, fw, 23, C.TILE); k.rect(x, y, fw, 0.8, C.ORANGE); k.put(big, x + 2.6, y + 6, fz, true, C.NAVY); k.text(t, x + 2.6, y + 7.8, fw - 4.4, 7, { lh:1.27 }); });
 }
 // full-page title before each part, with what is in it
 function prPdfDivider(k, ctx, part) {
@@ -293,14 +301,15 @@ function prPdfDivider(k, ctx, part) {
     if (it.tone) k.chip(it.tone, 140, m - 2.4, 29); const p = String(it.page); k.put(p, 188 - k.width(p, 10.5, true), m + 1.3, 10.5, true, C.ORANGE); k.d.link(22, y, 166, rh, { pageNumber: it.page }); y += rh; });
   k.line(22, y, 188, '3A5A80', 0.25);
 }
-// page 1 table: the studied programmes, each with its sector above its name
-const PR_BX = [15, 74, 103, 133, 164];                    // columns: programme, verdict, funding, paid out, dates
+// summary table: the studied programmes by sector, each with its sector above its name
+const PR_BX = [15, 74, 103, 133, 164];                    // columns: programme, funder, funding, paid out, dates
 function prPdfBoard(k, ctx, y) {
   const C = PR_C; PR_T.cols.forEach((c, i) => k.put(c, PR_BX[i], y + 1.8, 7.2, true, C.MUTE));
   const tx = PR_BX[4] + 31 - k.width(PR_T.today, 6.4); k.rect(tx - 1.4, y - 0.4, 0.4, 2.6, C.ORANGE); k.put(PR_T.today, tx, y + 1.8, 6.4, false, C.MUTE); y += 3.4;
-  const rows = ctx.board.flatMap(([t, l]) => l.map(q => [t, q])), rh = Math.min(9.8, 97 / rows.length);
-  rows.forEach(([t, q]) => { k.line(k.L, y, k.R, C.LINE, 0.2); const m = y + (rh - 7.6) / 2; k.icon(ctx, q.b.icon, k.L + 0.6, m + 1.2, 5, C.NAVY); k.put(q.sector, k.L + 7.6, m + 2.6, 6.4, false, C.MUTE); k.put(q.p.name, k.L + 7.6, m + 6.3, k.fitZ(q.p.name, 50, 7.9, true), true, C.NAVY);
-    k.chip(t, PR_BX[1], m + 1.4, 26); k.size(q.b, ctx.maxUsd, PR_BX[2], m, 26); k.paid(q.b, PR_BX[3], m, 26); k.span(ctx, q.b, prTone(t), PR_BX[4], m, 31); k.d.link(k.L, y, k.W, rh, { pageNumber: q.page }); y += rh; });
+  const rh = Math.min(9.4, 90 / ctx.P.length);
+  ctx.P.forEach((q, i) => { const first = !i || ctx.P[i - 1].sector !== q.sector; k.line(first ? k.L : k.L + 7.6, y, k.R, first ? C.MUTE : C.LINE, first ? 0.3 : 0.2); const m = y + (rh - 7.6) / 2, f = k.wrap(q.b.funder, 27, 7);
+    k.icon(ctx, q.b.icon, k.L + 0.6, m + 1.2, 5, C.NAVY); k.put(q.sector, k.L + 7.6, m + 2.6, 6.4, false, C.MUTE); k.put(q.p.name, k.L + 7.6, m + 6.3, k.fitZ(q.p.name, 50, 7.9, true), true, C.NAVY);
+    f.slice(0, 2).forEach((l, j) => k.put(l, PR_BX[1], m + (f.length > 1 ? 3 : 4.7) + j * 3.2, 7, false, C.TEXT)); k.size(q.b, ctx.maxUsd, PR_BX[2], m, 26); k.paid(q.b, PR_BX[3], m, 26); k.span(ctx, q.b, C.BLUE, PR_BX[4], m, 31); k.d.link(k.L, y, k.W, rh, { pageNumber: q.page }); y += rh; });
   k.line(k.L, y, k.R, C.LINE, 0.2); return y;
 }
 function prPdfOpen(k, ctx, y) {
@@ -402,7 +411,7 @@ async function prDocx(ctx) {
   // m = cell margins in mm: top, right, bottom, left
   const cell = (children, w, o) => { o = o || {}; const m = o.m || [0.8, 1.2, 0.8, 1.8]; return new X.TableCell({ children, width: { size: prMm(w), type: X.WidthType.DXA }, margins: { top: prMm(m[0]), right: prMm(m[1]), bottom: prMm(m[2]), left: prMm(m[3]) }, borders: Object.assign({}, flat, o.borders), shading: o.fill ? shade(o.fill) : undefined, verticalAlign: o.mid ? X.VerticalAlign.CENTER : undefined, columnSpan: o.span }); };
   const tbl = (rows, widths) => new X.Table({ rows: rows.map(r => new X.TableRow({ cantSplit:true, tableHeader: !!r.head, height: r.h ? { value: prMm(r.h), rule: X.HeightRule.ATLEAST } : undefined, children: r.c || r })), columnWidths: widths.map(prMm), width: { size: widths.reduce((a, w) => a + prMm(w), 0), type: X.WidthType.DXA }, layout: X.TableLayoutType.FIXED, borders: noB });
-  const link = (u, t, z) => new X.ExternalHyperlink({ link: u, children: [run(t, z, { color: C.LINK })] }), jump = (id, t, z, o) => new X.InternalHyperlink({ anchor: id, children: [run(t, z, o)] });
+  const link = (u, t, z, o) => new X.ExternalHyperlink({ link: u, children: [run(t, z, Object.assign({ color: C.LINK }, o))] }), jump = (id, t, z, o) => new X.InternalHyperlink({ anchor: id, children: [run(t, z, o)] });
   const px = mm => mm * 3.7795, b64 = u => Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0));
   const icon = (key, mm, color) => { const p = (ctx.icons[color] || {})[key]; return p ? new X.ImageRun({ data: b64(p), transformation: { width: px(mm), height: px(mm) } }) : run('', 8); };
   // icon with a label on the same centre line; later lines of the label hang under its first word
@@ -420,18 +429,21 @@ async function prDocx(ctx) {
   const grid = (cols, rows, z) => tbl([{ head:true, c: cols.map(c => cell([para([run(c.t, z, WH)], c.right ? { alignment: X.AlignmentType.RIGHT } : {})], c.w, { fill: C.NAVY, m:[0.7, 1.2, 0.7, 1.5] })) },
     ...rows.map((r, ri) => cols.map((c, i) => { const v = r[i]; return cell([para([typeof v === 'object' && v ? link(v.link, v.t, z) : run(v == null ? '' : v, z, { bold: !!c.bold, color: c.color || C.TEXT })], c.right ? { alignment: X.AlignmentType.RIGHT } : {})], c.w, { fill: ri % 2 ? C.TILE : C.WHITE, m:[0.6, 1.2, 0.6, 1.5], borders: { bottom: edge(C.LINE, 4) } }); }))], cols.map(c => c.w));
 
-  // page 1, kept light: main message, what we did in three steps, status of the programmes, key facts
-  const ttl = PR_T.title(country), bd = { bottom: edge(C.LINE, 4) }, sc = PR_T.srcCols, lc = PR_T.leftCols, TOP = { top: edge(C.ORANGE, 14) };
-  add(para([run(ttl, ttl.length > 50 ? 14 : 16, NV)], { heading: X.HeadingLevel.HEADING_1 }), para([run(PR_T.sub(ctx.asOf), 8.4, MU)], sp(1, 6)));
-  add(tbl([[cell([para([run(B.headline, 12.2, WH)], { spacing: { before:0, after:0, line:300 } })], 180, { fill: C.NAVY, m:[3.6, 5, 3.6, 6], borders: { left: edge(C.ORANGE, 48) } })]], [180]), sub(PR_T.didT, 11, 4));
-  add(tbl([{ h:31, c: ctx.steps.map(([i, big, t], j) => cell([para([icon(i, 6.4, C.BLUE)]), para([run(big, 15, NV)], sp(4, 3)), para([run(t, 7.8)])], 60, { fill: C.TILE, m:[2.4, 2, 1.5, 3.4], borders: Object.assign({}, TOP, sep(j)) })) }], W3));
-  if (B.headlineNote) add(para([run(B.headlineNote, 6.5, MU)], sp(4, 0)));
-  const bw = [6, 52, 30, 30, 30, 32], rh = 7.6, rows = [PR_T.cols.map((c, i) => cell([para([run(c, 6.8, { bold:true, color: C.MUTE }), ...(i === 4 ? [run('   ▌', 5.5, { color: C.ORANGE }), run(PR_T.today, 6, MU)] : [])])], i ? bw[i + 1] : 58, { span: i ? 1 : 2, m:[0, 0, 0.4, 0], borders: bd }))];
-  for (const [t, l] of ctx.board) for (const q of l) { const im = [await pic(27, rh, k => k.chip(t, 0, 1.3, 26), PR_T.tone[t]), await pic(28, rh, k => k.size(q.b, ctx.maxUsd, 0, 0, 26), q.p.name + ': US$' + q.b.usd + 'M'), await pic(28, rh, k => k.paid(q.b, 0, 0, 26), q.b.paid == null ? PR_T.notPub : (q.b.paidNote || PR_T.cols[3]) + ' ' + q.b.paid + '%'), await pic(32, rh, k => k.span(ctx, q.b, prTone(t), 0, 0, 31), q.b.start + ' to ' + q.b.end)];
-    rows.push([cell([para([icon(q.b.icon, 4, C.NAVY)])], bw[0], { mid:true, borders: bd, m:[0.4, 0, 0.4, 0] }), cell([para([run(q.sector, 6, MU)]), para([jump('p' + q.n, q.p.name, q.p.name.length > 30 ? 6.5 : 7.3, NV)])], bw[1], { mid:true, borders: bd, m:[0.4, 0, 0.4, 0] }), ...im.map((g, i) => cell([para([g])], bw[i + 2], { mid:true, borders: bd, m:[0.4, 0, 0.4, 0] }))]); }
-  add(sub(PR_T.boardT(P.length), 11, 4), tbl(rows, bw), sub(PR_T.factsT, 11, 4));
-  const kf = []; for (let i = 0; i < ctx.facts.length; i += 2) kf.push({ h:14, c: ctx.facts.slice(i, i + 2).map(([ico, big, t], j) => cell([para(ic(ico, 5.4, C.BLUE, big, 12, NV), hang(9)), para([run(t, 7.7)], Object.assign({ indent: { left: prMm(9) } }, sp(2, 0)))], 90, { fill: C.TILE, mid:true, m:[1.4, 2, 1.4, 3], borders: Object.assign({ bottom: edge(C.WHITE, 24) }, sep(j)) })) });
-  add(tbl(kf, [90, 90]), para(ctx.parts.flatMap((p, i) => [...(i ? [run('   ·   ', 7.6, MU)] : []), jump('part' + p.n, p.t + '  ' + p.page, 7.6, { bold:true, color: C.LINK })]), sp(14, 0)));
+  // cover
+  const lb = { left: edge(C.ORANGE, 48) }, sc = PR_T.srcCols, lc = PR_T.leftCols, TOP = { top: edge(C.ORANGE, 14) }, bd = { bottom: edge(C.LINE, 4) };
+  add(tbl([{ h:250, c: [cell([para([run(country, country.length > 14 ? 30 : 44, WH)], Object.assign({ heading: X.HeadingLevel.TITLE }, sp(230, 14))), para([run(PR_T.coverT, 19, { color: C.WHITE })], sp(0, 22)), para([run(ctx.asOf, 10.5, { color:'C9D6E6' })])], 180, { fill: C.NAVY, m:[0, 8, 0, 11], borders: lb })] }], [180]));
+  // summary, kept light: main message, what we did, reports read, programmes by sector, key facts
+  add(para([run(PR_T.sumT, 15, NV)], Object.assign({ heading: X.HeadingLevel.HEADING_1, pageBreakBefore:true }, sp(0, 5))));
+  add(tbl([[cell([para([run(B.headline, 11.4, WH)], { spacing: { before:0, after:0, line:280 } })], 180, { fill: C.NAVY, m:[2.8, 5, 2.8, 6], borders: lb })]], [180]), sub(PR_T.didT, 8, 3));
+  add(tbl([ctx.steps.map(([i, big, t], j) => cell([para(ic(i, 5, C.BLUE, big, 12, NV), hang(7.5)), para([run(t, 7.2)], sp(3, 0))], 60, { fill: C.TILE, m:[1.6, 1.6, 1.4, 2.8], borders: Object.assign({}, TOP, sep(j)) }))], W3));
+  if (B.headlineNote) add(para([run(B.headlineNote, 6.4, MU)], sp(3, 0)));
+  const half = Math.ceil(ctx.reads.length / 2), rc = (q, i) => cell(q ? [para([link(q.link, q.t, 7.2, { bold:true })]), para([run(q.s, 6.1, MU)])] : [para([])], 90, { m:[0.5, 2, 0.5, i ? 2 : 0], borders: bd });
+  add(sub(PR_T.readT(ctx.reads.length), 8, 2), tbl(ctx.reads.slice(0, half).map((q, i) => [rc(q, 0), rc(ctx.reads[i + half], 1)]), [90, 90]));
+  const bw = [6, 52, 30, 30, 30, 32], rh = 7.4, rows = [PR_T.cols.map((c, i) => cell([para([run(c, 6.8, { bold:true, color: C.MUTE }), ...(i === 4 ? [run('   ▌', 5.5, { color: C.ORANGE }), run(PR_T.today, 6, MU)] : [])])], i ? bw[i + 1] : 58, { span: i ? 1 : 2, m:[0, 0, 0.4, 0], borders: { bottom: edge(C.MUTE, 6) } }))];
+  for (const [i, q] of P.entries()) { const nx = P[i + 1], o = { mid:true, m:[0.3, 0, 0.3, 0], borders: { bottom: nx && nx.sector === q.sector ? edge(C.LINE, 4) : edge(C.MUTE, 6) } };
+    const im = [await pic(28, rh, k => k.size(q.b, ctx.maxUsd, 0, 0, 26), q.p.name + ': US$' + q.b.usd + 'M'), await pic(28, rh, k => k.paid(q.b, 0, 0, 26), q.b.paid == null ? PR_T.notPub : (q.b.paidNote || PR_T.cols[3]) + ' ' + q.b.paid + '%'), await pic(32, rh, k => k.span(ctx, q.b, C.BLUE, 0, 0, 31), q.b.start + ' to ' + q.b.end)];
+    rows.push([cell([para([icon(q.b.icon, 4, C.NAVY)])], bw[0], o), cell([para([run(q.sector, 6, MU)]), para([jump('p' + q.n, q.p.name, q.p.name.length > 30 ? 6.5 : 7.3, NV)])], bw[1], o), cell([para([run(q.b.funder, 6.6)])], bw[2], Object.assign({}, o, { m:[0.3, 2, 0.3, 0] })), ...im.map((g, j) => cell([para([g])], bw[j + 3], o))]); }
+  add(sub(PR_T.boardT(P.length), 8, 3), tbl(rows, bw), sub(PR_T.factsT, 8, 3), tbl([ctx.facts.map(([, big, t], i) => cell([para([run(big, big.length > 14 ? 9 : 10, NV)]), para([run(t, 6.8)], sp(1.5, 0))], 180 / ctx.facts.length, { fill: C.TILE, m:[1.2, 1, 1.2, 2.2], borders: Object.assign({}, TOP, sep(i)) }))], ctx.facts.map(() => 180 / ctx.facts.length)));
 
   // full-page title before each part
   const divider = part => { brk(); const D = '3A5A80', it = part.items;
@@ -484,7 +496,7 @@ async function prDocx(ctx) {
     sub(PR_T.srcT, 14), grid([{ w:86, t:sc[0] }, { w:44, t:sc[1] }, { w:26, t:sc[2] }, { w:24, t:sc[3], bold:true, color: C.NAVY }], R.map(r => [{ t: r.title, link: r.links[0] }, r.org, r.year, r.reliability]), 7.8));
 
   const full = { left: -prMm(15), right: -prMm(15), firstLine: prMm(15) }, h0 = { run: { font:'Verdana', color: C.NAVY, bold:true }, paragraph: { spacing: { before:0, after:0 } } };
-  const doc = new X.Document({ title: ttl, creator:'Country Needs Dashboard', description:'Active programmes and investment',
+  const doc = new X.Document({ title: PR_T.title(country), creator:'Country Needs Dashboard', description:'Active programmes and investment',
     styles: { default: { document: { run: { font:'Verdana', size:17, color: C.TEXT } }, heading1: h0, heading2: h0 } },
     numbering: { config: [{ reference:'sq', levels: [{ level:0, format: X.LevelFormat.BULLET, text:'■', alignment: X.AlignmentType.LEFT, style: { run: { font:'Arial', size:9, color: C.MUTE }, paragraph: { indent: { left:190, hanging:190 } } } }] }] },
     sections: [{ properties: { page: { size: { width: prMm(210), height: prMm(297) }, margin: { top: prMm(14), bottom: prMm(13), left: prMm(15), right: prMm(15), header:0, footer: prMm(5) } } },

@@ -51,7 +51,7 @@
     ]
    ],
    "selection":{
-    "line":"This is not a full list. We chose these programmes because they cover the key sectors and have enough published data to study."
+    "line":"Not an exhaustive project list. Programmes selected based on sector diversity and data availability."
    },
    "considered":[
     ["Three large reform loans","Too broad","Support wide government reform, not one programme"],
@@ -158,7 +158,7 @@
     "2 databases",
     "searched for active programmes: IATI, where funders publish their work, and World Bank projects."
    ],
-   "headline":"US$12.8bn of programmes is under way, but 71% of it sits in two projects that are not yet built. The quickest gains are in smaller grants that unblock delivery.",
+   "headline":"US$12.8bn of programmes is under way, but 71% of it sits in two projects that are not yet built (National Water Carrier and UAE-Jordan railway). The quickest gains are in smaller grants that unblock delivery.",
    "headlineNote":"The two totals are separate counts. US$12.8bn adds up 11 of the 12 programmes, without the yearly refugee appeal, and includes private money.",
    "keyFacts":[
     [
@@ -1593,18 +1593,6 @@
       "unit":"%"
      }
     }
-   },
-   "reading":{
-    "wb-economic-outlook":["Macro Poverty Outlook: Jordan","growth and poverty"],
-    "imf-fifth-review":["Fifth review of the IMF programme","debt and public finances"],
-    "jpfhs-2023":["Population and Family Health Survey 2023","health and nutrition"],
-    "pisa-2025":["PISA 2025: Jordan results","learning at age 15"],
-    "jobs-panel-survey-2025":["Labor Market Panel Survey 2025","jobs"],
-    "ccdr":["Country Climate and Development Report","climate and water"],
-    "water-utilities-2024":["Water Utilities Monitoring Report 2024","water supply"],
-    "unhcr-vaf-2026":["Socio-Economic Survey on Refugees 2026","refugee living conditions"],
-    "wfp-cost-of-inaction":["Cost of Inaction: Impact of WFP Assistance Cuts","food aid"],
-    "energy-strategy-2035":["Energy Sector Strategy 2025–2035","energy"]
    },
    "sectors":[
     {

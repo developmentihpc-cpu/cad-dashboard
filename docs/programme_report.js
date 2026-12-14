@@ -27,7 +27,7 @@ const PR_TICON = { good:'check', mixed:'trend', early:'clock', poor:'alert' };
 const PR_T = {
   running: c => c.toUpperCase() + '  ·  ACTIVE PROGRAMMES AND INVESTMENTS',
   foot: d => 'Summaries in our own words; the links lead to the originals  ·  Sources read ' + d,
-  title: c => c + ' active programmes and investments', coverT: 'Active programmes and investments', sumT: 'Summary', readT: n => 'The ' + n + ' main reports we read',
+  title: c => c + ' active programmes and investments', coverT: 'Active programmes and investments', sumT: 'Summary',
   tone: { good:'Working well', mixed:'Mixed results', early:'Too early to judge', poor:'Far behind' },
   didT: 'What we did', boardT: n => 'The ' + n + ' programmes we studied', factsT: 'Key facts to know', 
   found: [n => n + ' programmes', v => 'are active. Funders publish ' + v + ' of commitments to them.'], studied: [n => n + ' programmes', v => 'studied in depth. They cover the key sectors and are worth ' + v + '.'], bigSector: v => 'is the largest sector, with ' + v + ' of commitments', bigFunder: v => 'is the largest funder, with ' + v + ' of commitments',
@@ -102,8 +102,7 @@ async function buildProgrammeReport(opts) {
   const facts = [...(reg ? [['coins', reg.funders[0][0], PR_T.bigFunder(prUsd(reg.funders[0][2]))], ['building', reg.sectors[0][0], PR_T.bigSector(prUsd(reg.sectors[0][2]))]] : []), ...B.keyFacts];
   const year = new Date(prLastDay(D.asOf) + (/^\d{4}-\d\d-\d\d$/.test(D.asOf) ? 'T12:00:00Z' : '')).getFullYear() || new Date().getFullYear();
   const icons = {}; if (typeof repIcons === 'function') for (const c of ['FFFFFF', PR_C.DEEP, PR_C.GOLD, PR_C.BLUE]) icons[c] = await repIcons(c).catch(() => ({}));
-  const reads = R.map(x => ({ t: B.reading[x.id][0], s: x.org + ', ' + x.year + '  ·  ' + B.reading[x.id][1], link: x.links[0] }));
-  const ctx = { deep, reads, country: opts.country, D, B, R, P, reg, icons, S, parts, steps, facts, srcPage, asOf: D.asOf, from: year - 6, to: Math.min(year + 11, Math.max(...P.map(x => +x.b.end.slice(0, 4)))) + 1,
+  const ctx = { deep, country: opts.country, D, B, R, P, reg, icons, S, parts, steps, facts, srcPage, asOf: D.asOf, from: year - 6, to: Math.min(year + 11, Math.max(...P.map(x => +x.b.end.slice(0, 4)))) + 1,
     now: year + (new Date().getFullYear() === year ? new Date().getMonth() / 12 : 0.9), maxUsd: Math.max(...P.map(x => x.b.usd)) };
   const fonts = await prLoadFonts();
   return opts.fmt === 'docx' ? prDocx(ctx) : prPdf(ctx, fonts);
@@ -281,16 +280,14 @@ function prPdfCover(k, ctx) {
 // summary, kept light: main message, what we did, reports read, programmes by sector, key facts
 const prLastDay = s => String(s).replace(/^\d+ to /, "");   // "8 to 14 December 2026" gives the last day
 function prPdfSummary(k, ctx) {
-  const { B, P } = ctx, C = PR_C, G = 7, n = ctx.steps.length, w = (k.W - (n - 1) * 8) / n;
+  const { B, P } = ctx, C = PR_C, G = 11, n = ctx.steps.length, w = (k.W - (n - 1) * 8) / n;
   let y = k.text(PR_T.sumT, k.L, k.top, k.W, 16, { bold:true, color: C.DEEP }) + 2;
-  k.dry = true; const hh = k.text(B.headline, 0, 0, k.W - 14, 11.8, { bold:true, lh:1.36 }) + 7; k.dry = false;
-  k.rect(k.L, y, k.W, hh, C.DEEP); k.rect(k.L, y, 2, hh, C.GOLD); k.text(B.headline, k.L + 8, y + 3.5, k.W - 14, 11.8, { bold:true, color: C.WHITE, lh:1.36 }); y += hh + G;
+  k.dry = true; const hh = k.text(B.headline, 0, 0, k.W - 14, 11.4, { bold:true, lh:1.36 }) + 7; k.dry = false;
+  k.rect(k.L, y, k.W, hh, C.DEEP); k.rect(k.L, y, 2, hh, C.GOLD); k.text(B.headline, k.L + 8, y + 3.5, k.W - 14, 11.4, { bold:true, color: C.WHITE, lh:1.36 }); y += hh + G;
   y = prSub(k, PR_T.didT, y, 11); const z = Math.min(...ctx.steps.map(q => k.fitZ(q[1], w - 15, 14, true)));
   ctx.steps.forEach(([ic, big, t], i) => { const x = k.L + i * (w + 8); k.rect(x, y, w, 22.8, C.TILE); k.rect(x, y, w, 0.9, C.GOLD); k.icon(ctx, ic, x + 3.4, y + 3.4, 5.6, C.BLUE); k.put(big, x + 11.4, y + 7.9, z, true, C.DEEP); k.text(t, x + 3.4, y + 10.8, w - 5.5, 7.4, { lh:1.3 });
     if (i) k.poly([[x - 5.6, y + 8], [x - 2.4, y + 11], [x - 5.6, y + 14]], C.GOLD); }); y += 23.9;
   if (B.headlineNote) y = k.text(B.headlineNote, k.L, y, k.W, 6.6, { color: C.MUTE });
-  y = prSub(k, PR_T.readT(ctx.reads.length), y + G - 1, 11); const half = Math.ceil(ctx.reads.length / 2), cw = (k.W - 6) / 2;
-  ctx.reads.forEach((q, i) => { const x = k.L + (i < half ? 0 : cw + 6), yy = y + (i % half) * 7.1; k.line(x, yy, x + cw, C.LINE, 0.2); k.put(q.t, x, yy + 3.2, k.fitZ(q.t, cw, 7.6, true), true, C.LINK); k.put(q.s, x, yy + 6.3, k.fitZ(q.s, cw, 6.6), false, C.MUTE); k.d.link(x, yy, cw, 7.2, { url: q.link }); }); y += half * 7.1;
   y = prSub(k, PR_T.boardT(P.length), y + G, 11); if (B.selection) y = k.text(B.selection.line, k.L, y - 0.9, k.W, 7.2, { color: C.MUTE }) + 1.8;
   y = prPdfBoard(k, ctx, y);
   y = prSub(k, PR_T.factsT, y + G, 11); const fw = (k.W - (ctx.facts.length - 1) * 3) / ctx.facts.length, fz = Math.min(...ctx.facts.map(f => k.fitZ(f[1], fw - 5, 11.5, true)));
@@ -309,7 +306,7 @@ const PR_BX = [15, 74, 103, 133, 164];                    // columns: programme,
 function prPdfBoard(k, ctx, y) {
   const C = PR_C; PR_T.cols.forEach((c, i) => k.put(c, PR_BX[i], y + 1.8, 7.2, true, C.MUTE));
   const tx = PR_BX[4] + 31 - k.width(PR_T.today, 6.4); k.rect(tx - 1.4, y - 0.4, 0.4, 2.6, C.TEXT); k.put(PR_T.today, tx, y + 1.8, 6.4, false, C.MUTE); y += 3.4;
-  const rh = Math.min(9.4, 90.5 / ctx.P.length);
+  const rh = Math.min(9.6, 115 / ctx.P.length);
   ctx.P.forEach((q, i) => { const first = !i || ctx.P[i - 1].sector !== q.sector; k.line(first ? k.L : k.L + 7.6, y, k.R, first ? C.MUTE : C.LINE, first ? 0.3 : 0.2); const m = y + (rh - 7.6) / 2, f = k.wrap(q.b.funder, 27, 7);
     k.icon(ctx, q.b.icon, k.L + 0.6, m + 1.2, 5, C.DEEP); k.put(q.sector, k.L + 7.6, m + 2.6, 6.4, false, C.MUTE); k.put(q.p.name, k.L + 7.6, m + 6.3, k.fitZ(q.p.name, 50, 7.9, true), true, C.DEEP);
     f.slice(0, 2).forEach((l, j) => k.put(l, PR_BX[1], m + (f.length > 1 ? 3 : 4.7) + j * 3.2, 7, false, C.TEXT)); k.size(q.b, ctx.maxUsd, PR_BX[2], m, 26); k.paid(q.b, PR_BX[3], m, 26); k.span(ctx, q.b, prTone(q.p.tone), PR_BX[4], m, 31); k.d.link(k.L, y, k.W, rh, { pageNumber: q.page }); y += rh; });
@@ -439,16 +436,14 @@ async function prDocx(ctx) {
   add(tbl([{ h:250, c: [cell([para([run(country, country.length > 14 ? 30 : 44, WH)], Object.assign({ heading: X.HeadingLevel.TITLE }, sp(230, 14))), para([run(PR_T.coverT, 19, { color: C.WHITE })], sp(0, 22)), para([run(prLastDay(ctx.asOf), 10.5, { color:PR_C.SKY })])], 180, { fill: C.DEEP, m:[0, 8, 0, 11], borders: lb })] }], [180]));
   // summary, kept light: main message, what we did, reports read, programmes by sector, key facts
   add(para([run(PR_T.sumT, 15, NV)], Object.assign({ heading: X.HeadingLevel.HEADING_1, pageBreakBefore:true }, sp(0, 5))));
-  add(tbl([[cell([para([run(B.headline, 11.4, WH)], { spacing: { before:0, after:0, line:280 } })], 180, { fill: C.DEEP, m:[2.8, 5, 2.8, 6], borders: lb })]], [180]), sub(PR_T.didT, 17, 4));
+  add(tbl([[cell([para([run(B.headline, 11.4, WH)], { spacing: { before:0, after:0, line:280 } })], 180, { fill: C.DEEP, m:[2.8, 5, 2.8, 6], borders: lb })]], [180]), sub(PR_T.didT, 28, 5));
   add(tbl([ctx.steps.map(([i, big, t], j) => cell([para(ic(i, 5, C.BLUE, big, 12, NV), hang(7.5)), para([run(t, 7.2)], sp(3, 0))], 60, { fill: C.TILE, m:[1.6, 1.6, 1.4, 2.8], borders: Object.assign({}, TOP, sep(j)) }))], W3));
   if (B.headlineNote) add(para([run(B.headlineNote, 6.4, MU)], sp(3, 0)));
-  const half = Math.ceil(ctx.reads.length / 2), rc = (q, i) => cell(q ? [para([link(q.link, q.t, 7.2, { bold:true })]), para([run(q.s, 6.1, MU)])] : [para([])], 90, { m:[0.5, 2, 0.5, i ? 2 : 0], borders: bd });
-  add(sub(PR_T.readT(ctx.reads.length), 17, 3), tbl(ctx.reads.slice(0, half).map((q, i) => [rc(q, 0), rc(ctx.reads[i + half], 1)]), [90, 90]));
-  const bw = [6, 52, 30, 30, 30, 32], rh = 7.4, rows = [PR_T.cols.map((c, i) => cell([para([run(c, 6.8, { bold:true, color: C.MUTE }), ...(i === 4 ? [run('   ▌', 5.5, { color: C.TEXT }), run(PR_T.today, 6, MU)] : [])])], i ? bw[i + 1] : 58, { span: i ? 1 : 2, m:[0, 0, 0.4, 0], borders: { bottom: edge(C.MUTE, 6) } }))];
+  const bw = [6, 52, 30, 30, 30, 32], rh = 8.4, rows = [PR_T.cols.map((c, i) => cell([para([run(c, 6.8, { bold:true, color: C.MUTE }), ...(i === 4 ? [run('   ▌', 5.5, { color: C.TEXT }), run(PR_T.today, 6, MU)] : [])])], i ? bw[i + 1] : 58, { span: i ? 1 : 2, m:[0, 0, 0.4, 0], borders: { bottom: edge(C.MUTE, 6) } }))];
   for (const [i, q] of P.entries()) { const nx = P[i + 1], o = { mid:true, m:[0.3, 0, 0.3, 0], borders: { bottom: nx && nx.sector === q.sector ? edge(C.LINE, 4) : edge(C.MUTE, 6) } };
     const im = [await pic(28, rh, k => k.size(q.b, ctx.maxUsd, 0, 0, 26), q.p.name + ': US$' + q.b.usd + 'M'), await pic(28, rh, k => k.paid(q.b, 0, 0, 26), q.b.paid == null ? PR_T.notPub : (q.b.paidNote || PR_T.cols[3]) + ' ' + q.b.paid + '%'), await pic(32, rh, k => k.span(ctx, q.b, prTone(q.p.tone), 0, 0, 31), q.b.start + ' to ' + q.b.end)];
     rows.push([cell([para([icon(q.b.icon, 4, C.DEEP)])], bw[0], o), cell([para([run(q.sector, 6, MU)]), para([jump('p' + q.n, q.p.name, q.p.name.length > 30 ? 6.5 : 7.3, NV)])], bw[1], o), cell([para([run(q.b.funder, 6.6)])], bw[2], Object.assign({}, o, { m:[0.3, 2, 0.3, 0] })), ...im.map((g, j) => cell([para([g])], bw[j + 3], o))]); }
-  add(sub(PR_T.boardT(P.length), 18, 2), ...(B.selection ? [para([run(B.selection.line, 7, MU)], sp(0, 4))] : []), tbl(rows, bw), para([...Object.keys(PR_T.tone).flatMap((t, i) => [run((i ? '   ' : '') + '■ ', 8, { color: prTone(t) }), run(PR_T.tone[t], 6.6)])], sp(4, 0)), sub(PR_T.factsT, 18, 4), tbl([ctx.facts.map(([, big, t], i) => cell([para([run(big, big.length > 14 ? 9 : 10, NV)]), para([run(t, 6.8)], sp(1.5, 0))], 180 / ctx.facts.length, { fill: C.TILE, m:[1.2, 1, 1.2, 2.2], borders: Object.assign({}, TOP, sep(i)) }))], ctx.facts.map(() => 180 / ctx.facts.length)));
+  add(sub(PR_T.boardT(P.length), 28, 3), ...(B.selection ? [para([run(B.selection.line, 7, MU)], sp(0, 4))] : []), tbl(rows, bw), para([...Object.keys(PR_T.tone).flatMap((t, i) => [run((i ? '   ' : '') + '■ ', 8, { color: prTone(t) }), run(PR_T.tone[t], 6.6)])], sp(4, 0)), sub(PR_T.factsT, 28, 5), tbl([ctx.facts.map(([, big, t], i) => cell([para([run(big, big.length > 14 ? 9 : 10, NV)]), para([run(t, 6.8)], sp(1.5, 0))], 180 / ctx.facts.length, { fill: C.TILE, m:[1.2, 1, 1.2, 2.2], borders: Object.assign({}, TOP, sep(i)) }))], ctx.facts.map(() => 180 / ctx.facts.length)));
 
   // full-page title before each part
   const divider = part => { brk(); const D = PR_C.RULE, it = part.items;

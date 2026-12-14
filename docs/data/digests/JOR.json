@@ -51,17 +51,7 @@
     ]
    ],
    "selection":{
-    "line":"Chosen to cover every sector, not by size alone. Page 5 explains how we chose them and how they compare with the 15 largest.",
-    "how":[
-     ["users","Every sector covered","At least one main programme in each of the eight sectors in the country needs section."],
-     ["trend","Active and significant","Running or just starting, and large or central to its sector, including private and Gulf investments."],
-     ["check","Can be checked","Its funders or partners publish enough for us to describe progress, risks and gaps."]
-    ],
-    "compare":[
-     ["10 of the 15","belong to nine of the programmes we studied. Two of the ten are the cash transfer loans, which we treat as one programme."],
-     ["3 more studied","are not among the 15: the UAE-Jordan railway, As-Samra and Youth, Technology and Jobs. Each is central to its sector."],
-     ["5 of the 15","were not studied. Three are broad government reform loans. The other two, and the reasons, are in the list below."]
-    ]
+    "line":"This is not a full list. We chose these programmes because they cover the key sectors and have enough published data to study."
    },
    "considered":[
     ["Three large reform loans","Too broad","Support wide government reform, not one programme"],
@@ -235,6 +225,7 @@
    ],
    "programmes":{
     "isdb-food-security":{
+     "ids":["XM-DAC-46025-ISDB-JOR1038"],
  "by": "Islamic Development Bank",
  "done": [
   [
@@ -336,6 +327,7 @@
 }
 ,
     "ardi-agriculture":{
+     "ids":["44000-P167946"],
      "funder":"World Bank, trust funds",
      "by":"World Bank, with two trust funds",
      "done":[
@@ -568,6 +560,7 @@
      }
     },
     "electricity-efficiency":{
+     "ids":["44000-P171296"],
      "funder":"World Bank",
      "by":"World Bank, with the power company NEPCO",
      "done":[
@@ -679,6 +672,7 @@
      }
     },
     "health-sector-reform":{
+     "ids":["44000-P508781"],
      "funder":"World Bank, trust fund",
      "by":"World Bank, with a parallel Abu Dhabi Fund grant",
      "done":[
@@ -785,6 +779,7 @@
      }
     },
     "masar-education":{
+     "ids":["44000-P503369"],
      "funder":"World Bank, trust funds",
      "by":"World Bank, with grants from three trust funds",
      "done":[
@@ -907,6 +902,7 @@
      }
     },
     "naf-cash-transfers":{
+     "ids":["44000-P173974","44000-P508708"],
      "funder":"World Bank, UK",
      "by":"World Bank, Government of Jordan and the UK",
      "done":[
@@ -1022,6 +1018,7 @@
      }
     },
     "refugee-cash-food":{
+     "ids":["XM-DAC-41140-JO03.01.011.URT1"],
      "funder":"WFP and UNHCR donors",
      "by":"WFP and UNHCR, with many donors",
      "done":[
@@ -1242,6 +1239,7 @@
      }
     },
     "water-carrier":{
+     "ids":["US-GOV-1-278-26-SO-G2GGR-S-NEARFA-0001"],
      "funder":"US DFC, Jordan, EBRD and others",
      "by":"Meridiam and SUEZ, with US, European and World Bank Group lenders",
      "done":[
@@ -1362,6 +1360,7 @@
      }
     },
     "water-efficiency":{
+     "ids":["44000-P176619"],
      "funder":"World Bank, AFD, trust fund",
      "by":"World Bank, Global Concessional Financing Facility and AFD",
      "done":[
@@ -1472,6 +1471,7 @@
      }
     },
     "youth-technology-jobs":{
+     "ids":["44000-P170669"],
      "funder":"World Bank, trust fund",
      "by":"World Bank and the Global Concessional Financing Facility",
      "done":[

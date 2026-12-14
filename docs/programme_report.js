@@ -30,15 +30,15 @@ const PR_T = {
   title: c => c + ' active programmes and investments', coverT: 'Active programmes and investments', sumT: 'Summary', readT: n => 'The ' + n + ' main reports we read',
   tone: { good:'Working well', mixed:'Mixed results', early:'Too early to judge', poor:'Far behind' },
   didT: 'What we did', boardT: n => 'The ' + n + ' programmes we studied', factsT: 'Key facts to know', 
-  found: [n => n + ' programmes', v => 'are active. Funders publish ' + v + ' of commitments to them.'], studied: [n => n + ' programmes', v => 'studied in depth. They cover every sector and are worth ' + v + '.'], bigSector: v => 'is the largest sector, with ' + v + ' of commitments', bigFunder: v => 'is the largest funder, with ' + v + ' of commitments',
+  found: [n => n + ' programmes', v => 'are active. Funders publish ' + v + ' of commitments to them.'], studied: [n => n + ' programmes', v => 'studied in depth. They cover the key sectors and are worth ' + v + '.'], bigSector: v => 'is the largest sector, with ' + v + ' of commitments', bigFunder: v => 'is the largest funder, with ' + v + ' of commitments',
   parts: [['Active programmes', 'What funders publish, and a closer look at the programmes that matter most.'], ['Country needs', 'What the evidence says, sector by sector, and which programmes are already at work.'], ['Funding opportunities', 'The gaps that the published results point to.']],
   today: 'Today', cols: ['Programme', 'Funder', 'Total funding', 'Share paid out', 'Start to end'], notPub: 'Not published', page: p => 'Page ' + p,
   openT: 'Where a new funder adds most', openS: 'Six gaps that the published results point to, and how to fill each one.', how: 'How', leave: 'Leave to others', commonT: 'What the programmes that work have in common',
   source: 'Source: ', workT: 'Programmes at work', gapT: 'Where more money would help', funding: (n, v) => 'Funders publish ' + n + ' active programmes here, worth ' + v,
-  srcPT: 'Sources', srcPS: 'Who we looked at, and the reports behind these pages.',
+  srcPT: 'Sources', srcPS: 'Who we looked at, the reports behind these pages, and the programmes left out.',
   srcT: 'The reports behind these pages', srcCols: ['Report', 'Organisation', 'Date', 'Reliability'],
-  what: 'What it is', facts: 'Key facts', steps: 'Timeline: done and still to come', good: 'What it has achieved', watch: 'What to watch', datesT: 'Colour of the start to end bars:', join: 'Aligned programme or investment opportunities', sources: 'Sources: ',
-  whyT: n => 'Why we studied these ' + n + ' programmes', whyS: 'We chose them to cover every sector, not by size alone.', howT: 'How we chose them', cmpT: n => 'How they compare with the ' + n + ' largest programmes on page 4', leftT: 'What we left out, and why', leftCols: ['Programme', 'Why', 'In short'],
+  what: 'What it is', facts: 'Key facts', steps: 'Timeline: done and still to come', good: 'What it has achieved', watch: 'What to watch', join: 'Aligned programme or investment opportunities', sources: 'Sources: ',
+  deepT: 'In depth', deepKey: (n, all) => 'Studied in depth in this report: ' + n + ' of the ' + all + ', with the page number', leftT: 'Programmes we looked at but left out', leftCols: ['Programme', 'Why', 'In short'],
   cTitle: 'All active programmes reported by funders', cBigT: n => 'The ' + n + ' largest active programmes', cSub: (n, d) => 'What funders publish in the IATI and World Bank databases, collected on ' + d + '.',
   cTiles: ['active programmes published', 'in published commitments, before removing overlaps', 'largest sector by commitments', 'largest reporting funder'],
   cSector: 'Commitments by sector, US$ million', cFunders: 'Commitments by funder, US$ million',
@@ -70,7 +70,7 @@ function prRegister(reg, names) {
   return { asOf: reg.asOf, count: reg.count, total: reg.total, sectors, funders, dac: reg.sectors || [],
     tiles: [String(reg.count), prUsd(reg.total), sectors[0][0], funders[0][0]].map((v, i) => [v, PR_T.cTiles[i]]),
     chart: { title: PR_T.cSector, bars: sectors.slice(0, 9).map(s => [s[0], Math.round(s[2] / 1e6), 0]), unit:'' },
-    rows: reg.rows.map(r => ({ title: (names || {})[r.id] || title(r.title), funder: prFunder(r.funder), sector: PR_DAC[r.dac] || '', usd: Math.round(r.usd / 1e6).toLocaleString('en-US'),
+    rows: reg.rows.map(r => ({ id: r.id, title: (names || {})[r.id] || title(r.title), funder: prFunder(r.funder), sector: PR_DAC[r.dac] || '', usd: Math.round(r.usd / 1e6).toLocaleString('en-US'),
       spent: !r.spent ? '–' : 100 * r.spent / r.usd < 1 ? '<1%' : Math.min(100, Math.round(100 * r.spent / r.usd)) + '%', end: prMonth(r.end), link: r.link })) };
 }
 const prCut = (t, n) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
@@ -89,20 +89,21 @@ async function buildProgrammeReport(opts) {
   // programmes are listed by sector, in the order of the needs pages, and carry the icon of their sector
   const secOf = id => B.sectors.find(s => s.programmes.includes(id)) || {}, inSec = B.sectors.flatMap(s => s.programmes), D1 = D.programmes;
   const P = [...inSec.map(id => D1.find(p => p.id === id)).filter(Boolean), ...D1.filter(p => !inSec.includes(p.id))].map((p, i) => { const s = secOf(p.id), b = B.programmes[p.id]; return { p, b: Object.assign({}, b, { icon: s.icon || b.icon }), sector: s.name || '', n: i + 1 }; });
+  const deep = {}; P.forEach(x => (x.b.ids || []).forEach(id => { deep[id] = x; }));   // register entries that have a page in this report
   // page numbers: cover, summary, then each part after its title page
-  let pg = 4; const regPage = reg ? pg++ : 0, leftPage = pg++; P.forEach(x => { x.page = pg++; });
+  let pg = 4; const regPage = reg ? pg++ : 0; P.forEach(x => { x.page = pg++; });
   const src = v => { if (Array.isArray(v)) return v; const r = R.find(q => q.id === v); return [r.org + ', ' + r.year, r.links[0]]; }, needPage = pg++;
   const S = B.sectors.map(s => { const d = reg ? reg.dac.filter(q => s.dac.includes(String(q[0]))) : [], n = d.reduce((a, q) => a + q[1], 0), v = d.reduce((a, q) => a + q[2], 0);
     return Object.assign({}, s, { page: pg++, charts: s.charts.map(c => Object.assign({}, c, { src: src(c.src) })), list: s.programmes.map(id => P.find(x => x.p.id === id)).filter(Boolean), funding: n ? PR_T.funding(n, prUsd(v)) : '' }); });
   const openDiv = pg++, openPage = pg++, srcPage = pg, part = (i, page, items) => ({ n: i + 1, t: PR_T.parts[i][0], s: PR_T.parts[i][1], page, items });
-  const parts = [part(0, 3, [...(reg ? [{ icon:'trend', t: PR_T.cTitle, page: regPage }] : []), { icon:'check', t: PR_T.whyT(P.length), page: leftPage }, ...P.map(x => ({ icon: x.b.icon, t: x.p.name, page: x.page }))]),
+  const parts = [part(0, 3, [...(reg ? [{ icon:'trend', t: PR_T.cTitle, page: regPage }] : []), ...P.map(x => ({ icon: x.b.icon, t: x.p.name, page: x.page }))]),
     part(1, needPage, S.map(s => ({ icon: s.icon, t: s.name, page: s.page }))), part(2, openDiv, [{ icon:'coins', t: PR_T.openT, page: openPage }])];
   const steps = [['landmark', ...B.explored], ...(reg ? [['trend', PR_T.found[0](reg.count), PR_T.found[1](prUsd(reg.total))]] : []), ['check', PR_T.studied[0](P.length), PR_T.studied[1](B.studiedUsd)]];
   const facts = [...(reg ? [['coins', reg.funders[0][0], PR_T.bigFunder(prUsd(reg.funders[0][2]))], ['building', reg.sectors[0][0], PR_T.bigSector(prUsd(reg.sectors[0][2]))]] : []), ...B.keyFacts];
   const year = new Date(prLastDay(D.asOf) + (/^\d{4}-\d\d-\d\d$/.test(D.asOf) ? 'T12:00:00Z' : '')).getFullYear() || new Date().getFullYear();
   const icons = {}; if (typeof repIcons === 'function') for (const c of ['FFFFFF', PR_C.DEEP, PR_C.GOLD, PR_C.BLUE]) icons[c] = await repIcons(c).catch(() => ({}));
   const reads = R.map(x => ({ t: B.reading[x.id][0], s: x.org + ', ' + x.year + '  ·  ' + B.reading[x.id][1], link: x.links[0] }));
-  const ctx = { reads, country: opts.country, D, B, R, P, reg, icons, S, parts, steps, facts, srcPage, asOf: D.asOf, from: year - 6, to: Math.min(year + 11, Math.max(...P.map(x => +x.b.end.slice(0, 4)))) + 1,
+  const ctx = { deep, reads, country: opts.country, D, B, R, P, reg, icons, S, parts, steps, facts, srcPage, asOf: D.asOf, from: year - 6, to: Math.min(year + 11, Math.max(...P.map(x => +x.b.end.slice(0, 4)))) + 1,
     now: year + (new Date().getFullYear() === year ? new Date().getMonth() / 12 : 0.9), maxUsd: Math.max(...P.map(x => x.b.usd)) };
   const fonts = await prLoadFonts();
   return opts.fmt === 'docx' ? prDocx(ctx) : prPdf(ctx, fonts);
@@ -164,9 +165,9 @@ class PrPen {
         this.dry = was; return h; };
       const h = lay(true);
       if (o.onPage && y + h > this.bottom) { o.onPage(); y = this.top + 5; header(); }
-      if (ri % 2) this.rect(x, y, W, h, PR_C.TILE);
+      if (o.mark) { if (o.mark(ri)) { this.rect(x, y, W, h, PR_C.SOFT); this.rect(x, y, 1, h, PR_C.GOLD); } } else if (ri % 2) this.rect(x, y, W, h, PR_C.TILE);
       lay(false); this.line(x, y + h, x + W, PR_C.LINE, 0.2);
-      if (!this.dry) { let cx = x; cols.forEach((c, i) => { const v = typeof r[i] === 'object' && r[i] || {}; if (v.link) this.d.link(cx, y, c.w, h, { url: v.link }); if (v.page) this.d.link(x, y, W, h, { pageNumber: v.page }); cx += c.w; }); }
+      if (!this.dry) { let cx = x; cols.forEach((c, i) => { const v = typeof r[i] === 'object' && r[i] || {}; if (v.link) this.d.link(cx, y, c.w, h, { url: v.link }); if (v.page) this.d.link(x, y, W, h, { pageNumber: v.page }); if (v.go) this.d.link(cx, y, c.w, h, { pageNumber: v.go }); cx += c.w; }); }
       y += h;
     });
     return y;
@@ -260,11 +261,10 @@ async function prPdf(ctx, fonts) {
   const divider = i => { page(); prPdfDivider(k, ctx, ctx.parts[i]); };
   page(); prPdfCover(k, ctx); page(); prPdfSummary(k, ctx);
   divider(0); if (ctx.reg) { page(); prPdfRegister(k, ctx, head(PR_T.cTitle, PR_T.cSub(ctx.reg.count, prDate(ctx.reg.asOf)))); }
-  page(); prPdfLeft(k, ctx, head(PR_T.whyT(P.length), PR_T.whyS));
   P.forEach(x => { page(); prPdfProgramme(k, ctx, x); });
   divider(1); ctx.S.forEach(s => { page(); prPdfSector(k, ctx, s); });
   divider(2); page(); prPdfOpen(k, ctx, head(PR_T.openT, PR_T.openS));
-  page(); prPdfSources(k, ctx, head(PR_T.srcPT, PR_T.srcPS));
+  page(); prPdfLeft(k, ctx, prPdfSources(k, ctx, head(PR_T.srcPT, PR_T.srcPS)) + 7);
   return doc.output('blob');
 }
 function prPdfFrame(k, ctx, n) {
@@ -313,7 +313,7 @@ function prPdfBoard(k, ctx, y) {
   ctx.P.forEach((q, i) => { const first = !i || ctx.P[i - 1].sector !== q.sector; k.line(first ? k.L : k.L + 7.6, y, k.R, first ? C.MUTE : C.LINE, first ? 0.3 : 0.2); const m = y + (rh - 7.6) / 2, f = k.wrap(q.b.funder, 27, 7);
     k.icon(ctx, q.b.icon, k.L + 0.6, m + 1.2, 5, C.DEEP); k.put(q.sector, k.L + 7.6, m + 2.6, 6.4, false, C.MUTE); k.put(q.p.name, k.L + 7.6, m + 6.3, k.fitZ(q.p.name, 50, 7.9, true), true, C.DEEP);
     f.slice(0, 2).forEach((l, j) => k.put(l, PR_BX[1], m + (f.length > 1 ? 3 : 4.7) + j * 3.2, 7, false, C.TEXT)); k.size(q.b, ctx.maxUsd, PR_BX[2], m, 26); k.paid(q.b, PR_BX[3], m, 26); k.span(ctx, q.b, prTone(q.p.tone), PR_BX[4], m, 31); k.d.link(k.L, y, k.W, rh, { pageNumber: q.page }); y += rh; });
-  k.line(k.L, y, k.R, C.LINE, 0.2); y += 2; let x = k.L; k.put(PR_T.datesT, x, y + 2.3, 6.8, true, C.MUTE); x += k.width(PR_T.datesT, 6.8, true) + 3;
+  k.line(k.L, y, k.R, C.LINE, 0.2); y += 2; let x = k.L;  
   Object.keys(PR_T.tone).forEach(t => { const s = PR_T.tone[t]; k.rect(x, y + 0.2, 2.5, 2.5, prTone(t)); k.put(s, x + 3.6, y + 2.3, 6.8, false, C.TEXT); x += k.width(s, 6.8) + 8; }); return y + 2.8;
 }
 function prPdfOpen(k, ctx, y) {
@@ -376,20 +376,16 @@ function prPdfProgramme(k, ctx, { p, b }) {
   prSources(p.links).forEach(([t, u], i) => { const w = k.width(t, 7.2); if (i) { k.put(' · ', sx, y, 7.2, false, C.MUTE); sx += k.width(' · ', 7.2); } k.put(t, sx, y, 7.2, false, C.LINK); k.d.link(sx, y - 3, w, 4, { url: u }); sx += w; });
 }
 function prPdfLeft(k, ctx, y) {
-  const c = PR_T.leftCols, C = PR_C, sel = ctx.B.selection, w = (k.W - 8) / 3;
-  if (sel) { y = prSub(k, PR_T.howT, y + 2, 11);
-    sel.how.forEach(([ic, t, d], i) => { const x = k.L + i * (w + 4); k.rect(x, y, w, 27, C.TILE); k.rect(x, y, w, 0.8, C.GOLD); k.icon(ctx, ic, x + 3.4, y + 3.6, 5.6, C.BLUE); k.put(t, x + 11.4, y + 7.8, k.fitZ(t, w - 14, 9.6, true), true, C.DEEP); k.text(d, x + 3.4, y + 11.4, w - 6, 7.6, { lh:1.32 }); }); y += 35;
-    y = prSub(k, PR_T.cmpT(PR_ROWS), y, 11);
-    sel.compare.forEach(([big, d], i) => { const x = k.L + i * (w + 4); k.rect(x, y, w, 29, C.TILE); k.rect(x, y, 1, 29, C.BLUE); k.put(big, x + 4.4, y + 8.6, 15, true, C.DEEP); k.text(d, x + 4.4, y + 12, w - 7, 7.6, { lh:1.32 }); }); y += 37;
-    y = prSub(k, PR_T.leftT, y, 11); }
-  k.table([{ w:64, t:c[0], bold:true, color: PR_C.DEEP }, { w:27, t:c[1], bold:true, color: PR_C.BLUE }, { w:89, t:c[2] }], ctx.B.considered, k.L, y, { size:8.3 });
+  const c = PR_T.leftCols;
+  k.table([{ w:64, t:c[0], bold:true, color: PR_C.DEEP }, { w:27, t:c[1], bold:true, color: PR_C.BLUE }, { w:89, t:c[2] }], ctx.B.considered, k.L, prSub(k, PR_T.leftT, y, 11.5), { size:7.2 });
 }
 const prRegVis = (r, key, title) => ({ type:'bars', title, unit:'', items: r[key].slice(0, 8).map(s => [s[0], Math.round(s[2] / 1e6), 0]) });
 function prPdfRegister(k, ctx, y) {
   const r = ctx.reg, C = PR_C, kw = (k.W - 9) / 4, c = PR_T.cCols, rows = r.rows.slice(0, PR_ROWS);
   r.tiles.forEach((t, i) => { const x = k.L + i * (kw + 3); k.rect(x, y, kw, 18, C.TILE); k.rect(x, y, kw, 0.8, C.GOLD); k.put(t[0], x + 2.5, y + 8, k.fitZ(t[0], kw - 5, 14, true), true, C.DEEP); k.text(t[1], x + 2.5, y + 10.2, kw - 4, 7, { color: C.MUTE, lh:1.25 }); }); y += 22;
   k.visual(prRegVis(r, 'sectors', PR_T.cSector), k.L, y, 88, 50); k.visual(prRegVis(r, 'funders', PR_T.cFunders), k.L + 95, y, 85, 50); y = prSub(k, PR_T.cBigT(rows.length), y + 54);
-  y = k.table([{ w:76, t:c[0], color: C.LINK }, { w:32, t:c[1] }, { w:30, t:c[2] }, { w:14, t:c[3], align:'right', bold:true, color: C.DEEP }, { w:12, t:c[4], align:'right' }, { w:16, t:c[5], align:'right' }], rows.map(x => [{ t: x.title, link: x.link }, x.funder, x.sector, x.usd, x.spent, x.end]), k.L, y, { size:6.9 }) + 2;
+  const deep = rows.map(x => ctx.deep[x.id]), n = deep.filter(Boolean).length; if (n) { k.rect(k.L, y - 0.2, 5, 3, C.SOFT); k.rect(k.L, y - 0.2, 1, 3, C.GOLD); k.put(PR_T.deepKey(n, rows.length), k.L + 7, y + 2.2, 7, false, C.TEXT); y += 5; }
+  y = k.table([{ w:68, t:c[0], color: C.LINK }, { w:28, t:c[1] }, { w:28, t:c[2] }, { w:14, t:c[3], align:'right', bold:true, color: C.DEEP }, { w:12, t:c[4], align:'right' }, { w:15, t:c[5], align:'right' }, { w:15, t:PR_T.deepT, align:'right', bold:true, color: C.DEEP }], rows.map((x, i) => [{ t: x.title, link: x.link }, x.funder, x.sector, x.usd, x.spent, x.end, deep[i] ? { t: PR_T.page(deep[i].page), go: deep[i].page } : '']), k.L, y, { size:6.9, mark: i => deep[i] }) + 2;
   return k.text(PR_T.cNote, k.L, y, k.W, 6.9, { color: C.MUTE });
 }
 
@@ -435,8 +431,8 @@ async function prDocx(ctx) {
   const head = (t, s, id) => add(para([id ? new X.Bookmark({ id, children: [run(t, 15, NV)] }) : run(t, 15, NV)], Object.assign({ heading: X.HeadingLevel.HEADING_1, pageBreakBefore:true }, sp(0, 1))), para([run(s, 8.2, MU)], Object.assign({ border: { bottom: Object.assign(edge(C.GOLD, 10), { space:4 }) } }, sp(0, 7))));
   const brk = () => add(para([run('', 1)], { pageBreakBefore:true, spacing: { before:0, after:0, line:20, lineRule: X.LineRuleType.EXACT } }));
   const sub = (t, b, a) => para([run(t, 10, NV)], Object.assign({ keepNext:true, heading: X.HeadingLevel.HEADING_2 }, sp(b == null ? 8 : b, a == null ? 4 : a)));
-  const grid = (cols, rows, z) => tbl([{ head:true, c: cols.map(c => cell([para([run(c.t, z, WH)], c.right ? { alignment: X.AlignmentType.RIGHT } : {})], c.w, { fill: C.DEEP, m:[0.7, 1.2, 0.7, 1.5] })) },
-    ...rows.map((r, ri) => cols.map((c, i) => { const v = r[i]; return cell([para([typeof v === 'object' && v ? link(v.link, v.t, z) : run(v == null ? '' : v, z, { bold: !!c.bold, color: c.color || C.TEXT })], c.right ? { alignment: X.AlignmentType.RIGHT } : {})], c.w, { fill: ri % 2 ? C.TILE : C.WHITE, m:[0.6, 1.2, 0.6, 1.5], borders: { bottom: edge(C.LINE, 4) } }); }))], cols.map(c => c.w));
+  const grid = (cols, rows, z, mark) => tbl([{ head:true, c: cols.map(c => cell([para([run(c.t, z, WH)], c.right ? { alignment: X.AlignmentType.RIGHT } : {})], c.w, { fill: C.DEEP, m:[0.7, 1.2, 0.7, 1.5] })) },
+    ...rows.map((r, ri) => cols.map((c, i) => { const v = r[i]; return cell([para([typeof v === 'object' && v ? (v.go ? jump(v.go, v.t, z, { bold: !!c.bold, color: c.color || C.TEXT }) : link(v.link, v.t, z)) : run(v == null ? '' : v, z, { bold: !!c.bold, color: c.color || C.TEXT })], c.right ? { alignment: X.AlignmentType.RIGHT } : {})], c.w, { fill: mark ? (mark(ri) ? C.SOFT : C.WHITE) : ri % 2 ? C.TILE : C.WHITE, m:[0.6, 1.2, 0.6, 1.5], borders: Object.assign({ bottom: edge(C.LINE, 4) }, mark && mark(ri) && !i ? { left: edge(C.GOLD, 24) } : {}) }); }))], cols.map(c => c.w));
 
   // cover
   const lb = { left: edge(C.GOLD, 48) }, sc = PR_T.srcCols, lc = PR_T.leftCols, TOP = { top: edge(C.GOLD, 14) }, bd = { bottom: edge(C.LINE, 4) };
@@ -452,7 +448,7 @@ async function prDocx(ctx) {
   for (const [i, q] of P.entries()) { const nx = P[i + 1], o = { mid:true, m:[0.3, 0, 0.3, 0], borders: { bottom: nx && nx.sector === q.sector ? edge(C.LINE, 4) : edge(C.MUTE, 6) } };
     const im = [await pic(28, rh, k => k.size(q.b, ctx.maxUsd, 0, 0, 26), q.p.name + ': US$' + q.b.usd + 'M'), await pic(28, rh, k => k.paid(q.b, 0, 0, 26), q.b.paid == null ? PR_T.notPub : (q.b.paidNote || PR_T.cols[3]) + ' ' + q.b.paid + '%'), await pic(32, rh, k => k.span(ctx, q.b, prTone(q.p.tone), 0, 0, 31), q.b.start + ' to ' + q.b.end)];
     rows.push([cell([para([icon(q.b.icon, 4, C.DEEP)])], bw[0], o), cell([para([run(q.sector, 6, MU)]), para([jump('p' + q.n, q.p.name, q.p.name.length > 30 ? 6.5 : 7.3, NV)])], bw[1], o), cell([para([run(q.b.funder, 6.6)])], bw[2], Object.assign({}, o, { m:[0.3, 2, 0.3, 0] })), ...im.map((g, j) => cell([para([g])], bw[j + 3], o))]); }
-  add(sub(PR_T.boardT(P.length), 18, 2), ...(B.selection ? [para([run(B.selection.line, 7, MU)], sp(0, 4))] : []), tbl(rows, bw), para([run(PR_T.datesT, 6.6, { bold:true, color: C.MUTE }), ...Object.keys(PR_T.tone).flatMap(t => [run('   ■ ', 8, { color: prTone(t) }), run(PR_T.tone[t], 6.6)])], sp(4, 0)), sub(PR_T.factsT, 18, 4), tbl([ctx.facts.map(([, big, t], i) => cell([para([run(big, big.length > 14 ? 9 : 10, NV)]), para([run(t, 6.8)], sp(1.5, 0))], 180 / ctx.facts.length, { fill: C.TILE, m:[1.2, 1, 1.2, 2.2], borders: Object.assign({}, TOP, sep(i)) }))], ctx.facts.map(() => 180 / ctx.facts.length)));
+  add(sub(PR_T.boardT(P.length), 18, 2), ...(B.selection ? [para([run(B.selection.line, 7, MU)], sp(0, 4))] : []), tbl(rows, bw), para([...Object.keys(PR_T.tone).flatMap((t, i) => [run((i ? '   ' : '') + '■ ', 8, { color: prTone(t) }), run(PR_T.tone[t], 6.6)])], sp(4, 0)), sub(PR_T.factsT, 18, 4), tbl([ctx.facts.map(([, big, t], i) => cell([para([run(big, big.length > 14 ? 9 : 10, NV)]), para([run(t, 6.8)], sp(1.5, 0))], 180 / ctx.facts.length, { fill: C.TILE, m:[1.2, 1, 1.2, 2.2], borders: Object.assign({}, TOP, sep(i)) }))], ctx.facts.map(() => 180 / ctx.facts.length)));
 
   // full-page title before each part
   const divider = part => { brk(); const D = PR_C.RULE, it = part.items;
@@ -462,17 +458,10 @@ async function prDocx(ctx) {
 
   // what funders publish
   if (reg) { const s = prRegVis(reg, 'sectors', PR_T.cSector), f = prRegVis(reg, 'funders', PR_T.cFunders), c = PR_T.cCols, big = reg.rows.slice(0, PR_ROWS); head(PR_T.cTitle, PR_T.cSub(reg.count, prDate(reg.asOf)));
+    const dp = big.map(x => ctx.deep[x.id]), dn = dp.filter(Boolean).length;
     add(tbl([reg.tiles.map((t, i) => cell([para([run(t[0], t[0].length > 12 ? 8.8 : 13, NV)]), para([run(t[1], 6.9, MU)], sp(1, 0))], 45, { fill: C.TILE, m:[1.5, 1, 1.5, 2.5], borders: Object.assign({}, TOP, sep(i)) }))], W4), gap(8),
-      tbl([[cell([para([await pic(88, 52, k => k.visual(s, 0, 0, 87, 52), say(s))])], 93, { m:[0, 0, 0, 0] }), cell([para([await pic(86, 52, k => k.visual(f, 0, 0, 85, 52), say(f))])], 87, { m:[0, 0, 0, 0] })]], [93, 87]), sub(PR_T.cBigT(big.length)),
-      grid([{ w:74, t:c[0] }, { w:33, t:c[1] }, { w:31, t:c[2] }, { w:14, t:c[3], right:true, bold:true, color: C.DEEP }, { w:12, t:c[4], right:true }, { w:16, t:c[5], right:true }], big.map(x => [{ t: prCut(x.title, 90), link: x.link }, x.funder, x.sector, x.usd, x.spent, x.end]), 6.9), para([run(PR_T.cNote, 6.6, MU)], sp(5, 0))); }
-
-  // looked at and left out
-  head(PR_T.whyT(P.length), PR_T.whyS);
-  if (B.selection) { const L = { left: edge(C.BLUE, 24) };
-    add(sub(PR_T.howT, 4, 4), tbl([B.selection.how.map(([ico, t, d], i) => cell([para(ic(ico, 5, C.BLUE, t, 9, NV), hang(7.5)), para([run(d, 7.6)], sp(3, 0))], 60, { fill: C.TILE, m:[1.8, 2, 1.8, 3], borders: Object.assign({}, TOP, sep(i)) }))], W3),
-      sub(PR_T.cmpT(PR_ROWS), 18, 4), tbl([B.selection.compare.map(([big, d], i) => cell([para([run(big, 13, NV)]), para([run(d, 7.6)], sp(3, 0))], 60, { fill: C.TILE, m:[1.8, 2, 1.8, 3], borders: i ? sep(i) : L }))], W3));
-    add(sub(PR_T.leftT, 18, 4)); }
-  add(grid([{ w:64, t:lc[0], bold:true, color: C.DEEP }, { w:27, t:lc[1], bold:true, color: C.BLUE }, { w:89, t:lc[2] }], B.considered, 8.2));
+      tbl([[cell([para([await pic(88, 52, k => k.visual(s, 0, 0, 87, 52), say(s))])], 93, { m:[0, 0, 0, 0] }), cell([para([await pic(86, 52, k => k.visual(f, 0, 0, 85, 52), say(f))])], 87, { m:[0, 0, 0, 0] })]], [93, 87]), sub(PR_T.cBigT(big.length)), ...(dn ? [para([run('■ ', 9, { color: C.GOLD }), run(PR_T.deepKey(dn, big.length), 7)], sp(0, 4))] : []),
+      grid([{ w:68, t:c[0] }, { w:28, t:c[1] }, { w:27, t:c[2] }, { w:14, t:c[3], right:true, bold:true, color: C.DEEP }, { w:12, t:c[4], right:true }, { w:15, t:c[5], right:true }, { w:16, t:PR_T.deepT, right:true, bold:true, color: C.DEEP }], big.map((x, i) => [{ t: prCut(x.title, 90), link: x.link }, x.funder, x.sector, x.usd, x.spent, x.end, dp[i] ? { t: PR_T.page(dp[i].page), go: 'p' + dp[i].n } : '']), 6.9, i => dp[i]), para([run(PR_T.cNote, 6.6, MU)], sp(5, 0))); }
 
   // one page on each programme
   for (const { p, b, n } of P) { const tone = prTone(p.tone), vh = 56, top = { top: edge(tone, 8) }, st = { type:'steps', title: PR_T.steps, items: b.steps }; brk();
@@ -507,7 +496,8 @@ async function prDocx(ctx) {
 
   // last page: who we looked at and the reports read
   head(PR_T.srcPT, PR_T.srcPS); add(tbl((B.entities || []).map(([t, l]) => [cell([para([run(t, 7.4, { bold:true, color: C.MUTE })])], 38, { m:[1.4, 1, 1.4, 0], borders: bd }), cell([para([run(l.join('  ·  '), 7.8, { color: C.DEEP })])], 142, { m:[1.4, 0, 1.4, 1], borders: bd })]), [38, 142]),
-    sub(PR_T.srcT, 14), grid([{ w:86, t:sc[0] }, { w:44, t:sc[1] }, { w:26, t:sc[2] }, { w:24, t:sc[3], bold:true, color: C.DEEP }], R.map(r => [{ t: r.title, link: r.links[0] }, r.org, r.year, r.reliability]), 7.8));
+    sub(PR_T.srcT, 14), grid([{ w:86, t:sc[0] }, { w:44, t:sc[1] }, { w:26, t:sc[2] }, { w:24, t:sc[3], bold:true, color: C.DEEP }], R.map(r => [{ t: r.title, link: r.links[0] }, r.org, r.year, r.reliability]), 7.8),
+    sub(PR_T.leftT, 14), grid([{ w:64, t:lc[0], bold:true, color: C.DEEP }, { w:27, t:lc[1], bold:true, color: C.BLUE }, { w:89, t:lc[2] }], B.considered, 7.4));
 
   const full = { left: -prMm(15), right: -prMm(15), firstLine: prMm(15) }, h0 = { run: { font:'Verdana', color: C.DEEP, bold:true }, paragraph: { spacing: { before:0, after:0 } } };
   const doc = new X.Document({ title: PR_T.title(country), creator:'Country Needs Dashboard', description:'Active programmes and investment',

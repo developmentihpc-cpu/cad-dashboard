@@ -489,11 +489,11 @@ function buildCountryDeck(opts){
     sl.shape(p.ShapeType.line, { x:0.5, y:7.1, w:12.33, h:0, line:{ color:lc, width:0.5 } });
     sl.text(T('Source: ', 'المصدر: ') + src, { x:0.5, y:7.15, w:12.33, h:0.24, fontFace:BODY, fontSize:8, color:tc, valign:'middle' });   // no page numbers (Nov 2026)
   };
-  const head = (sl, eb, title, statement) => {
+  const head = (sl, eb, title, statement, size) => {   // size: smaller for a long statement, so it stays on one line
     eyebrow(sl, eb, 0.5, 0.36, 9);
     if (statement && !ar) statement = statement.charAt(0).toUpperCase() + statement.slice(1);   // "Water — High concern on…"
     sl.text([{ text:title, options:{ bold:true, color:C.INK } }, { text: statement ? '  —  ' + statement : '', options:{ color:C.MUTE } }],
-      { x:0.5, y:0.6, w:12.33, h:0.56, fontFace:HEAD, fontSize:18, valign:'middle', fit:'shrink' });
+      { x:0.5, y:0.6, w:12.33, h:0.56, fontFace:HEAD, fontSize:size || 18, valign:'middle', fit:'shrink' });
   };
   const badge = (sl, L, x, y, w, h) => {
     const lab = L == null ? T('No data', 'لا بيانات') : DK.sevLabelOf(L, ar);
@@ -821,7 +821,7 @@ function buildCountryDeck(opts){
     const usd = v => v >= 1e9 ? T(`US$${(v / 1e9).toFixed(1)}bn`, `${(v / 1e9).toFixed(1)} مليار دولار`) : T(`US$${M(v)}M`, `${M(v)} مليون دولار`);
     const MON = ar ? ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const my = iso => { const [y, m] = String(iso || '').split('-'); return y && m ? MON[+m - 1] + ' ' + y : '—'; }, [ay, am, ad] = RG.asOf.split('-');
-    head(sl, T('Active programmes', 'البرامج القائمة'), NAME, T(`${RG.count} active programmes, worth ${usd(RG.total)} in commitments`, `${RG.count} برنامجاً قائماً بالتزامات قيمتها ${usd(RG.total)}`));
+    head(sl, T('Active programmes', 'البرامج القائمة'), NAME, T(`publicly available information indicates that there are ${RG.count} active programmes, worth ${usd(RG.total)} in commitments`, `تشير المعلومات المتاحة للعموم إلى وجود ${RG.count} برنامجاً قائماً بالتزامات قيمتها ${usd(RG.total)}`), ar ? 17 : 14.5);
     // four key numbers
     const s0 = RG.sectors[0], f0 = RG.funders[0];
     [[String(RG.count), T('active programmes are published by funders', 'برنامجاً قائماً ينشرها الممولون')],

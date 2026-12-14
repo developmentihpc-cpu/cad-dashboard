@@ -50,7 +50,22 @@
      "Registries, monitoring and buying run late almost everywhere."
     ]
    ],
+   "selection":{
+    "line":"Chosen to cover every sector, not by size alone. Page 5 explains how we chose them and how they compare with the 15 largest.",
+    "how":[
+     ["users","Every sector covered","At least one main programme in each of the eight sectors in the country needs section."],
+     ["trend","Active and significant","Running or just starting, and large or central to its sector, including private and Gulf investments."],
+     ["check","Can be checked","Its funders or partners publish enough for us to describe progress, risks and gaps."]
+    ],
+    "compare":[
+     ["9 of the 15","belong to eight of the programmes we studied. Two of the nine are the cash transfer loans, which we treat as one programme."],
+     ["3 more studied","are not among the 15: the UAE-Jordan railway, As-Samra and Youth, Technology and Jobs. Each is central to its sector."],
+     ["6 of the 15","were not studied. Three are broad government reform loans, two are on the list below, and one is not reviewed yet."]
+    ]
+   },
    "considered":[
+    ["Three large reform loans","Too broad","Support wide government reform, not one programme"],
+    ["Emergency Food Security, Phase II","Not reviewed","Islamic Development Bank project, for a later edition"],
     [
      "AD Ports in Aqaba",
      "Unconfirmed",
@@ -159,7 +174,7 @@
     [
      "clock",
      "3.8%",
-     "of the water loss project's money was paid out in three years, the lowest share published"
+     "of the water loss project's money was paid out in three years"
     ],
     [
      "users",

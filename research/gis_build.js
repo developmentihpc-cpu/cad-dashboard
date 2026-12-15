@@ -77,7 +77,7 @@ window.gisBuild = async (base, save, asOf, asOfAr) => {
   (await (await fetch(base + 'power.json')).json()).forEach(a => { const hit = find(a._x, a._y); if (hit && hit[0]) out[hit[0]].w.push([rd(hit[1]), rd(a._y), cl(a.name), a.capacity_mw == null ? '' : Math.round(a.capacity_mw * 10) / 10, a.primary_fuel || '']); });
   const wjB = await wdJoin('wd_beds.tsv', 'h', 'wb'), wjS = await wdJoin('wd_stud.tsv', 'u', 'st');
   const sum = {};
-  for (const c of names) { const o = out[c], iso = ca_getIso(c), s = o.s; delete o.s;
+  for (const c of names) { const o = out[c], iso = c === 'Somaliland' ? 'SML' : ca_getIso(c), s = o.s; delete o.s;
     // very large lists of schools are saved without names, to keep the file small
     const sl = s.length > 20000 ? s.map(r => r.slice(0, 2)) : s;
     const put = async (n, v) => { const r = await fetch(save + n, { method:'PUT', body:JSON.stringify(v) }); if (!r.ok) bad.push(n); };

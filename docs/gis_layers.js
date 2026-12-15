@@ -28,6 +28,7 @@ const gisOpen = () => GIS.open;
 const GIS_CDN = 'https://cdn.jsdelivr.net/npm/';
 
 // ── loading ──
+const gisKey = c => c === 'Somaliland' ? 'SML' : ca_getIso(c);   // Somaliland shares the code SOM with Somalia, so its sites have their own file
 function gisFetch(url, ms = 20000) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
   return fetch(url, { signal: ctl.signal }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).finally(() => clearTimeout(t));
@@ -46,10 +47,10 @@ function gisLoadLib() {
   })().catch(e => { gisLib = null; throw e; });
   return gisLib;
 }
-const gisData = c => { const iso = ca_getIso(c);
+const gisData = c => { const iso = gisKey(c);
   if (!GIS.data[c]) GIS.data[c] = gisFetch(`data/gis/${iso}.json`).catch(() => { delete GIS.data[c]; return null; });
   return GIS.data[c]; };
-const gisSchools = c => { const iso = ca_getIso(c);
+const gisSchools = c => { const iso = gisKey(c);
   if (!GIS.schools[c]) GIS.schools[c] = gisFetch(`data/gis/${iso}_s.json`, 40000).catch(() => { delete GIS.schools[c]; return null; });
   return GIS.schools[c]; };
 

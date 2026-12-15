@@ -9,18 +9,19 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <link  href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
-<script src="i18n_ar.js?v=20261214t"></script>
-<script src="sub_ar.js?v=20261214t"></script>
-<script src="focus_areas.js?v=20261214t"></script>
-<script src="country_packs.js?v=20261214t"></script>
-<script src="severity.js?v=20261214t"></script>
-<script src="ind_defs.js?v=20261214t"></script>
-<script src="deck_kit.js?v=20261214t"></script>
-<script src="hs_labels.js?v=20261214t"></script>
-<script src="country_deck.js?v=20261214t"></script>
-<script src="pdf_deck.js?v=20261214t"></script>
-<script src="region_deck.js?v=20261214t"></script>
-<script src="programme_report.js?v=20261214t"></script>
+<script src="i18n_ar.js?v=20261215a"></script>
+<script src="sub_ar.js?v=20261215a"></script>
+<script src="focus_areas.js?v=20261215a"></script>
+<script src="country_packs.js?v=20261215a"></script>
+<script src="severity.js?v=20261215a"></script>
+<script src="ind_defs.js?v=20261215a"></script>
+<script src="deck_kit.js?v=20261215a"></script>
+<script src="hs_labels.js?v=20261215a"></script>
+<script src="country_deck.js?v=20261215a"></script>
+<script src="pdf_deck.js?v=20261215a"></script>
+<script src="region_deck.js?v=20261215a"></script>
+<script src="programme_report.js?v=20261215a"></script>
+<script src="gis_layers.js?v=20261215a"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -294,6 +295,41 @@ body {
 .map-wrap { flex: 1; position: relative; min-height: 0; }
 #map { position: absolute; inset: 0; }
 .leaflet-tile-pane { filter: saturate(0.4) brightness(1.06); }
+
+/* map layers (gis_layers.js) */
+.map-toolbar-act { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.gis-btn { display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border:1px solid var(--accent); border-radius:8px; background:var(--accent); color:#fff; font-size:12px; font-weight:600; font-family:inherit; cursor:pointer; }
+.gis-btn:hover { filter:brightness(1.12); }
+.gis-on .map-legend, .gis-on .leaflet-tooltip.ex-tip, .gis-on.gis-c .map-label { display:none; }
+.gis-on .leaflet-bottom.leaflet-right { right:272px; }
+[dir="rtl"] .gis-on .leaflet-bottom.leaflet-right { right:0; }
+#gis-panel { position:absolute; top:14px; right:14px; z-index:450; width:252px; max-height:calc(100% - 28px); display:flex; flex-direction:column; background:rgba(255,255,255,.97); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:12px 14px; font-size:12px; color:var(--text2); }
+#gis-panel[hidden] { display:none; }
+[dir="rtl"] #gis-panel { right:auto; left:14px; direction:rtl; text-align:right; }
+.gis-hd { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.gis-hd b { font-size:13.5px; color:var(--text); }
+.gis-hd button { border:0; background:none; cursor:pointer; font-size:14px; color:var(--text3); padding:2px 6px; }
+.gis-sel { width:100%; flex-shrink:0; }
+.gis-body { overflow-y:auto; min-height:0; margin-top:4px; }
+.gis-g { font-size:10px; font-weight:700; letter-spacing:.5px; color:var(--text3); margin:10px 0 3px; text-transform:uppercase; }
+.gis-row { display:flex; align-items:center; gap:8px; padding:3px 0; cursor:pointer; }
+.gis-row input { margin:0; accent-color:var(--accent); }
+.gis-row i { width:10px; height:10px; border-radius:50%; background:var(--c); flex-shrink:0; margin:0 3px; }
+.gis-row i.ln { width:16px; height:3px; border-radius:0; margin:0; }
+.gis-row i.ds { background:repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 6px); }
+.gis-row i.tx { background:none; color:var(--c); font:700 12px/10px serif; text-align:center; border-radius:0; }
+.gis-row span { flex:1; }
+.gis-row b { font-variant-numeric:tabular-nums; color:var(--text); font-weight:600; }
+.gis-row b em { font-style:normal; font-weight:400; color:var(--text3); font-size:10.5px; }
+.gis-src { font-size:10px; line-height:1.45; color:var(--text3); margin-top:10px; border-top:1px solid var(--border); padding-top:8px; }
+.gis-src a { color:inherit; }
+.gis-msg { margin-top:8px; font-size:11.5px; line-height:1.4; color:#9B2C1F; }
+.gis-msg.wait { color:var(--text3); }
+.gis-prof { margin-top:10px; padding:7px 10px; border:1px solid var(--accent); border-radius:8px; background:#fff; color:var(--accent); font-size:12px; font-weight:600; font-family:inherit; cursor:pointer; flex-shrink:0; }
+.gis-tip { border:0 !important; border-radius:8px !important; padding:7px 10px !important; box-shadow:0 6px 18px rgba(15,42,64,.22) !important; }
+.gis-tip b { display:block; font-size:12.5px; color:#1F3346; width:max-content; max-width:240px; white-space:normal; }
+.gis-tip span { display:flex; align-items:center; gap:6px; font-size:11px; color:#5F7183; margin-top:2px; white-space:nowrap; }
+.gis-tip i { width:8px; height:8px; border-radius:50%; }
 
 .map-legend {
   position: absolute; top: 14px; right: 14px; z-index: 400;
@@ -1874,7 +1910,7 @@ body {
 <body>
 
 <header class="app-header">
-  <img src="logo.png?v=20261214t" alt="UAE Presidential Court · International Humanitarian and Philanthropic Council" style="height:52px;width:auto;display:block">
+  <img src="logo.png?v=20261215a" alt="UAE Presidential Court · International Humanitarian and Philanthropic Council" style="height:52px;width:auto;display:block">
   <div class="app-header-title" data-ar="لوحة احتياجات الدول">Country Needs Dashboard</div>
   <div class="hdr-search" role="search">
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -1929,9 +1965,12 @@ body {
         <div class="map-toolbar-title" data-ar="الدول">Countries</div>
         <div class="map-toolbar-sub" data-ar="انقر على دولة لعرض مؤشراتها المباشرة وتقاريرها">Click a country for live indicators and reports</div>
       </div>
+      <div class="map-toolbar-act">
+      <button type="button" class="gis-btn" onclick="gisOpen()?gisClose():gisShow()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg><span data-ar="طبقات الخريطة: الطرق والمستشفيات والمدارس">Map layers: roads, hospitals, schools</span></button>
       <select class="mf-select" id="map-jump" onchange="mapJumpTo(this.value);this.value=''" aria-label="Go to country">
         <option value="" data-ar="انتقل إلى دولة…">Go to country…</option>
       </select>
+      </div>
     </div>
     <div class="map-wrap">
       <div id="map"></div>
@@ -1949,6 +1988,10 @@ body {
             <div class="need-fn" id="drawer-fn" hidden></div>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+            <button class="cd-export-btn" onclick="gisShow(cdCountry)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg>
+              <span data-ar="استكشاف الخريطة">Explore on map</span>
+            </button>
             <button class="cd-export-btn" onclick="repRunSingle(cdCountry)">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-ar="تقرير فوري">Instant report</span>
@@ -2397,6 +2440,7 @@ function mapApplyLang() {
   if (mapLabels) map.removeLayer(mapLabels);
   mapLabels = L.layerGroup(Object.entries(COUNTRY_LATLNG).map(([c, ll]) =>
     L.marker(ll, { interactive:false, keyboard:false, icon: L.divIcon({ className:'map-label', html:`<span>${exEsc(cN(c))}</span>`, iconSize:[0, 0] }) }))).addTo(map);
+  gisLang();
   // pin tooltips + the "go to country" list follow the language
   colorMapPins();
   const jump = document.getElementById('map-jump');
@@ -2502,13 +2546,13 @@ function mapStyle(c) {
 function initMap() {
   if (mapInitialized) return;
   mapInitialized = true;
-  map = L.map('map', { zoomControl:false, attributionControl:false, worldCopyJump:false, minZoom:2 }).setView([12, 25], 3);
+  map = L.map('map', { zoomControl:false, attributionControl:false, worldCopyJump:false, minZoom:2, maxZoom:17 }).setView([12, 25], 3);
   addWorldLayer(map, '50m');   // grey world outline underneath
   L.control.zoom({ position:'bottomright' }).addTo(map);
   const zoomCls = () => map.getContainer().classList.toggle('map-z-low', map.getZoom() < 3);
   map.on('zoomend', zoomCls); zoomCls();
   trackedCountryLayer(map, '50m', mapStyle, (c, l) => {
-    l.on('click', e => { L.DomEvent.stopPropagation(e); mapJumpTo(c, true); });
+    l.on('click', e => { L.DomEvent.stopPropagation(e); if (gisOpen() && (c === GIS.c || gisHit(e.latlng))) return gisHover(e.latlng); mapJumpTo(c, true); });
     l.bindTooltip(() => needTip(c), { sticky:true, className:'ex-tip', direction:'top' });
     l.on('mouseover', () => { if (c !== mapSel) l.setStyle({ weight:2.2, color:'#0F2A40' }); })
      .on('mouseout',  () => l.setStyle(mapStyle(c)));
@@ -2525,6 +2569,7 @@ function colorMapPins() {
 }
 function mapJumpTo(country, keepView) {
   if (!country) return;
+  if (gisOpen()) return gisGo(country);   // map layers are open: switch country there
   mapSel = country; colorMapPins();
   const o = mapCountries[country];
   if (map) {
@@ -3310,7 +3355,7 @@ function repImgRatio(src) {
 }
 let REP_LOGO = null;
 async function repLogo() {
-  if (!REP_LOGO) REP_LOGO = repFetchDataUrl('logo.png?v=20261214t', 4000)
+  if (!REP_LOGO) REP_LOGO = repFetchDataUrl('logo.png?v=20261215a', 4000)
     .then(data => data.replace(/^data:[^;,]*/, 'data:image/png'))   // always embedded as PNG
     .then(async data => ({ data, ratio: await repImgRatio(data) })).catch(() => null);
   return REP_LOGO;

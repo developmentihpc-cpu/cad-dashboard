@@ -122,8 +122,11 @@ async function gisPush() {   // facilities of the chosen country → map source
   GIS.msg = d && (sc || !GIS.on.has('s')) ? '' : tr('Some sites could not be loaded. Choose the country again to retry.', 'تعذّر تحميل بعض المواقع. اختر الدولة مجدداً لإعادة المحاولة.');
   GIS.cur = d;
   if (GIS.ready) {
-    const fs = [], add = (k, rows) => (rows || []).forEach(r => { const two = 'hcsu'.includes(k);   // [lng, lat, name, English name] or [lng, lat, name, detail, detail]
-      fs.push({ type:'Feature', geometry:{ type:'Point', coordinates:[r[0], r[1]] }, properties:{ k, n:r[2] || r[3] || '', e:(two && r[3]) || r[2] || '', x: two || r[3] == null ? '' : r[3], y: two || r[4] == null ? '' : r[4] } }); });
+    // rows: h c s u [lng, lat, name, English name, details]; a [.., name, IATA, details]; p [.., name, details]; w [.., name, MW, fuel]
+    const fs = [], add = (k, rows) => (rows || []).forEach(r => { const two = 'hcsu'.includes(k), det = k === 'p' ? r[3] : k === 'w' ? null : r[4];
+      fs.push({ type:'Feature', geometry:{ type:'Point', coordinates:[r[0], r[1]] }, properties:{ k, n:r[2] || r[3] || '', e:(two && r[3]) || r[2] || '',
+        x: k === 'a' ? r[3] || '' : k === 'w' && r[3] != null ? r[3] : '', y: k === 'w' && r[4] != null ? r[4] : '',
+        d: det && typeof det === 'object' && Object.keys(det).length ? JSON.stringify(det) : '' } }); });
     if (d) ['c', 'u', 'w', 'h', 'p', 'a'].forEach(k => add(k, d[k]));
     if (sc) add('s', sc.s);
     GIS.gl.getSource('f').setData({ type:'FeatureCollection', features:fs });
@@ -190,6 +193,30 @@ function gisHit(ll) {
   return f.length ? f[0] : null;
 }
 const GIS_ONE = { a:['Airport', 'مطار'], p:['Port', 'ميناء'], h:['Hospital', 'مستشفى'], c:['Clinic', 'عيادة'], s:['School', 'مدرسة'], u:['University or college', 'جامعة أو كلية'], w:['Power plant', 'محطة كهرباء'] };
+// ── details of a site (only what the sources record; each figure says what it counts and when) ──
+const GIS_SPEC = { general:['general', 'عام'], ophthalmology:['eyes', 'العيون'], paediatrics:['children', 'الأطفال'], pediatrics:['children', 'الأطفال'], gynaecology:['women’s health', 'أمراض النساء'], obstetrics:['maternity', 'التوليد'], maternity:['maternity', 'الأمومة'], orthopaedics:['bones and joints', 'العظام'], cardiology:['heart', 'القلب'], dentistry:['dental', 'الأسنان'], oncology:['cancer', 'الأورام'], psychiatry:['mental health', 'الطب النفسي'], surgery:['surgery', 'الجراحة'], internal:['internal medicine', 'الباطنية'], emergency:['emergency', 'الطوارئ'], dermatology:['skin', 'الجلدية'], otolaryngology:['ear, nose and throat', 'الأنف والأذن والحنجرة'], urology:['urology', 'المسالك البولية'], nephrology:['kidneys', 'الكلى'], neurology:['nervous system', 'الأعصاب'], radiology:['scans and X-rays', 'الأشعة'], rehabilitation:['rehabilitation', 'إعادة التأهيل'], physiotherapy:['physiotherapy', 'العلاج الطبيعي'], vaccination:['vaccination', 'التطعيم'], blood_check:['blood tests', 'تحاليل الدم'], biology:['laboratory', 'المختبر'], community:['community health', 'صحة المجتمع'], fertility:['fertility', 'الخصوبة'], hiv:['HIV', 'فيروس نقص المناعة'], tuberculosis:['tuberculosis', 'السل'], infectious_diseases:['infectious diseases', 'الأمراض المعدية'], trauma:['injuries', 'الإصابات'], plastic_surgery:['plastic surgery', 'الجراحة التجميلية'], gastroenterology:['digestive system', 'الجهاز الهضمي'], endocrinology:['hormones and diabetes', 'الغدد والسكري'], pulmonology:['lungs', 'الرئة'], geriatrics:['older people', 'كبار السن'], neonatology:['newborns', 'حديثو الولادة'] };
+const GIS_PTYPE = { Coastal:'ساحلي', River:'نهري', 'Open Roadstead':'مرسى مفتوح', 'Canal or Lake':'قناة أو بحيرة', 'Lake or Canal':'بحيرة أو قناة', Natural:'طبيعي', Breakwater:'محمي بحاجز أمواج', 'Tide Gates':'ببوابات مدّ', Basin:'حوض' };
+const GIS_TERM = { ct:['containers', 'الحاويات'], oil:['oil', 'النفط'], lng:['liquefied gas', 'الغاز المسال'], bulk:['dry bulk', 'البضائع السائبة الجافة'], roro:['roll-on roll-off', 'الدحرجة'] };
+function gisNum(v) { return v >= 1e6 ? tr(`${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)} million`, `${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)} مليون`) : Math.round(v).toLocaleString('en-US'); }
+function gisDetails(k, d) {
+  const L = [], src = new Set();
+  if (k === 'a' && d.px) { L.push(tr(`${gisNum(d.px)} passengers in ${d.pxy}`, `${gisNum(d.px)} مسافر في ${d.pxy}`)); src.add('Wikidata'); }
+  if ((k === 'h' || k === 'c') && d.o) { L.push(tr('Run by: ', 'الجهة المشغّلة: ') + d.o); src.add('OpenStreetMap'); }
+  if ((k === 'h' || k === 'c') && d.em != null) { L.push(d.em ? tr('Has an emergency department', 'يضم قسماً للطوارئ') : tr('No emergency department', 'لا يضم قسماً للطوارئ')); src.add('OpenStreetMap'); }
+  if ((k === 'h' || k === 'c') && d.sp) { const s = [...new Set(d.sp.split(/[;,]/).map(x => x.trim()).filter(Boolean).map(x => GIS_SPEC[x] ? tr(GIS_SPEC[x][0], GIS_SPEC[x][1]) : x.replace(/_/g, ' ')))]; if (s.length) { L.push(tr('Treats: ', 'التخصص: ') + s.slice(0, 4).join(tr(', ', '، '))); src.add('OpenStreetMap'); } }
+  if (k === 'h' && d.wb) { L.push(d.wby ? tr(`${gisNum(d.wb)} beds in ${d.wby}`, `${gisNum(d.wb)} سرير في ${d.wby}`) : tr(`${gisNum(d.wb)} beds (year not recorded)`, `${gisNum(d.wb)} سرير (السنة غير مسجّلة)`)); src.add('Wikidata'); }
+  else if ((k === 'h' || k === 'c') && d.b) { L.push(tr(`${gisNum(d.b)} beds (year not recorded)`, `${gisNum(d.b)} سرير (السنة غير مسجّلة)`)); src.add('OpenStreetMap'); }
+  if (k === 'u' && d.st) { L.push(d.sty ? tr(`${gisNum(d.st)} students in ${d.sty}`, `${gisNum(d.st)} طالب في ${d.sty}`) : tr(`${gisNum(d.st)} students (year not recorded)`, `${gisNum(d.st)} طالب (السنة غير مسجّلة)`)); src.add('Wikidata'); }
+  if (k === 'p') {
+    const t = d.ty ? (isAr() ? d.ty.replace(/[A-Za-z][A-Za-z ]*[A-Za-z]/g, w => GIS_PTYPE[w] || w).replace(/\(/g, '(').replace(/\)/g, ')') : d.ty[0] + d.ty.slice(1).toLowerCase()) : '';
+    // harbour size is left out: the 2017 index rates some major ports (Aqaba) as very small, which would mislead
+    if (t) L.push(tr('Harbour: ', 'نوع الميناء: ') + t);
+    if (d.cd) L.push(tr(`Channel ${d.cd} m deep`, `عمق القناة ${d.cd} م`));
+    if (d.ml) L.push(tr(`Takes ships up to ${d.ml} m long`, `يستقبل سفناً يصل طولها إلى ${d.ml} م`));
+    if (d.f) L.push(tr('Terminals: ', 'محطات: ') + d.f.map(x => tr(GIS_TERM[x][0], GIS_TERM[x][1])).join(tr(', ', '، ')));
+    if (L.length) src.add('World Port Index, 2017'); }
+  return L.length ? `<ul>${L.map(x => `<li dir="auto">${exEsc(x)}</li>`).join('')}</ul><em>${tr('Source', 'المصدر')}: ${[...src].join(', ')}</em>` : '';
+}
 function gisHover(ll) {
   const f = gisHit(ll); map.getContainer().style.cursor = f ? 'pointer' : '';
   if (!f) return gisTipHide();
@@ -200,7 +227,7 @@ function gisHover(ll) {
   const name = (isAr() ? q.n : q.e) || tr('Name not recorded', 'الاسم غير مسجّل');
   if (!GIS.tip) GIS.tip = L.tooltip({ className:'gis-tip', direction:'top', offset:[0, -8], opacity:1 });
   const g = f.geometry.coordinates;
-  GIS.tip.setLatLng([g[1], g[0] + Math.round((ll.lng - g[0]) / 360) * 360]).setContent(`<b dir="auto">${exEsc(name)}</b><span><i style="background:${GIS_LAYERS.find(l => l.id === q.k).col}"></i>${exEsc(sub)}</span>`).addTo(map);
+  GIS.tip.setLatLng([g[1], g[0] + Math.round((ll.lng - g[0]) / 360) * 360]).setContent(`<b dir="auto">${exEsc(name)}</b><span><i style="background:${GIS_LAYERS.find(l => l.id === q.k).col}"></i>${exEsc(sub)}</span>${q.d ? gisDetails(q.k, JSON.parse(q.d)) : ''}`).addTo(map);
 }
 function gisTipHide() { if (GIS.tip && map) map.removeLayer(GIS.tip); }
 
@@ -224,8 +251,8 @@ function gisPanel() {
     <div class="gis-body">
       ${GIS_GROUPS.map((g, i) => `<div class="gis-g">${tr(g[0], g[1])}</div>${GIS_LAYERS.filter(l => l.grp === i).map(row).join('')}`).join('')}
       <label class="gis-row"><input type="checkbox" ${GIS.sat ? 'checked' : ''} onchange="gisSat(this.checked)"><i style="--c:#4B6B4A"></i><span>${tr('Satellite image', 'صورة الأقمار الصناعية')}</span><b></b></label>
-      <div class="gis-src">${tr('Numbers are the sites mapped in this country, not official totals. OpenStreetMap is mapped by volunteers, so many sites can be missing, above all schools and clinics.', 'الأرقام هي عدد المواقع المسجّلة على الخريطة في هذه الدولة، وليست إجماليات رسمية. تُعدّ خريطة OpenStreetMap بجهود متطوعين، لذا قد يغيب كثير من المواقع، ولا سيما المدارس والعيادات.')}
-        <br>${tr('Sources', 'المصادر')}: © ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}, ${link('https://openfreemap.org', 'OpenFreeMap')}, ${link('https://www.openmaptiles.org/', 'OpenMapTiles')}${d ? ` (${tr('sites collected ' + d.asOf, 'جُمعت المواقع في ' + d.asOfAr)})` : ''}; ${tr('airports', 'المطارات')}: OurAirports; ${tr('ports', 'الموانئ')}: World Port Index; ${tr('power plants', 'محطات الكهرباء')}: World Resources Institute, 2021${GIS.sat ? '; ' + tr('satellite', 'الأقمار الصناعية') + ': Esri, Maxar, Earthstar Geographics' : ''}.</div>
+      <div class="gis-src">${tr('Numbers are the sites mapped in this country, not official totals. OpenStreetMap is mapped by volunteers, so many sites can be missing, above all schools and clinics. Point to a site for its details: passengers, students, beds, who runs it, where recorded.', 'الأرقام هي عدد المواقع المسجّلة على الخريطة في هذه الدولة، وليست إجماليات رسمية. تُعدّ خريطة OpenStreetMap بجهود متطوعين، لذا قد يغيب كثير من المواقع، ولا سيما المدارس والعيادات. مرّر المؤشر فوق موقع لعرض تفاصيله: المسافرون والطلاب والأسرّة والجهة المشغّلة، حيثما سُجّلت.')}
+        <br>${tr('Sources', 'المصادر')}: © ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}, ${link('https://openfreemap.org', 'OpenFreeMap')}, ${link('https://www.openmaptiles.org/', 'OpenMapTiles')}${d ? ` (${tr('sites collected ' + d.asOf, 'جُمعت المواقع في ' + d.asOfAr)})` : ''}; ${tr('airports', 'المطارات')}: OurAirports; ${tr('ports', 'الموانئ')}: World Port Index; ${tr('power plants', 'محطات الكهرباء')}: World Resources Institute, 2021; ${tr('passengers, students and beds', 'المسافرون والطلاب والأسرّة')}: Wikidata${GIS.sat ? '; ' + tr('satellite', 'الأقمار الصناعية') + ': Esri, Maxar, Earthstar Geographics' : ''}.</div>
     </div>
     <button type="button" class="gis-prof" onclick="gisClose(true)">${tr('Open country profile', 'فتح ملف الدولة')}</button>`}`);
   const b = p.querySelector('.gis-body'); if (b) b.scrollTop = scroll;
